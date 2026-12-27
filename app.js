@@ -154,6 +154,82 @@ function chart(series, range, compare = null) {
   });
   return `<div class="plot"><div class="legend">${lines.map((l, i) => `<span><i class="swatch ${i ? "dash" : ""}" style="border-color:${l[3]}"></i>${l[2]}</span>`).join("")}<small>${u === 1e9 ? "Mrd." : u === 1e6 ? "Mill." : u === 1000 ? "Tusen" : "Kr"} · ${price()}</small></div><svg viewBox="0 0 ${W} ${H}" aria-label="Utvikling over tid">${svg}</svg><div class="read" id="read${n}">${read(point < 0 ? range.length - 1 : point)}</div></div>`;
 }
+// Each tab keeps its own disclosure state across period and filter changes.
+const periodView = (() => {
+  const expanded = new Set();
+  const range = (start, end) => years.filter((y) => y >= start && y <= end);
+  const columns = (id, start, end) =>
+    expanded.has(id) ? range(start, end) : [start, end];
+  function mount(id, start, end, title, note, headers, row, refresh) {
+    const wrapper = $(id);
+    const ys = range(start, end);
+    wrapper.className = "period-view";
+    wrapper.innerHTML = `<button type="button" aria-controls="${id}Table"></button><section class="box" id="${id}Table" hidden></section>`;
+    const button = wrapper.firstElementChild,
+      panel = wrapper.lastElementChild;
+    const update = () => {
+      const open = expanded.has(id);
+      button.setAttribute("aria-expanded", String(open));
+      button.innerHTML = `<span aria-hidden="true">${open ? "−" : "+"}</span> ${open ? "Skjul årsoversikt" : "Vis alle år"} <small>${start}–${end}</small>`;
+      panel.hidden = !open;
+      if (open)
+        panel.innerHTML = `<h2>${title}</h2><p class="hint">${note}</p>
+      <div class="scroll" tabindex="0"><table aria-label="${title} ${start}–${end}">
+        <thead><tr><th scope="col">År</th>${headers.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>
+        <tbody>${ys
+          .map(
+            (y) =>
+              `<tr><th scope="row">${y}</th>${row(y)
+                .map((v) => `<td>${v ?? "–"}</td>`)
+                .join("")}</tr>`,
+          )
+          .join("")}</tbody>
+      </table></div>`;
+    };
+    button.onclick = () => {
+      if (expanded.has(id)) expanded.delete(id);
+      else expanded.add(id);
+      update();
+      refresh();
+    };
+    update();
+  }
+  return { mount, columns, range, isOpen: (id) => expanded.has(id) };
+})();
+
+function budgetYears() {
+  periodView.mount(
+    "budgetYears",
+    s.a,
+    s.b,
+    s.income ? "Inntekter år for år" : "Utgifter år for år",
+    `${price()} · ${s.core ? "Uten olje, fond og lån" : "Alle poster"}. Veksten gjelder ${s.key === "r" ? "regnskapet" : "saldert budsjett"} fra året før i perioden. «–» betyr at tall mangler. Tabellen over kapitler og poster viser også alle valgte år.`,
+    ["Saldert budsjett", "Endelig budsjett", "Årsregnskap", "Årsvekst"],
+    (y) => [
+      ...["b", "f", "r"].map((key) => kr(money(total[y]?.[key], y))),
+      y === s.a
+        ? "–"
+        : pct(
+            change(
+              money(total[y - 1]?.[s.key], y - 1),
+              money(total[y]?.[s.key], y),
+            ),
+          ),
+    ],
+    filter,
+  );
+}
+function budgetRows(list, limit) {
+  const ys = periodView.columns("budgetYears", s.a, s.b);
+  return `<div class="scroll year-matrix" tabindex="0"><table aria-label="Kapitler og poster år for år"><thead><tr><th>Kapittel / post</th>${ys.map((y) => `<th scope="col">${y}</th>`).join("")}<th>Endring</th></tr></thead><tbody>${list
+    .slice(0, limit)
+    .map(
+      (o) =>
+        `<tr><th scope="row"><button data-${o.c ? "chapter" : "post"}="${o.id}"><small>${o.c ? "Kap. " + o.id : code(o.id)}${o.warn ? " · Sjekk brudd" : ""}</small> ${esc(o.name)}</button></th>${ys.map((y) => `<td>${kr(money(o.series[y]?.[s.key], y))}</td>`).join("")}<td>${o.delta == null ? "–" : tag(o.delta)}</td></tr>`,
+    )
+    .join("")}</tbody></table></div>`;
+}
+
 function overview() {
   const m = metrics(total),
     infl = cpi(s.b) / cpi(s.a),
@@ -230,7 +306,9 @@ function filter() {
   visible.sort((a, b) => score(b) - score(a) || a.id - b.id);
   $("result").innerHTML =
     `<p class="hint">${visible.length} treff · ${basis()} · ${price()}. Velg en rad for detaljer. Lys stolpe markerer brudd eller manglende endepunkt. ¹ Gjelder de to valgte endepunktene.</p>` +
-    table(visible, s.limit) +
+    (periodView.isOpen("budgetYears")
+      ? budgetRows(visible, s.limit)
+      : table(visible, s.limit)) +
     (visible.length > s.limit
       ? '<button class="more" id="more">Vis flere ↓</button>'
       : "");
@@ -290,6 +368,7 @@ function render() {
   );
   rows = groups();
   total = sum(ids.filter(inScope));
+  budgetYears();
   overview();
   filter();
   $("gapYear").innerHTML = yrs(2010, 2025, Math.min(s.b, 2025));

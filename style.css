@@ -1272,3 +1272,98 @@ tr.active {
     width: 100%;
   }
 }
+
+.period-view {
+  margin: 12px 0 16px;
+}
+.period-view > button {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--teal);
+  background: #e2f2eb;
+  border-color: #c5e1d7;
+  font-weight: 650;
+}
+.period-view > button span {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.period-view > button[aria-expanded="true"] {
+  background: var(--teal);
+  color: white;
+}
+.period-view > button[aria-expanded="true"] small {
+  color: white;
+}
+.period-view > section {
+  margin-top: 12px;
+}
+.period-view th:first-child,
+.year-matrix th:first-child,
+#komm :is(.period-view, #kmAreas, #kmAccounts, #kmKs, #kmSsb) th:first-child,
+#staff :is(.period-view, #wfMetrics) th:first-child {
+  position: sticky;
+  left: 0;
+  background: white;
+  min-width: 0;
+  text-align: left;
+  box-shadow: 1px 0 var(--faint);
+}
+#komm :is(#kmAreas, #kmAccounts, #kmKs, #kmSsb) th:first-child,
+#staff #wfMetrics th:first-child {
+  min-width: 120px;
+}
+#komm .period-view th:first-child,
+#staff .period-view th:first-child {
+  min-width: 50px;
+}
+.period-view :is(th, td):last-child,
+.year-matrix :is(th, td):last-child {
+  white-space: nowrap;
+  min-width: 0;
+  text-align: right;
+}
+.period-view tbody tr:nth-child(odd),
+.year-matrix tbody tr:nth-child(odd) {
+  background: #f5f8f6;
+}
+.period-view tbody tr:hover,
+.year-matrix tbody tr:hover {
+  background: #e4f3ec;
+}
+.year-matrix th:first-child {
+  min-width: 230px;
+  max-width: 320px;
+  white-space: normal;
+}
+.year-matrix button {
+  white-space: normal;
+  background: transparent;
+  padding: 0 6px;
+  border: 0;
+  text-align: left;
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+.year-matrix button small {
+  display: block;
+}
+@media (max-width: 600px) {
+  .year-matrix th:first-child {
+    min-width: 115px;
+    max-width: 130px;
+  }
+  .year-matrix button {
+    font-size: 0.77rem;
+    padding: 0;
+  }
+  .period-view :is(th, td) {
+    padding: 6px;
+    font-size: 0.78rem;
+  }
+  #komm :is(#kmAreas, #kmAccounts, #kmKs, #kmSsb) th:first-child,
+  #staff #wfMetrics th:first-child {
+    min-width: 95px;
+  }
+}

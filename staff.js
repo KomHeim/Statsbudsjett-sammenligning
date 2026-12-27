@@ -277,15 +277,16 @@ const workforce = (() => {
     const x = series[a],
       y = series[b],
       f = cpi(b) / cpi(a);
-    if (!x || !y) return "";
+    const period = periodView.columns("wfYears", a, b);
+    if ((!x || !y) && !periodView.isOpen("wfYears")) return "";
     return `<section class="box"><h2>Regnskap og bemanning</h2><p class="hint">Kronebeløp i ${b}-kroner. Endring i lederandel oppgis i prosentpoeng.</p>
  ${table(
-   ["Nøkkeltall", a, b, "Endring", "Vekst"],
+   ["Nøkkeltall", ...period, "Endring", "Vekst"],
    measures.map(([title, get, kind]) => {
      const convert = (v, m) =>
        v == null ? null : v * (kind === "kr" || kind === "unit" ? m : 1);
-     const u = convert(get(x, a), f),
-       v = convert(get(y, b), 1),
+     const u = x ? convert(get(x, a), f) : null,
+       v = y ? convert(get(y, b), 1) : null,
        diff = delta(u, v);
      const format = (t, show = false) =>
        t == null
@@ -303,8 +304,9 @@ const workforce = (() => {
                  : "");
      return [
        title,
-       format(u),
-       format(v),
+       ...period.map((t) =>
+         series[t] ? format(convert(get(series[t], t), cpi(b) / cpi(t))) : "–",
+       ),
        color(diff, format(diff, true)),
        kind === "%" ? "–" : pct(change(u, v)),
      ];
@@ -426,6 +428,42 @@ const workforce = (() => {
         "Endringer på tvers av virksomheter",
       );
   }
+  function staffYears(series) {
+    periodView.mount(
+      "wfYears",
+      a,
+      b,
+      esc(data.org[org].name) + " år for år",
+      `${b}-kroner · Hele virksomheten. Lønnsutgifter til faste og midlertidige er uten overtid. «–» betyr at tall mangler.${org === police ? " Faste og midlertidige årsverk er politiets egne tall uten PST." : ""}`,
+      [
+        "Avtalte årsverk",
+        "Faste årsverk",
+        "Midlertidige årsverk",
+        "Lønn faste",
+        "Lønn midlertidige",
+        "Overtid",
+        "Lønn per årsverk",
+        "Innleie av vikarer",
+      ],
+      (y) => {
+        const r = series[y],
+          split = fixed(org, y);
+        const real = (v) => (v == null ? null : (v * cpi(b)) / cpi(y));
+        return [
+          num(r?.n),
+          num(split?.[0], 1),
+          num(split?.[1], 1),
+          ...["f", "m", "o"].map((k) => kr(real(r?.[k]))),
+          r?.n ? num(real(wage(r))) + " kr" : "–",
+          kr(real(r?.v)),
+        ];
+      },
+      () => {
+        $("wfMetrics").innerHTML = overviewRest(series);
+      },
+    );
+  }
+
   function renderStaff() {
     const item = data.org[org],
       series = item.series;
@@ -435,10 +473,11 @@ const workforce = (() => {
  <label>Fra<select id="wfa">${yrs(2016, b - 1, a)}</select></label>
  <label>Til<select id="wfb">${yrs(a + 1, 2025, b)}</select></label>
  <button id="wfjump">Sammenlign virksomheter ↓</button></div>
+ <div id="wfYears"></div>
  <p class="hint">${esc(item.name)} · org.nr. ${org} · hele virksomheten · ${a}–${b} · regnskap i ${b}-kroner</p>
  ${overviewTop(series)}
  <div id="wfbreakdown">${splitView()}</div>
- ${overviewRest(series)}
+ <div id="wfMetrics">${overviewRest(series)}</div>
  ${org === police ? policeResults() : ""}
  ${annualData(series)}
  ${posts(series[b])}
@@ -458,6 +497,7 @@ const workforce = (() => {
  <label><input id="wfonly" type="checkbox" ${onlySplit ? "checked" : ""}> Har tall for faste årsverk</label></div>
  <div id="wfranking"></div><small>Δ betyr endring. «–» er ukjent. Årsverk i første kolonne er avtalte årsverk fra SSB. Faste årsverk følger politiets og HK-dirs egne definisjoner. Omorganiseringer kan gi store utslag.</small></section>
  ${methods()}`;
+    staffYears(series);
     rank();
   }
   function csv() {

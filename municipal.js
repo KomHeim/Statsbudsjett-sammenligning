@@ -140,13 +140,52 @@ const municipalities = (() => {
     unit(w, u, d),
     delta(diff(v, w), d, u === " %" ? " pp" : u),
   ];
-  const pairMoney = (label, v, w) => [
-    label,
-    kr(v),
-    kr(w),
-    kr(diff(v, w), true),
-    pct(change(v, w)),
-  ];
+  function municipalYears() {
+    const start = +Object.keys(dbm[code].series)[0];
+    const note = `${b}-kroner · «–» betyr at tall mangler. ${a < start ? `${name(code)} har sammenlignbare kommunegrenser fra ${start}. ` : ""}Byråtall gjelder sykepleiere fra 2023. Tjenestetabellene nedenfor viser også hvert år.`;
+    periodView.mount(
+      "kmYears",
+      a,
+      b,
+      name(code) + " år for år",
+      note,
+      [
+        "Drift per innb.",
+        "Brutto drift",
+        "Netto drift",
+        "Lønnsutgifter",
+        "Andel netto",
+        "Årsverk per 10 000",
+        "KS-årsverk uten vikarer",
+        "Byråutgifter",
+        "Innbyggere",
+        "80 år og eldre",
+        name(peer) + " per innb.",
+      ],
+      (y) => {
+        const r = at(code, y);
+        return [
+          unit(values(code, y).pc),
+          ...["gross", "net", "pay"].map((k) => kr(currency(r, k, y))),
+          unit(r?.share, " %", 1),
+          n(r?.rate, 1),
+          n(r?.staff, 1),
+          kr(currency(r, "agency", y)),
+          n(r?.pop),
+          n(r?.older),
+          unit(values(peer, y).pc),
+        ];
+      },
+      () => {
+        $("kmAreas").innerHTML = services(at(code, a), at(code, b));
+        $("kmPlot").innerHTML = chart();
+        $("kmAccounts").innerHTML = accountTables();
+        $("kmKs").innerHTML = staffTable(true);
+        $("kmSsb").innerHTML = staffTable(false);
+      },
+    );
+  }
+
   function header() {
     const towns = (k) =>
       keys.map((id) => opt(id, dbm[id].name + " · " + id, k === id)).join("");
@@ -154,7 +193,64 @@ const municipalities = (() => {
  <div class="km-controls"><label>Kommune<select id="kmTown">${towns(code)}</select></label>
  <label>Sammenlign med<select id="kmPeer">${towns(peer)}</select></label>
  <label>Fra<select id="kmFrom">${yrs(2015, b - 1, a)}</select></label><label>Til<select id="kmTo">${yrs(a + 1, 2025, b)}</select></label></div>
+ <div id="kmYears"></div>
  <div class="kmnav"><button data-kmto="kmPeople">Vikarer og ansatte</button><button data-kmto="kmAreas">Hvor gikk pengene?</button><button data-kmto="kmAll">Alle 357 kommuner</button><button id="kmCsv">Last ned CSV</button></div>`;
+  }
+  function counts(label, caption, rows) {
+    const period = periodView.columns("kmYears", a, b);
+    return table(
+      [label, ...period, "Endring"],
+      rows.map(([l, k, d = 1, u = ""]) => {
+        const numbers = period.map((y) => at(code, y)?.[k]);
+        return [
+          l,
+          ...numbers.map((v) => unit(v, u, d)),
+          delta(diff(numbers[0], numbers.at(-1)), d, u === " %" ? " pp" : u),
+        ];
+      }),
+      caption,
+    );
+  }
+  function accountTables() {
+    const period = periodView.columns("kmYears", a, b);
+    return (
+      table(
+        ["Regnskap", ...period, "Endring", "Vekst"],
+        [
+          ["Brutto drift", "gross"],
+          ["Netto drift", "net"],
+          ["Lønnsutgifter¹", "pay"],
+          ["Kjøp fra private²", "private"],
+        ].map(([l, k]) => {
+          const v = period.map((y) => currency(at(code, y), k, y));
+          return [
+            l,
+            ...v.map((t) => kr(t)),
+            kr(diff(v[0], v.at(-1)), true),
+            pct(change(v[0], v.at(-1))),
+          ];
+        }),
+        "Helse og omsorg i faste kroner",
+      ) +
+      counts("Befolkning", "Befolkning 31. desember", [
+        ["Innbyggere", "pop", 0],
+        ["80 år og eldre", "older", 0],
+      ])
+    );
+  }
+  function staffTable(ks) {
+    return ks
+      ? counts("Helse, pleie og omsorg", "KS per 1. desember", [
+          ["Årsverk", "staff"],
+          ["Andel på heltid", "full", 1, " %"],
+          ["Snittstilling", "size", 1, " %"],
+        ])
+      : counts("Tjeneste", "Årsverk i omsorgen og legedekning", [
+          ["Omsorg i alt", "care", 0],
+          ["Herav brukerrettet", "patients", 0],
+          ["Herav sykepleiere", "nurses", 0],
+          ["Leger per 10 000 innb.", "doctors"],
+        ]);
   }
   function summary(x, z) {
     const t = stats(code),
@@ -174,22 +270,14 @@ const municipalities = (() => {
  ${!missing ? `<p class="wfcall"><b>${Math.abs(t.growth) < 0.05 ? "Omtrent uendret bruk per innbygger" : t.growth > 0 ? "Mer penger per innbygger" : "Mindre penger per innbygger"}.</b> Brutto driftsutgifter endret seg med ${kr(total - prior, true)} kr etter prisjustering. Med samme beløp per innbygger som i ${a} ville befolkningsendringen alene gitt ${kr(((z.pop - x.pop) * prior) / x.pop, true)} kr. Resten utgjør ${kr(total - (prior * z.pop) / x.pop, true)} kr. ${t.share == null ? "" : t.share > 0 ? "Helse og omsorg tok en større andel av netto driftsutgifter." : t.share < 0 ? "Helse og omsorg tok en mindre andel av netto driftsutgifter." : "Andelen av netto driftsutgifter var stabil."}</p>` : ""}
  <div class="km-grid"><section class="box" id="kmPlot">${chart()}</section>
  <section class="box"><h2>Hva endret seg?</h2>
- ${table(
-   ["Regnskap", a, b, "Endring", "Vekst"],
-   [
-     ["Brutto drift", "gross"],
-     ["Netto drift", "net"],
-     ["Lønnsutgifter¹", "pay"],
-     ["Kjøp fra private²", "private"],
-   ].map(([l, k]) => pairMoney(l, currency(x, k, a), currency(z, k, b))),
-   "Helse og omsorg i faste kroner",
- )}
- ${table(["Befolkning", a, b, "Endring"], [line("Innbyggere", x?.pop, z?.pop, 0), line("80 år og eldre", x?.older, z?.older, 0)], "Befolkning 31. desember")}
+ <div id="kmAccounts">${accountTables()}</div>
  <p class="hint">¹ Etter sykelønnsrefusjon. ² Art 370 gjelder tjenester som erstatter kommunens egne tjenester. Den kan ikke brukes som mål på vikarbyrå. Radene overlapper.</p></section></div>`;
   }
   function chart() {
     const options = select("kmMetric", "Vis utvikling i", plotLabels, plot);
-    const ys = dates.filter((y) => y <= b && at(code, y));
+    const ys = periodView.isOpen("kmYears")
+      ? periodView.range(a, b)
+      : dates.filter((y) => y <= b && at(code, y));
     const sets = [code, peer].map((k) => ys.map((y) => values(k, y)[plot]));
     const points = sets.flat().filter((v) => v != null);
     const legend = `<div class="wflegend"><span>● ${name(code)}</span><span>◆ ${name(peer)}</span></div>`;
@@ -316,11 +404,11 @@ const municipalities = (() => {
  <p class="hint">¹ Per innbygger i ${b}-kroner. Kartleggingen gjelder kun innleide sykepleiere. Direkte ansatte vikarer, ekstrahjelp og andre yrker er utenfor. Null betyr rapportert null. «–» betyr manglende tall.</p>
  ${a < 2023 || b < 2024 ? '<button data-kmperiod="2024">Sammenlign 2024–2025</button>' : ""}
  <h3>Ansatte uten vikarer · KS</h3>
- ${table(["Helse, pleie og omsorg", a, b, "Endring"], [line("Årsverk", x?.staff, z?.staff), line("Andel på heltid", x?.full, z?.full, 1, " %"), line("Snittstilling", x?.size, z?.size, 1, " %")], "KS per 1. desember")}
+ <div id="kmKs">${staffTable(true)}</div>
  <p class="hint">KS utelater blant annet vikarer, lærlinger og kortvarige arbeidsforhold. Utvalget gir en indikasjon på egen bemanning. Det teller ikke bare fast ansatte. Heltid beskriver arbeidstid, ikke ansettelsesform.</p>
  </div><div>
  <h3>Avtalte årsverk · SSB</h3>
- ${table(["Tjeneste", a, b, "Endring"], [line("Omsorg i alt", x?.care, z?.care, 0), line("Herav brukerrettet", x?.patients, z?.patients, 0), line("Herav sykepleiere", x?.nurses, z?.nurses, 0), line("Leger per 10 000 innb.", x?.doctors, z?.doctors)], "Årsverk i omsorgen og legedekning")}
+ <div id="kmSsb">${staffTable(false)}</div>
  <p class="hint">SSB og KS dekker ulike deler av tjenestene. Differansen mellom dem er ikke antallet vikarer. Undergruppene kan overlappe.</p>
  ${
    code === "1506"
@@ -375,6 +463,7 @@ const municipalities = (() => {
     );
   }
   function services(x, z) {
+    const period = periodView.columns("kmYears", a, b);
     const groups = [7, 4, 3, 0, 1, 2, 5, 6, ...(a === 2015 ? [10] : [])];
     const rows = groups
       .map((i) => {
@@ -401,11 +490,10 @@ const municipalities = (() => {
     return `<div class="line"><h2>Hvor gikk pengene?</h2>${select("kmScale", "Vis beløp", { resident: "Per innbygger", total: "Kommunen totalt" }, scale)}</div>
  <p>Brutto drift for helse og omsorg i ${b}-kroner. ${x && z && rows[0].d != null ? `Størst utslag kom innen <b>${functions[rows[0].i].toLowerCase()}</b> med ${shown(rows[0].d, true)}. ` : ""}Siste kolonne viser hvor mye lønnsutgiftene endret seg innen samme tjeneste.</p>
  ${table(
-   ["Tjeneste", a, b, "Endring", "Herav lønnsendring"],
+   ["Tjeneste", ...period, "Endring", "Herav lønnsendring"],
    rows.map(({ i, v, w, d, pay }) => [
      functions[i] + `<small>${i === 7 ? "254 / 257 + 258" : codes[i]}</small>`,
-     shown(v),
-     shown(w),
+     ...period.map((y) => shown(sub(i, y))),
      `<div class="km-bar">${shown(d, true)}<i style="width:${(Math.abs(d) * 100) / max}%;background:${d < 0 ? "var(--red)" : "var(--teal)"}"></i></div>`,
      shown(pay, true),
    ]),
@@ -415,19 +503,27 @@ const municipalities = (() => {
  ${
    b >= 2024
      ? table(
-         ["Herav hjemmetjenester", a, b],
-         [8, 9].map((i) => [functions[i], shown(sub(i, a)), shown(sub(i, b))]),
+         ["Herav hjemmetjenester", ...period],
+         [8, 9].map((i) => [
+           functions[i],
+           ...period.map((y) => shown(sub(i, y))),
+         ]),
          "Hjemmetjenester fra 2024",
        )
      : ""
  }
  <div class="line"><h3>Hvordan ble andre tjenester prioritert?</h3>${select("kmMeasure", "Regnskapsmål", { gross: "Brutto drift", net: "Netto drift", pay: "Lønnsutgifter" }, metric)}</div>
  ${table(
-   ["Tjenesteområde", a, b, "Endring", "Vekst"],
+   ["Tjenesteområde", ...period, "Endring", "Vekst"],
    ["Helse og omsorg", ...sectors].map((l, j) => {
      const v = category(x, a, j - 1),
        w = category(z, b, j - 1);
-     return [l, shown(v), shown(w), shown(diff(v, w), true), pct(change(v, w))];
+     return [
+       l,
+       ...period.map((y) => shown(category(at(code, y), y, j - 1))),
+       shown(diff(v, w), true),
+       pct(change(v, w)),
+     ];
    }),
    "Kommunens tjenesteområder",
  )}
@@ -577,6 +673,7 @@ const municipalities = (() => {
  <section id="kmAll" class="box"><h2>Alle kommuner</h2><p>Velg en kommune for å åpne regnskapet. Endring i byråutgifter gjelder innleide sykepleiere per innbygger, justert for KPI.</p>
  <div class="line"><input type="search" id="kmFind" aria-label="Søk etter kommune" placeholder="Navn eller kommunenummer" value="${esc(query)}">
  ${select("kmOrder", "Sorter etter", { growth: "Realvekst per innbygger", pc: "Brutto drift per innbygger", share: "Endret andel av netto drift", rate: "Endring i årsverk per 10 000", staff: "Vekst i KS-årsverk", agency: "Sykepleierbyrå per innbygger", byChange: "Endring i byrå per innbygger" }, order)}</div><div id="kmList"></div></section>${methods()}`;
+    municipalYears();
     rank();
   }
   const hash = () => `#kommuner/${code}/${a}/${b}/${peer}`;
