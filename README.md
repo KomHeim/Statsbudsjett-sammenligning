@@ -1,5 +1,7 @@
 # Statsbudsjettet 2010–2027
 
+[**Åpne den interaktive analysen på GitHub Pages**](https://komheim.github.io/Statsbudsjett-sammenligning/)
+
 [Last ned prosjektet som ZIP](https://github.com/KomHeim/Statsbudsjett-sammenligning/archive/refs/heads/main.zip), pakk det ut og åpne **index.html** i en oppdatert nettleser. Behold mappen `data` ved siden av nettsiden. Appen leser data lokalt uten server eller eksterne skript. Bare kildelenkene krever internett.
 
 ## Slik undersøker du et beløp
