@@ -1,0 +1,3991 @@
+{
+  "922727457": {
+    "task": "Formidle kunnskap om terrorangrepene 22. juli 2011 og undervise om demokrati",
+    "missing": "Elevers læringsutbytte",
+    "name": "22. juli-senteret",
+    "metrics": [
+      {
+        "name": "Besøk (2024 = 100)",
+        "kind": "volume",
+        "unit": "indeks",
+        "values": {
+          "2024": 100,
+          "2025": 106.2
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175106/?ch=2#kap4-p515"
+      }
+    ],
+    "note": "Senteret hadde 24 978 besøk i 2025. Besøkstallet måler rekkevidde, ikke hva elevene lærte.",
+    "links": []
+  },
+  "914459265": {
+    "task": "Føre tilsyn med advokater og behandle bevillinger",
+    "missing": "Behandlingstid for bevillinger",
+    "name": "Advokattilsynet"
+  },
+  "971551151": {
+    "task": "Forvalte prestetjenesten og støtte menighetene i bispedømmet",
+    "missing": "Andel besatte prestestillinger",
+    "name": "Agder og Telemark bispedømmeråd"
+  },
+  "974763575": {
+    "task": "Forvalte prestetjenesten og støtte menighetene i bispedømmet",
+    "missing": "Andel besatte prestestillinger",
+    "name": "Bjørgvin bispedømeråd"
+  },
+  "974760533": {
+    "task": "Forvalte prestetjenesten og støtte menighetene i bispedømmet",
+    "missing": "Andel besatte prestestillinger",
+    "name": "Borg bispedømmeråd"
+  },
+  "974761610": {
+    "task": "Forvalte prestetjenesten og støtte menighetene i bispedømmet",
+    "missing": "Andel besatte prestestillinger",
+    "name": "Hamar bispedømmeråd"
+  },
+  "971367601": {
+    "task": "Forvalte prestetjenesten og støtte menighetene i bispedømmet",
+    "missing": "Andel besatte prestestillinger",
+    "name": "Møre bispedømmeråd"
+  },
+  "974764407": {
+    "task": "Forvalte prestetjenesten og støtte menighetene i bispedømmet",
+    "missing": "Andel besatte prestestillinger",
+    "name": "Nidaros bispedømmeråd"
+  },
+  "974764946": {
+    "task": "Forvalte prestetjenesten og støtte menighetene i bispedømmet",
+    "missing": "Andel besatte prestestillinger",
+    "name": "Nord-Hålogaland bispedømmeråd"
+  },
+  "974761475": {
+    "task": "Forvalte prestetjenesten og støtte menighetene i bispedømmet",
+    "missing": "Andel besatte prestestillinger",
+    "name": "Oslo bispedømmeråd"
+  },
+  "974763222": {
+    "task": "Forvalte prestetjenesten og støtte menighetene i bispedømmet",
+    "missing": "Andel besatte prestestillinger",
+    "name": "Stavanger bispedømmeråd"
+  },
+  "974764709": {
+    "task": "Forvalte prestetjenesten og støtte menighetene i bispedømmet",
+    "missing": "Andel besatte prestestillinger",
+    "name": "Sør-Hålogaland bispedømmeråd"
+  },
+  "974762498": {
+    "task": "Forvalte prestetjenesten og støtte menighetene i bispedømmet",
+    "missing": "Andel besatte prestestillinger",
+    "name": "Tunsberg bispedømmeråd"
+  },
+  "983887457": {
+    "task": "Utforme politikk for arbeidsliv, velferd, pensjon og integrering",
+    "missing": "",
+    "name": "Arbeids- og inkluderingsdepartementet"
+  },
+  "889640782": {
+    "task": "Følge opp arbeidssøkere, forvalte ytelser og bistå personer som trenger hjelp til å komme i arbeid",
+    "missing": "Overgang til arbeid etter oppfølging",
+    "name": "Arbeids- og velferdsetaten (NAV)",
+    "metrics": [
+      {
+        "name": "Søknader med frist, behandlingstid",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 53,
+          "2025": 50
+        },
+        "src": "https://www.nav.no/_/en/attachment/inline/b3493af1-037d-4f41-aaa6-631ac4565ca3%3A5e407ef10e9152cc1d00a940353ce5ab4b9f74e1/%C3%85rsrapport%202025.pdf#page=56"
+      },
+      {
+        "name": "Klager i første instans",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 73,
+          "2025": 76
+        },
+        "src": "https://www.nav.no/_/en/attachment/inline/b3493af1-037d-4f41-aaa6-631ac4565ca3%3A5e407ef10e9152cc1d00a940353ce5ab4b9f74e1/%C3%85rsrapport%202025.pdf#page=56"
+      },
+      {
+        "name": "Klager i klageinstansen",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 127,
+          "2025": 108
+        },
+        "src": "https://www.nav.no/_/en/attachment/inline/b3493af1-037d-4f41-aaa6-631ac4565ca3%3A5e407ef10e9152cc1d00a940353ce5ab4b9f74e1/%C3%85rsrapport%202025.pdf#page=56"
+      },
+      {
+        "name": "Anker i klageinstansen",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 160,
+          "2025": 112
+        },
+        "src": "https://www.nav.no/_/en/attachment/inline/b3493af1-037d-4f41-aaa6-631ac4565ca3%3A5e407ef10e9152cc1d00a940353ce5ab4b9f74e1/%C3%85rsrapport%202025.pdf#page=56"
+      },
+      {
+        "name": "Behandlede søknader med frist",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2024": 1225918,
+          "2025": 1320247
+        },
+        "src": "https://www.nav.no/_/en/attachment/inline/b3493af1-037d-4f41-aaa6-631ac4565ca3%3A5e407ef10e9152cc1d00a940353ce5ab4b9f74e1/%C3%85rsrapport%202025.pdf#page=56"
+      },
+      {
+        "name": "Restanser, alle sakstyper i tabell 10",
+        "kind": "backlog",
+        "unit": "saker",
+        "values": {
+          "2024": 221487,
+          "2025": 242325
+        },
+        "src": "https://www.nav.no/_/en/attachment/inline/b3493af1-037d-4f41-aaa6-631ac4565ca3%3A5e407ef10e9152cc1d00a940353ce5ab4b9f74e1/%C3%85rsrapport%202025.pdf#page=56"
+      },
+      {
+        "name": "Gjennomsnittlig liggetid i restanse",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 148,
+          "2025": 174
+        },
+        "src": "https://www.nav.no/_/en/attachment/inline/b3493af1-037d-4f41-aaa6-631ac4565ca3%3A5e407ef10e9152cc1d00a940353ce5ab4b9f74e1/%C3%85rsrapport%202025.pdf#page=56"
+      },
+      {
+        "name": "Unge i arbeid, faktisk andel i tabell 4",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2024": 18.5,
+          "2025": 18.6
+        },
+        "src": "https://www.nav.no/_/en/attachment/inline/b3493af1-037d-4f41-aaa6-631ac4565ca3%3A5e407ef10e9152cc1d00a940353ce5ab4b9f74e1/%C3%85rsrapport%202025.pdf#page=18"
+      },
+      {
+        "name": "Innbyggere som vurderer tjenesten som god, uten «vet ikke»",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 58,
+          "2025": 63
+        },
+        "src": "https://www.dfo.no/undersokelser/innbyggerundersokelsen/tilfredshet-med-offentlige-tjenester"
+      }
+    ],
+    "note": "Søknadene med frist ble behandlet raskere i 2025, men de uavsluttede sakene lå lenger. Søknads- og restansetall i tabell 10 utelater sykepenger. Arbeidsmålet gjelder juli–september. Den justerte arbeidsindikatoren falt selv om den faktiske andelen steg svakt.",
+    "links": []
+  },
+  "971525681": {
+    "task": "Avgjøre kollektive tvister om tariffavtaler og arbeidsfred",
+    "missing": "",
+    "name": "Arbeidsretten",
+    "metrics": [
+      {
+        "name": "Fra stevning til hovedforhandling, ca.",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 222,
+          "2025": 174
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175670/?ch=2#kap6-p523"
+      },
+      {
+        "name": "Avsagte dommer",
+        "kind": "volume",
+        "unit": "dommer",
+        "values": {
+          "2024": 19,
+          "2025": 11
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175670/?ch=2#kap6-p523"
+      }
+    ],
+    "note": "Måneder er regnet om med 30 dager per måned. Små saksvolumer gir store utslag.",
+    "links": []
+  },
+  "974761211": {
+    "task": "Kontrollere arbeidsmiljø og følge opp lovbrudd",
+    "missing": "Andel pålegg rettet innen fristen",
+    "name": "Arbeidstilsynet",
+    "metrics": [
+      {
+        "name": "Tilsyn, omtrent",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2024": 13000,
+          "2025": 14000
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175670/?ch=2#kap6-p454"
+      }
+    ],
+    "note": "Departementet oppgir nesten 13 000 tilsyn i 2024 og over 14 000 i 2025. Tallene er avrundet.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20252026/id3123398/?ch=2#kap6-9-4-p425"
+    ]
+  },
+  "971526378": {
+    "task": "Utdanne arkitekter og designere og drive forskning og kunstnerisk utvikling",
+    "missing": "",
+    "name": "Arkitektur- og designhøgskolen i Oslo AHO"
+  },
+  "961181399": {
+    "task": "Sikre og tilgjengeliggjøre arkiver og føre tilsyn med offentlig arkivhold",
+    "missing": "",
+    "name": "Arkivverket",
+    "metrics": [
+      {
+        "name": "Publiserte sider i Digitalarkivet",
+        "kind": "volume",
+        "unit": "mill.",
+        "values": {
+          "2023": 15,
+          "2024": 13.9,
+          "2025": 14.5
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#tabx41"
+      },
+      {
+        "name": "Gjennomførte tilsyn",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2023": 27,
+          "2024": 55,
+          "2025": 18
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#tabx41"
+      }
+    ]
+  },
+  "919666102": {
+    "task": "Samle og formidle kunnskap om arter, naturtyper og risiko for tap av natur",
+    "missing": "Andel oppdaterte artsvurderinger",
+    "name": "Artsdatabanken"
+  },
+  "972417793": {
+    "task": "Utforme politikk for barn, familier, forbrukere og tros- og livssynssamfunn",
+    "missing": "",
+    "name": "Barne- og familiedepartementet"
+  },
+  "986128433": {
+    "task": "Forvalte statlig barnevern og familievern og utvikle faglig støtte til kommunene",
+    "missing": "Andel barn med rett tiltak innen fristen",
+    "name": "Barne-, ungdoms- og familiedirektoratet",
+    "metrics": [
+      {
+        "name": "Innbyggernes vurdering av barnevernet samlet, uten «vet ikke»",
+        "kind": "context",
+        "unit": "%",
+        "values": {
+          "2023": 54,
+          "2025": 58
+        },
+        "src": "https://www.dfo.no/undersokelser/innbyggerundersokelsen/tilfredshet-med-offentlige-tjenester"
+      },
+      {
+        "name": "Uavsluttede saker om rettferdsvederlag",
+        "kind": "backlog",
+        "unit": "saker",
+        "values": {
+          "2024": 504,
+          "2025": 712
+        },
+        "src": "https://www.bufdir.no/siteassets/om-bufdir-og-bufetat/arsrapporter/2025/vedlegg-2025/arsrapport-2025.pdf#page=67"
+      }
+    ],
+    "note": "Bufdir oppgir at det kom inn 60 % flere saker om rettferdsvederlag i 2025. Det påvirker restansene. Målet dekker bare en liten del av arbeidet. Innbyggerundersøkelsen omfatter også kommunalt barnevern.",
+    "links": [
+      "https://www.bufdir.no/siteassets/om-bufdir-og-bufetat/arsrapporter/2025/vedlegg-2025/arsrapport-2025.pdf#page=67"
+    ]
+  },
+  "971527765": {
+    "task": "Fremme barns interesser og følge opp barns rettigheter",
+    "missing": "Andel anbefalinger fulgt opp",
+    "name": "Barneombudet",
+    "metrics": [
+      {
+        "name": "Høringssvar",
+        "kind": "volume",
+        "unit": "svar",
+        "values": {
+          "2025": 44
+        },
+        "src": "https://www.barneombudet.no/uploads/documents/Publikasjoner/Arsrapporter-og-tildelingsbrev/Arsrapport-2025.pdf#page=5"
+      },
+      {
+        "name": "Svar på spørsmål og innspill om barns rettigheter",
+        "kind": "volume",
+        "unit": "svar",
+        "values": {
+          "2025": 536
+        },
+        "src": "https://www.barneombudet.no/uploads/documents/Publikasjoner/Arsrapporter-og-tildelingsbrev/Arsrapport-2025.pdf#page=5"
+      },
+      {
+        "name": "Inn- og utgående dokumenter",
+        "kind": "context",
+        "unit": "dokumenter",
+        "values": {
+          "2022": 2764,
+          "2023": 3019,
+          "2024": 2866,
+          "2025": 3069
+        },
+        "src": "https://www.barneombudet.no/uploads/documents/Publikasjoner/Arsrapporter-og-tildelingsbrev/Arsrapport-2025.pdf#page=5"
+      }
+    ]
+  },
+  "995710757": {
+    "task": "Avgjøre tvangssaker innen barnevern og helse",
+    "missing": "Andel saker avgjort innen frist",
+    "name": "Barneverns- og helsenemnda",
+    "metrics": [
+      {
+        "name": "Muntlig behandling, ordinære barnevernssaker",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2023": 77,
+          "2024": 83,
+          "2025": 89
+        },
+        "src": "https://img0.custompublish.com/getfile.php/5490770.2970.mzmsnnsi7mzqp7/%C3%85rsrapport%2BBVHN%2B2025%2B-endelig%2Bpr%2B300426.pdf?return=www.bvhn.no#page=12"
+      },
+      {
+        "name": "Skriftlig behandling, ordinære barnevernssaker",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2023": 53,
+          "2024": 57,
+          "2025": 57
+        },
+        "src": "https://img0.custompublish.com/getfile.php/5490770.2970.mzmsnnsi7mzqp7/%C3%85rsrapport%2BBVHN%2B2025%2B-endelig%2Bpr%2B300426.pdf?return=www.bvhn.no#page=12"
+      },
+      {
+        "name": "Muntlig behandling, helse- og omsorgstjenesteloven",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2023": 29,
+          "2024": 28,
+          "2025": 27
+        },
+        "src": "https://img0.custompublish.com/getfile.php/5490770.2970.mzmsnnsi7mzqp7/%C3%85rsrapport%2BBVHN%2B2025%2B-endelig%2Bpr%2B300426.pdf?return=www.bvhn.no#page=12"
+      },
+      {
+        "name": "Skriftlig behandling, helse- og omsorgstjenesteloven",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2023": 18,
+          "2024": 18,
+          "2025": 17
+        },
+        "src": "https://img0.custompublish.com/getfile.php/5490770.2970.mzmsnnsi7mzqp7/%C3%85rsrapport%2BBVHN%2B2025%2B-endelig%2Bpr%2B300426.pdf?return=www.bvhn.no#page=12"
+      },
+      {
+        "name": "Muntlig behandling av ordinær barnevernsklage",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2023": 6,
+          "2024": 6,
+          "2025": 7
+        },
+        "src": "https://img0.custompublish.com/getfile.php/5490770.2970.mzmsnnsi7mzqp7/%C3%85rsrapport%2BBVHN%2B2025%2B-endelig%2Bpr%2B300426.pdf?return=www.bvhn.no#page=14"
+      },
+      {
+        "name": "Muntlig klagebehandling, helse- og omsorgstjenesteloven",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2023": 6,
+          "2024": 5,
+          "2025": 6
+        },
+        "src": "https://img0.custompublish.com/getfile.php/5490770.2970.mzmsnnsi7mzqp7/%C3%85rsrapport%2BBVHN%2B2025%2B-endelig%2Bpr%2B300426.pdf?return=www.bvhn.no#page=14"
+      }
+    ]
+  },
+  "980633446": {
+    "task": "Gi råd om etiske og samfunnsmessige sider ved bioteknologi",
+    "missing": "Andel høringer besvart innen frist",
+    "name": "Bioteknologirådet",
+    "metrics": [
+      {
+        "name": "Saker behandlet på rådsmøter",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2021": 18,
+          "2022": 14,
+          "2023": 15,
+          "2024": 23,
+          "2025": 14
+        },
+        "src": "https://bioteknologiradet.no/wp-content/uploads/2026/04/Bioteknologiradets-arsrapport-2025.UU_.pdf#page=8"
+      }
+    ]
+  },
+  "925775908": {
+    "task": "Håndheve god handelsskikk mellom aktører i dagligvarebransjen",
+    "missing": "Andel avsluttede saker uten gjentatte brudd",
+    "name": "Dagligvaretilsynet"
+  },
+  "974761467": {
+    "task": "Veilede om personvern, føre tilsyn og behandle klager",
+    "missing": "Median tid til avgjørelse",
+    "name": "Datatilsynet",
+    "metrics": [
+      {
+        "name": "Vedtak og pålegg (2024 = 100)",
+        "kind": "volume",
+        "unit": "indeks",
+        "values": {
+          "2024": 100,
+          "2025": 174
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175298/?ch=2#kap5-p682"
+      },
+      {
+        "name": "Nye saker",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2024": 4736,
+          "2025": 5532
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175298/?ch=2#kap5-p680"
+      }
+    ],
+    "note": "Departementet oppgir kortere behandlingstid. Antall vedtak og pålegg viser aktivitet og påvirkes av sakstilgangen.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175298/?ch=2#kap5-p680"
+    ]
+  },
+  "999148603": {
+    "task": "Gi forskningsetiske råd, behandle saker og utarbeide retningslinjer",
+    "missing": "Behandlingstid for forskningsetiske saker",
+    "name": "De nasjonale forskningsetiske komiteene"
+  },
+  "971578807": {
+    "task": "Gi videregående opplæring med samisk språk og kultur",
+    "missing": "Fullføring på normert tid",
+    "name": "De samiske videregående skoler, Karasjok og Kautokeino"
+  },
+  "932931311": {
+    "task": "Levere og utvikle sikre digitale fellestjenester for departementene",
+    "missing": "Oppetid for kritiske tjenester",
+    "name": "Departementenes digitaliseringsorganisasjon (DIO)"
+  },
+  "974761424": {
+    "task": "Levere sikkerhet, lokaler og administrative fellestjenester til departementene",
+    "missing": "Andel oppdrag levert innen avtalt tid",
+    "name": "Departementenes sikkerhets- og serviceorganisasjon (DSS)",
+    "metrics": [
+      {
+        "name": "Rapporterte avtalebrudd",
+        "kind": "error",
+        "unit": "brudd",
+        "values": {
+          "2021": 0,
+          "2022": 0,
+          "2023": 0,
+          "2024": 1,
+          "2025": 0
+        },
+        "src": "https://www.regjeringen.no/contentassets/9c922694cba941a5884132809284fe07/2025_arsrapport-dss.pdf#page=23"
+      },
+      {
+        "name": "Andre kundeklager",
+        "kind": "error",
+        "unit": "klager",
+        "values": {
+          "2021": 8,
+          "2022": 5,
+          "2023": 4,
+          "2024": 4,
+          "2025": 3
+        },
+        "src": "https://www.regjeringen.no/contentassets/9c922694cba941a5884132809284fe07/2025_arsrapport-dss.pdf#page=23"
+      }
+    ],
+    "note": "Svært få klager. En endring på én sak kan gi stort utslag. Oppgaver er også flyttet til Departementenes digitaliseringsorganisasjon.",
+    "links": [
+      "https://www.regjeringen.no/contentassets/9c922694cba941a5884132809284fe07/2025_arsrapport-dss.pdf#page=23"
+    ]
+  },
+  "980301788": {
+    "task": "Gi praktisk-teologisk utdanning til kommende prester",
+    "missing": "Fullføring på normert tid",
+    "name": "Det praktisk-teologiske seminar"
+  },
+  "932384469": {
+    "task": "Utforme politikk for digitalisering, statlig forvaltning og arbeidsgiveransvar",
+    "missing": "",
+    "name": "Digitaliserings- og forvaltningsdepartementet"
+  },
+  "991825827": {
+    "task": "Drifte nasjonale fellesløsninger som ID-porten og Altinn og samordne digitalisering",
+    "missing": "Andel vellykkede innlogginger",
+    "name": "Digitaliseringsdirektoratet",
+    "note": "Virksomhetene leverer erklæringene selv. Økt bruk dokumenterer ikke at nettsidene er mer tilgjengelige. Gevinsten er et anslag fra Digdir.",
+    "links": [
+      "https://www.digdir.no/media/6966/download#page=3",
+      "https://www.digdir.no/media/6966/download#page=25"
+    ],
+    "metrics": [
+      {
+        "name": "Tilgjengelighetserklæringer for offentlige nettsteder og apper",
+        "kind": "volume",
+        "unit": "erklæringer",
+        "values": {
+          "2022": 518,
+          "2023": 5278,
+          "2024": 6816,
+          "2025": 8577
+        },
+        "src": "https://www.digdir.no/media/6966/download#page=3"
+      },
+      {
+        "name": "Beregnet gevinst fra fellesløsninger, løpende priser",
+        "kind": "context",
+        "unit": "mill. kr",
+        "values": {
+          "2024": 992,
+          "2025": 1291
+        },
+        "src": "https://www.digdir.no/media/6966/download#page=25"
+      }
+    ]
+  },
+  "974760223": {
+    "task": "Forvalte byggereglene, veilede og føre tilsyn med byggevarer",
+    "missing": "Andel produktsaker avsluttet innen frist",
+    "name": "Direktoratet for byggkvalitet",
+    "metrics": [
+      {
+        "name": "Avsluttede klager, sentral godkjenning",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2023": 58,
+          "2024": 41,
+          "2025": 62
+        },
+        "src": "https://www.regjeringen.no/contentassets/8774a0bd274047478db22e206a24e2a1/2025_arsrapport_dibk.pdf#page=25"
+      }
+    ]
+  },
+  "915933149": {
+    "task": "Samordne digitalisering i helsevesenet og utvikle standarder for helseopplysninger",
+    "missing": "Utbredelse av felles standarder",
+    "name": "Direktoratet for e-helse"
+  },
+  "933024091": {
+    "task": "Behandle eksportlisenser og veilede om sanksjoner",
+    "missing": "Median behandlingstid for lisenser",
+    "name": "Direktoratet for eksportkontroll og sanksjoner (DEKSA)",
+    "metrics": [
+      {
+        "name": "Eksport av forsvarsmateriell, median ved årsslutt",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2025": 33
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175636/?ch=2#kap7-p99"
+      },
+      {
+        "name": "Utstedte eksportlisenser",
+        "kind": "volume",
+        "unit": "lisenser",
+        "values": {
+          "2025": 2475
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175636/?ch=2#kap7-p99"
+      }
+    ]
+  },
+  "986252932": {
+    "task": "Drifte lønns- og regnskapstjenester og gi råd om styring og offentlige anskaffelser",
+    "missing": "Andel lønnsutbetalinger uten retting",
+    "name": "Direktoratet for forvaltning og økonomistyring (DFØ)",
+    "metrics": [
+      {
+        "name": "Kostnad per lønnsslipp",
+        "kind": "intensity",
+        "unit": "kr",
+        "values": {
+          "2023": 15,
+          "2024": 11,
+          "2025": 12
+        },
+        "src": "https://www.regjeringen.no/contentassets/a51e3fb5c0b1446f8a1fd5aa9548553d/dfos-arsrapport-2025.pdf#page=8"
+      },
+      {
+        "name": "Kostnad per foreldre- eller sykepengerefusjon",
+        "kind": "intensity",
+        "unit": "kr",
+        "values": {
+          "2023": 73,
+          "2024": 74,
+          "2025": 68
+        },
+        "src": "https://www.regjeringen.no/contentassets/a51e3fb5c0b1446f8a1fd5aa9548553d/dfos-arsrapport-2025.pdf#page=8"
+      },
+      {
+        "name": "Kostnad per reiseregning eller utleggsrefusjon",
+        "kind": "intensity",
+        "unit": "kr",
+        "values": {
+          "2023": 10,
+          "2024": 7,
+          "2025": 7.5
+        },
+        "src": "https://www.regjeringen.no/contentassets/a51e3fb5c0b1446f8a1fd5aa9548553d/dfos-arsrapport-2025.pdf#page=8"
+      },
+      {
+        "name": "Kostnad per inngående faktura",
+        "kind": "intensity",
+        "unit": "kr",
+        "values": {
+          "2023": 13,
+          "2024": 12,
+          "2025": 11
+        },
+        "src": "https://www.regjeringen.no/contentassets/a51e3fb5c0b1446f8a1fd5aa9548553d/dfos-arsrapport-2025.pdf#page=8"
+      },
+      {
+        "name": "Kostnad per utgående faktura",
+        "kind": "intensity",
+        "unit": "kr",
+        "values": {
+          "2023": 3.8,
+          "2024": 3.9,
+          "2025": 3.6
+        },
+        "src": "https://www.regjeringen.no/contentassets/a51e3fb5c0b1446f8a1fd5aa9548553d/dfos-arsrapport-2025.pdf#page=8"
+      }
+    ],
+    "note": "Stykkprisene er allerede prisjustert av DFØ etter Finansdepartementets sats. Lavere enhetskostnad trekker opp. Totalt driftsbeløp er justert med KPI. Begge mål påvirkes av samme underliggende kostnader.",
+    "links": [
+      "https://www.regjeringen.no/contentassets/a51e3fb5c0b1446f8a1fd5aa9548553d/dfos-arsrapport-2025.pdf#page=8"
+    ]
+  },
+  "974788985": {
+    "task": "Forvalte utdanningsordninger, samordne opptak og godkjenne utenlandsk utdanning",
+    "missing": "Behandlingstid for godkjenning",
+    "name": "Direktoratet for høyere utdanning og kompetanse",
+    "note": "Mange søknader om utenlandsk utdanning ble behandlet i 2025. Departementet peker fortsatt på lang behandlingstid i flere ordninger.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175106/?ch=2#kap4-p759"
+    ]
+  },
+  "986339523": {
+    "task": "Forvalte programmer for internasjonalisering og kvalitet i høyere utdanning",
+    "missing": "Andel prosjekter som når målene",
+    "name": "Direktoratet for internasjonalisering og kvalitetsutvikling i høyere utdanning (Diku)"
+  },
+  "974761122": {
+    "task": "Vurdere, godkjenne og overvåke legemidler og medisinsk utstyr",
+    "missing": "",
+    "name": "Direktoratet for medisinske produkter",
+    "metrics": [
+      {
+        "name": "Metodevurdering av sykehuslegemidler",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 240,
+          "2025": 144
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175316/?ch=2#kap4-p741"
+      },
+      {
+        "name": "Metodevurdering av blåreseptlegemidler",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 111,
+          "2025": 102
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175316/?ch=2#kap4-p741"
+      }
+    ]
+  },
+  "974760282": {
+    "task": "Behandle mineralsaker og føre tilsyn med mineraluttak og sikring",
+    "missing": "Andel tilsynsavvik lukket innen frist",
+    "name": "Direktoratet for mineralforvaltning med Bergmesteren for svalbard",
+    "metrics": [
+      {
+        "name": "Avsluttede dokumenttilsyn om sikring og mulige ulovlige uttak",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2024": 46,
+          "2025": 79
+        },
+        "src": "https://dirmin.no/arkiv/sites/default/files/arsrapport_dmf_2025.pdf#page=25"
+      }
+    ]
+  },
+  "990382840": {
+    "task": "Bygge ut og forvalte Nødnett",
+    "missing": "Oppetid i Nødnett",
+    "name": "Direktoratet for nødkommunikasjon (DNK)"
+  },
+  "886028482": {
+    "task": "Forvalte romprogrammer og bidra til norsk bruk av satellittdata",
+    "missing": "Andel prosjekter levert etter plan",
+    "name": "Direktoratet for romvirksomhet"
+  },
+  "974760983": {
+    "task": "Samordne samfunnssikkerhet, sivil beredskap og forebygging av ulykker",
+    "missing": "Andel øvingsfunn fulgt opp innen frist",
+    "name": "Direktoratet for samfunnssikkerhet og beredskap (DSB)",
+    "metrics": [
+      {
+        "name": "Innsatser i Sivilforsvaret",
+        "kind": "context",
+        "unit": "innsatser",
+        "values": {
+          "2023": 190,
+          "2024": 182,
+          "2025": 146
+        },
+        "src": "https://www.regjeringen.no/globalassets/departementene/jd/dokumenter/tildelingsbrev-og-arsrapporter/2025/arsrapport-dsb-2025.pdf#page=12"
+      },
+      {
+        "name": "Oppetid i Nødnett",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2024": 99.8,
+          "2025": 99.84
+        },
+        "src": "https://www.regjeringen.no/globalassets/departementene/jd/dokumenter/tildelingsbrev-og-arsrapporter/2025/arsrapport-dsb-2025.pdf#page=52"
+      }
+    ],
+    "note": "Behov for innsats varierer med hendelser og vær. Færre oppdrag er ikke nødvendigvis svakere beredskap.",
+    "links": []
+  },
+  "867668292": {
+    "task": "Regulere strålebruk og atomsikkerhet og opprettholde atomberedskap",
+    "missing": "Andel avvik lukket i tide",
+    "name": "Direktoratet for strålevern og atomsikkerhet"
+  },
+  "971277882": {
+    "task": "Forvalte bistandsmidler, gi faglige råd og følge opp resultater",
+    "missing": "Andel evaluerte tiltak med dokumentert måloppnåelse",
+    "name": "Direktoratet for utviklingssamarbeid (NORAD)",
+    "metrics": [
+      {
+        "name": "Driftsmidler som andel av tilskuddsmidler",
+        "kind": "intensity",
+        "unit": "%",
+        "values": {
+          "2023": 1.66,
+          "2024": 1.65,
+          "2025": 1.57
+        },
+        "src": "https://www.norad.no/contentassets/ec44c45d96a14ce6b75992b6b8fe490d/arsrapport-norad-2025---sendt-ud_kld.pdf#page=13"
+      }
+    ],
+    "note": "Norad bruker forholdet mellom tildelte midler som effektivitetsindikator. En lavere andel kan også skyldes større tilskudd. Bistandens virkninger må vurderes separat.",
+    "links": [
+      "https://www.norad.no/contentassets/ec44c45d96a14ce6b75992b6b8fe490d/arsrapport-norad-2025---sendt-ud_kld.pdf#page=13"
+    ]
+  },
+  "988681954": {
+    "task": "Avgjøre klager om diskriminering og trakassering",
+    "missing": "",
+    "name": "Diskrimineringsnemnda",
+    "metrics": [
+      {
+        "name": "Behandlingstid",
+        "kind": "time",
+        "unit": "md.",
+        "values": {
+          "2024": 12.7,
+          "2025": 13.1
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#kap4-p799"
+      },
+      {
+        "name": "Avsluttede klagesaker",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2024": 381,
+          "2025": 661
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#kap4-p799"
+      },
+      {
+        "name": "Restanser",
+        "kind": "backlog",
+        "unit": "saker",
+        "values": {
+          "2024": 758,
+          "2025": 800
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#kap4-p799"
+      }
+    ]
+  },
+  "984195796": {
+    "task": "Avgjøre sivile tvister og straffesaker og sikre forsvarlig rettergang",
+    "missing": "",
+    "name": "Domstolene i Norge",
+    "metrics": [
+      {
+        "name": "Tingrett, tvistesaker",
+        "kind": "time",
+        "unit": "md.",
+        "values": {
+          "2021": 5.6,
+          "2022": 5.6,
+          "2023": 5.3,
+          "2024": 5.3,
+          "2025": 5.3
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#tabx14"
+      },
+      {
+        "name": "Lagmannsrett, anker over sivile dommer",
+        "kind": "time",
+        "unit": "md.",
+        "values": {
+          "2021": 6.8,
+          "2022": 5.6,
+          "2023": 4.6,
+          "2024": 4.6,
+          "2025": 4.8
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#tabx14"
+      },
+      {
+        "name": "Tingrett, strafferamme minst seks år",
+        "kind": "time",
+        "unit": "md.",
+        "values": {
+          "2021": 4.1,
+          "2022": 4.1,
+          "2023": 4.1,
+          "2024": 4.3,
+          "2025": 4.2
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#tabx13"
+      },
+      {
+        "name": "Tingrett, strafferamme under seks år",
+        "kind": "time",
+        "unit": "md.",
+        "values": {
+          "2021": 2.7,
+          "2022": 2.6,
+          "2023": 2.6,
+          "2024": 2.9,
+          "2025": 3
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#tabx13"
+      }
+    ]
+  },
+  "926718304": {
+    "task": "Tilby statlige lån og garantier til eksportprosjekter",
+    "missing": "Tid fra fullstendig søknad til tilbud",
+    "name": "Eksportfinansiering Norge",
+    "metrics": [
+      {
+        "name": "Nye garantier under ordninger med balansekrav",
+        "kind": "volume",
+        "unit": "garantier",
+        "values": {
+          "2024": 241,
+          "2025": 274
+        },
+        "src": "https://www.eksfin.no/content/uploads/2026/05/Eksfin_arsrapport_2025.pdf#page=8"
+      },
+      {
+        "name": "Utbetalte lån under eksportkredittordningen",
+        "kind": "volume",
+        "unit": "lån",
+        "values": {
+          "2024": 74,
+          "2025": 48
+        },
+        "src": "https://www.eksfin.no/content/uploads/2026/05/Eksfin_arsrapport_2025.pdf#page=8"
+      }
+    ]
+  },
+  "925193755": {
+    "task": "Fremme eldres rettigheter og gi råd om eldres situasjon",
+    "missing": "Andel anbefalinger fulgt opp",
+    "name": "Eldreombudet"
+  },
+  "977161630": {
+    "task": "Utforme politikk for energi, kraftforsyning og petroleumsvirksomhet",
+    "missing": "",
+    "name": "Energidepartementet"
+  },
+  "972417807": {
+    "task": "Utarbeide statsbudsjettet og utvikle skatte-, finans- og økonomisk politikk",
+    "missing": "",
+    "name": "Finansdepartementet"
+  },
+  "840747972": {
+    "task": "Føre tilsyn med finansforetak og verdipapirmarkeder",
+    "missing": "Andel tilsynsfunn lukket innen frist",
+    "name": "Finanstilsynet",
+    "metrics": [
+      {
+        "name": "Tilsyn med IKT-systemer og cybersikkerhet",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2022": 22,
+          "2023": 21,
+          "2024": 16,
+          "2025": 19
+        },
+        "src": "https://www.finanstilsynet.no/contentassets/4595349f5f594782ac7ca1d65380002b/finanstilsynet-arsrapport-2025.pdf#page=22"
+      }
+    ]
+  },
+  "971203420": {
+    "task": "Regulere og kontrollere fiske og havbruk",
+    "missing": "Andel kontroller med oppfulgte avvik",
+    "name": "Fiskeridirektoratet",
+    "note": "Mer komplekse fartøysaker har gitt utfordringer med saksbehandlingstiden i 2025.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#kap5-p699"
+    ],
+    "metrics": [
+      {
+        "name": "Tilsyn med risikostyring ved arbeidsoperasjoner",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2023": 2,
+          "2024": 12,
+          "2025": 19
+        },
+        "src": "https://www.fiskeridir.no/om-oss/aarsrapportar/_/attachment/inline/c552cf9e-a589-4835-a11c-c25451c38ba8%3A6a434e6e877a3164e0efdadedf2fb82cdef0b977/fdir-aarsrapport-2025.pdf#page=47"
+      },
+      {
+        "name": "Tilsyn med landbaserte akvakulturanlegg i kampanjen",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2023": 9,
+          "2024": 6,
+          "2025": 8
+        },
+        "src": "https://www.fiskeridir.no/om-oss/aarsrapportar/_/attachment/inline/c552cf9e-a589-4835-a11c-c25451c38ba8%3A6a434e6e877a3164e0efdadedf2fb82cdef0b977/fdir-aarsrapport-2025.pdf#page=50"
+      }
+    ]
+  },
+  "983744516": {
+    "task": "Overvåke folkehelsen, gi smittevernråd og produsere helsekunnskap",
+    "missing": "Tid fra varsling til risikovurdering",
+    "name": "Folkehelseinstituttet",
+    "metrics": [
+      {
+        "name": "Vitenskapelige artikler",
+        "kind": "volume",
+        "unit": "artikler",
+        "values": {
+          "2023": 813,
+          "2024": 966,
+          "2025": 815
+        },
+        "src": "https://www.fhi.no/contentassets/5ae5f199847e4b2fbfbadc0478a16e34/fhi-arsrapport-2025.pdf#page=9"
+      },
+      {
+        "name": "Publisert med åpen tilgang",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 88,
+          "2024": 83,
+          "2025": 86
+        },
+        "src": "https://www.fhi.no/contentassets/5ae5f199847e4b2fbfbadc0478a16e34/fhi-arsrapport-2025.pdf#page=9"
+      },
+      {
+        "name": "Artikler i tidsskrifter på nivå 2",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 31,
+          "2024": 30,
+          "2025": 33
+        },
+        "src": "https://www.fhi.no/contentassets/5ae5f199847e4b2fbfbadc0478a16e34/fhi-arsrapport-2025.pdf#page=9"
+      }
+    ]
+  },
+  "871033382": {
+    "task": "Veilede forbrukere, drive sammenligningstjenester og fremme forbrukerinteresser",
+    "missing": "Andel brukere som fikk løst problemet",
+    "name": "Forbrukerrådet",
+    "metrics": [
+      {
+        "name": "Henvendelser om veiledning",
+        "kind": "context",
+        "unit": "henv.",
+        "values": {
+          "2024": 49134,
+          "2025": 42862
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175032/?ch=2#kap4-p666"
+      },
+      {
+        "name": "Unike henvendelser til veiledningen",
+        "kind": "context",
+        "unit": "henvendelser",
+        "values": {
+          "2024": 49134,
+          "2025": 42862
+        },
+        "src": "https://www.regjeringen.no/contentassets/6f8c603f28f7482aa367e3b4a54e013d/arsrapport-2025-forbrukerradet.pdf#page=40"
+      }
+    ]
+  },
+  "974761335": {
+    "task": "Føre tilsyn med markedsføring og avtalevilkår, mekle og forberede klagesaker",
+    "missing": "",
+    "name": "Forbrukertilsynet",
+    "metrics": [
+      {
+        "name": "Mekling fra mottak til avslutning, snitt",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 212,
+          "2025": 311
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175032/?ch=2#kap4-p591"
+      },
+      {
+        "name": "Meklingssaker over 90-dagersfristen etter oppstart",
+        "kind": "backlog",
+        "unit": "saker",
+        "values": {
+          "2024": 285,
+          "2025": 21
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175032/?ch=2#kap4-p591"
+      },
+      {
+        "name": "Ventende meklingssaker ved årsslutt",
+        "kind": "backlog",
+        "unit": "saker",
+        "values": {
+          "2024": 4408,
+          "2025": 2839
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175032/?ch=2#kap4-p591"
+      },
+      {
+        "name": "Restanser i Forbrukerklageutvalget",
+        "kind": "backlog",
+        "unit": "saker",
+        "values": {
+          "2024": 627,
+          "2025": 851
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175032/?ch=2#kap4-p592"
+      },
+      {
+        "name": "Behandlede meklingssaker",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2024": 4111,
+          "2025": 4270
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175032/?ch=2#kap4-p590"
+      },
+      {
+        "name": "Åpnede tilsynssaker",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2024": 311,
+          "2025": 170
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175032/?ch=2#kap4-p648"
+      },
+      {
+        "name": "Nye meklingssaker",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2024": 8255,
+          "2025": 6148
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175032/?ch=2#kap4-p590"
+      }
+    ],
+    "note": "Ventetiden før fordeling til mekler sank fra 9–10 til rundt 6 måneder ved årsslutt. Årssnittet fra mottak til avslutning økte likevel på grunn av lange køer i første halvår. Nytt gebyr kan ha dempet sakstilgangen. Klageutvalget fikk større restanser under systembytte. Sammenlignbare restanser følger nyeste oppgave.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20252026/id3123450/?ch=2#kap4-p686",
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20252026/id3123450/?ch=2#kap4-p687",
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20252026/id3123450/?ch=2#kap4-p704"
+    ]
+  },
+  "989628011": {
+    "task": "Veilede foreldre og styrke samarbeidet mellom hjem, barnehage og skole",
+    "missing": "Andel henvendelser besvart i tide",
+    "name": "Foreldreutvalget for grunnopplæringen"
+  },
+  "986105174": {
+    "task": "Forsvare Norge, overvåke territoriet og stille operative styrker",
+    "missing": "Andel av offentlig rapporterte beredskapsmål nådd",
+    "name": "Forsvaret",
+    "metrics": [
+      {
+        "name": "Innbyggere som vurderer tjenesten som god, uten «vet ikke»",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 72,
+          "2025": 80
+        },
+        "src": "https://www.dfo.no/undersokelser/innbyggerundersokelsen/tilfredshet-med-offentlige-tjenester"
+      }
+    ]
+  },
+  "970963340": {
+    "task": "Forske på forsvarsteknologi og gi forskningsbaserte råd til forsvarssektoren",
+    "missing": "Andel leveranser tatt i bruk",
+    "name": "Forsvarets forskningsinstitutt"
+  },
+  "975950662": {
+    "task": "Utvikle, drive og vedlikeholde forsvarssektorens eiendommer og anlegg",
+    "missing": "Andel bygg i tilfredsstillende stand",
+    "name": "Forsvarsbygg",
+    "metrics": [
+      {
+        "name": "Husleie brukt på drift, vedlikehold, utskifting og utvikling",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2024": 73.8,
+          "2025": 77.4
+        },
+        "src": "https://www.forsvarsbygg.no/dokumenter/arsrapporter/%C3%85RSRAPPORT%202025.pdf/_/attachment/inline/5fdb549d-8db8-4137-b6ab-ecfc9e248c19%3A3bcacb767c8ccdd7ab53c7969ae2e1f553c1df56/%C3%85RSRAPPORT%202025.pdf#page=27"
+      }
+    ],
+    "note": "Forsvarsbygg har et uttrykt mål om høy andel. Andelen beskriver prioritering av midler, og viser ikke byggenes faktiske tilstand.",
+    "links": [
+      "https://www.forsvarsbygg.no/dokumenter/arsrapporter/%C3%85RSRAPPORT%202025.pdf/_/attachment/inline/5fdb549d-8db8-4137-b6ab-ecfc9e248c19%3A3bcacb767c8ccdd7ab53c7969ae2e1f553c1df56/%C3%85RSRAPPORT%202025.pdf#page=27"
+    ]
+  },
+  "972417823": {
+    "task": "Utforme forsvars- og sikkerhetspolitikk og styre forsvarssektoren",
+    "missing": "",
+    "name": "Forsvarsdepartementet"
+  },
+  "833805002": {
+    "task": "Bevare og formidle militærhistorie og forvalte samlinger",
+    "missing": "Andel samlinger forsvarlig bevart",
+    "name": "Forsvarshistorisk museum"
+  },
+  "916075855": {
+    "task": "Anskaffe og forvalte materiell for Forsvaret",
+    "missing": "Andel leveranser innen tid og ramme",
+    "name": "Forsvarsmateriell"
+  },
+  "982907853": {
+    "task": "Forvalte fondets eiendommer og kapital",
+    "missing": "Realavkastning etter forvaltningsutgifter",
+    "name": "Forvaltningsorganet for Opplysningsvesenets fond"
+  },
+  "946473111": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Fylkesmannen i Buskerud"
+  },
+  "974772108": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Fylkesmannen i Nord-Trøndelag"
+  },
+  "970350934": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Fylkesmannen i Oppland"
+  },
+  "974763907": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Fylkesmannen i Sogn og Fjordane"
+  },
+  "974762684": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Fylkesmannen i Telemark"
+  },
+  "974772124": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Fylkesmannen i Troms"
+  },
+  "974760460": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Fylkesmannen i Østfold"
+  },
+  "974764067": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Statsforvaltaren i  Møre og Romsdal"
+  },
+  "974763230": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Statsforvaltaren i Rogaland"
+  },
+  "974760665": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Statsforvaltaren i Vestland"
+  },
+  "974762994": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Statsforvalteren i Agder"
+  },
+  "974761645": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Statsforvalteren i Innlandet"
+  },
+  "974764687": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Statsforvalteren i Nordland"
+  },
+  "967311014": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Statsforvalteren i Troms og Finnmark"
+  },
+  "974764350": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Statsforvalteren i Trøndelag"
+  },
+  "974762501": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Statsforvalteren i Vestfold og Telemark"
+  },
+  "974761319": {
+    "task": "Behandle klager på kommunale vedtak, føre tilsyn og samordne statlige oppgaver i regionen",
+    "missing": "Byggesaksklager innen 12 uker",
+    "name": "Statsforvalteren i Østfold, Buskerud, Oslo og Akershus"
+  },
+  "974760908": {
+    "task": "Stille statlige garantier for eksport og håndtere risiko",
+    "missing": "Behandlingstid for garanti",
+    "name": "Garantiinstituttet for eksportkreditt"
+  },
+  "971527072": {
+    "task": "Føre militære straffesaker og gi råd i disiplinærsaker",
+    "missing": "Tid til påtaleavgjørelse",
+    "name": "Generaladvokatembetet"
+  },
+  "984944411": {
+    "task": "Samle og formidle kunnskap om urfolks rettigheter",
+    "missing": "Bruk av faglige ressurser",
+    "name": "Gáldu - Kompetansesenter for urfolks rettigheter"
+  },
+  "971349077": {
+    "task": "Overvåke havmiljø og fiskebestander og gi råd om høsting",
+    "missing": "Bestandsråd levert innen fristen",
+    "name": "Havforskningsinstituttet",
+    "metrics": [
+      {
+        "name": "Publikasjoner per forsker",
+        "kind": "productivity",
+        "unit": "per forsker",
+        "values": {
+          "2023": 1.15,
+          "2024": 1.1,
+          "2025": 1.45
+        },
+        "src": "https://www.hi.no/resources/Arsrapport-2025-til-hi.no.pdf#page=18"
+      },
+      {
+        "name": "Publikasjonspoeng",
+        "kind": "volume",
+        "unit": "poeng",
+        "values": {
+          "2023": 387,
+          "2024": 396,
+          "2025": 485
+        },
+        "src": "https://www.hi.no/resources/Arsrapport-2025-til-hi.no.pdf#page=18"
+      },
+      {
+        "name": "Siteringer",
+        "kind": "quality",
+        "unit": "siteringer",
+        "values": {
+          "2023": 23334,
+          "2024": 24457,
+          "2025": 26570
+        },
+        "src": "https://www.hi.no/resources/Arsrapport-2025-til-hi.no.pdf#page=18"
+      }
+    ]
+  },
+  "986174613": {
+    "task": "Føre tilsyn med sikkerhet, arbeidsmiljø og beredskap i havindustrien",
+    "missing": "Andel pålegg etterlevd innen frist",
+    "name": "Havindustritilsynet",
+    "metrics": [
+      {
+        "name": "Revisjonsrapporter",
+        "kind": "volume",
+        "unit": "rapporter",
+        "values": {
+          "2021": 211,
+          "2022": 162,
+          "2023": 139,
+          "2024": 163,
+          "2025": 142
+        },
+        "src": "https://www.regjeringen.no/contentassets/98bccb1372ab47c99cc0a08e25752066/2026/arsrapport-havindustritilsynet-for-2025.pdf#page=15"
+      },
+      {
+        "name": "Granskinger",
+        "kind": "volume",
+        "unit": "granskinger",
+        "values": {
+          "2021": 6,
+          "2022": 5,
+          "2023": 6,
+          "2024": 6,
+          "2025": 7
+        },
+        "src": "https://www.regjeringen.no/contentassets/98bccb1372ab47c99cc0a08e25752066/2026/arsrapport-havindustritilsynet-for-2025.pdf#page=15"
+      }
+    ]
+  },
+  "983887406": {
+    "task": "Utforme helse- og omsorgspolitikk og styre spesialisthelsetjenesten",
+    "missing": "",
+    "name": "Helse- og omsorgsdepartementet"
+  },
+  "983544622": {
+    "task": "Utvikle faglige retningslinjer, følge opp helsetjenestene og forvalte refusjonsordninger",
+    "missing": "Refusjonskrav behandlet i tide",
+    "name": "Helsedirektoratet",
+    "metrics": [
+      {
+        "name": "Manuelle refusjonskrav betalt i tide av Helfo",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2025": 99.7
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175316/?ch=2#kap4-p647"
+      },
+      {
+        "name": "Forhåndstilsagn legemidler innen frist",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2025": 97.1
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175316/?ch=2#kap4-p647"
+      },
+      {
+        "name": "Helfo, behandlingstid ved fristbrudd",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 8.3,
+          "2025": 7.2
+        },
+        "src": "https://www.helfo.no/om-helfo/om-helfo/helfos-organisasjon/arsrapporter-for-helfo/helfo-i-2025/%C3%85rsrapport%20for%20Helfo%202025.PDF/_/attachment/inline/817fe5a9-a4bc-4727-ba42-92c29572bf2f%3Aa75fe2f2b61db63f4f1a51a8d69175051d954545/%C3%85rsrapport%20for%20Helfo%202025.PDF#page=13"
+      },
+      {
+        "name": "Helfo, trykte europeiske helsetrygdkort",
+        "kind": "volume",
+        "unit": "kort",
+        "values": {
+          "2024": 651623,
+          "2025": 827298
+        },
+        "src": "https://www.helfo.no/om-helfo/om-helfo/helfos-organisasjon/arsrapporter-for-helfo/helfo-i-2025/%C3%85rsrapport%20for%20Helfo%202025.PDF/_/attachment/inline/817fe5a9-a4bc-4727-ba42-92c29572bf2f%3Aa75fe2f2b61db63f4f1a51a8d69175051d954545/%C3%85rsrapport%20for%20Helfo%202025.PDF#page=9"
+      },
+      {
+        "name": "Faktiske fristbrudd meldt til Helfo",
+        "kind": "context",
+        "unit": "henvendelser",
+        "values": {
+          "2024": 34037,
+          "2025": 18547
+        },
+        "src": "https://www.helfo.no/om-helfo/om-helfo/helfos-organisasjon/arsrapporter-for-helfo/helfo-i-2025/%C3%85rsrapport%20for%20Helfo%202025.PDF/_/attachment/inline/817fe5a9-a4bc-4727-ba42-92c29572bf2f%3Aa75fe2f2b61db63f4f1a51a8d69175051d954545/%C3%85rsrapport%20for%20Helfo%202025.PDF#page=9"
+      }
+    ],
+    "note": "Tallene gjelder Helfo, som er en del av Helsedirektoratet. Fristbrudd oppstår i helsetjenesten. Helfos tid til oppfølging er en annen størrelse enn pasientens ventetid.",
+    "links": [
+      "https://www.helfo.no/om-helfo/om-helfo/helfos-organisasjon/arsrapporter-for-helfo/helfo-i-2025/%C3%85rsrapport%20for%20Helfo%202025.PDF/_/attachment/inline/817fe5a9-a4bc-4727-ba42-92c29572bf2f%3Aa75fe2f2b61db63f4f1a51a8d69175051d954545/%C3%85rsrapport%20for%20Helfo%202025.PDF#page=13"
+    ]
+  },
+  "986965610": {
+    "task": "Behandle helserefusjoner og veilede innbyggere og behandlere",
+    "missing": "Refusjoner betalt innen frist",
+    "name": "Helseøkonomiforvaltningen HELFO"
+  },
+  "971390425": {
+    "task": "Lede og koordinere søk og redning på land, i luft og til sjøs",
+    "missing": "Tid fra alarm til utkalling",
+    "name": "Hovedredningssentralen",
+    "metrics": [
+      {
+        "name": "Koordinerte redningshelikopteroppdrag",
+        "kind": "volume",
+        "unit": "oppdrag",
+        "values": {
+          "2023": 2669,
+          "2024": 2617,
+          "2025": 2303
+        },
+        "src": "https://www.regjeringen.no/globalassets/departementene/jd/dokumenter/tildelingsbrev-og-arsrapporter/2025/arsrapport-hrs-2025.pdf#page=10"
+      },
+      {
+        "name": "Registrerte hendelser",
+        "kind": "context",
+        "unit": "hendelser",
+        "values": {
+          "2023": 8981,
+          "2024": 8901,
+          "2025": 8046
+        },
+        "src": "https://www.regjeringen.no/globalassets/departementene/jd/dokumenter/tildelingsbrev-og-arsrapporter/2025/arsrapport-hrs-2025.pdf#page=10"
+      }
+    ],
+    "note": "Antall oppdrag avhenger av hvor ofte det er behov for redning. Aktivitetsmålet sier ingenting om responstiden eller hvor mange liv som er reddet.",
+    "links": []
+  },
+  "971513756": {
+    "task": "Lede og koordinere søk og redning på land, i luft og til sjøs",
+    "missing": "Tid fra alarm til utkalling",
+    "name": "Hovedredningssentralen Sør-Norge"
+  },
+  "942114184": {
+    "task": "Finansiere boligtiltak og hjelpe kommunene med boliger til vanskeligstilte",
+    "missing": "",
+    "name": "Husbanken",
+    "metrics": [
+      {
+        "name": "Behandlingstid for lån",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 76,
+          "2025": 61
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175192/?ch=2#kap5-p616"
+      }
+    ]
+  },
+  "982965691": {
+    "task": "Mekle og avgjøre tvister om leie av bolig",
+    "missing": "",
+    "name": "Husleietvistutvalget",
+    "metrics": [
+      {
+        "name": "Tid for å avgjøre husleietvister",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 106,
+          "2025": 148
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175192/?ch=2#kap5-p615"
+      }
+    ],
+    "note": "Antall nye tvister økte med 19,6 % i 2025. Utvalget inngår i Husbanken fra 2026.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20252026/id3123723/?ch=2#kap5-p681"
+    ]
+  },
+  "971555483": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Høgskolen i Molde"
+  },
+  "971567376": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Høgskolen i Østfold"
+  },
+  "974809672": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Høgskulen i Volda"
+  },
+  "917641404": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Høgskulen på Vestlandet"
+  },
+  "970940243": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Nord universitet"
+  },
+  "997058925": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "OsloMet - storbyuniversitetet"
+  },
+  "970546200": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Universitetet i Agder"
+  },
+  "874789542": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Universitetet i Bergen"
+  },
+  "918108467": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Universitetet i Innlandet"
+  },
+  "971035854": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Universitetet i Oslo"
+  },
+  "971564679": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Universitetet i Stavanger"
+  },
+  "911770709": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Universitetet i Sørøst-Norge"
+  },
+  "970422528": {
+    "task": "Utdanne kandidater, drive forskning og formidle kunnskap",
+    "missing": "",
+    "name": "Universitetet i Tromsø - Norges arktiske universitet"
+  },
+  "987879696": {
+    "task": "Bidra til bosetting av flyktninger og kvalifisering for arbeid og utdanning",
+    "missing": "Andel bosatt innen frist",
+    "name": "Integrerings- og mangfoldsdirektoratet",
+    "metrics": [
+      {
+        "name": "Tolkeoppdrag med kvalifisert tolk",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2020": 48,
+          "2025": 73
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175670/?ch=2#kap6-p823"
+      },
+      {
+        "name": "Tid fra oppholdsvedtak til bosetting",
+        "kind": "time",
+        "unit": "måneder",
+        "values": {
+          "2024": 3,
+          "2025": 3.1
+        },
+        "src": "https://www.imdi.no/globalassets/rapporter/2026/imdis-arsrapport-2025.pdf#page=13"
+      },
+      {
+        "name": "Ventetid i mottak uten kollektiv beskyttelse",
+        "kind": "time",
+        "unit": "måneder",
+        "values": {
+          "2024": 4.9,
+          "2025": 6.2
+        },
+        "src": "https://www.imdi.no/globalassets/rapporter/2026/imdis-arsrapport-2025.pdf#page=13"
+      }
+    ],
+    "note": "IMDi peker særlig på enslige mindreårige og familier med ulike oppholdsvedtak. Kommunene deltar i bosettingen.",
+    "links": [
+      "https://www.imdi.no/globalassets/rapporter/2026/imdis-arsrapport-2025.pdf#page=13"
+    ]
+  },
+  "988820016": {
+    "task": "Formidle kunnskap om reindrift og støtte internasjonalt samarbeid",
+    "missing": "Andel samarbeidsprosjekter fullført",
+    "name": "Internasjonalt reindriftssenter"
+  },
+  "916810962": {
+    "task": "Planlegge togtilbud og følge opp avtaler om togtrafikk og infrastruktur",
+    "missing": "Andel tog i rute",
+    "name": "Jernbanedirektoratet",
+    "metrics": [
+      {
+        "name": "Kundetilfredshet ved togavvik",
+        "kind": "quality",
+        "unit": "poeng",
+        "values": {
+          "2024": 55,
+          "2025": 59
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175333/?ch=2#kap4-p853"
+      }
+    ],
+    "note": "Felles resultat for togoperatørene. Både operatørene, Bane NOR og direktoratet påvirker tjenesten.",
+    "links": []
+  },
+  "971033533": {
+    "task": "Bygge, vedlikeholde og styre trafikken på jernbanen",
+    "missing": "Forsinkelsestimer som skyldes infrastrukturen",
+    "name": "Jernbaneverket"
+  },
+  "874761192": {
+    "task": "Sikre korrekte målinger gjennom kalibrering og tilsyn",
+    "missing": "Leveringstid for kalibrering",
+    "name": "Justervesenet",
+    "metrics": [
+      {
+        "name": "Utførte tilsyn, forbruker",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2023": 2115,
+          "2024": 1739,
+          "2025": 1175
+        },
+        "src": "https://www.regjeringen.no/contentassets/1b8b3efc06924a96af0e647fea03065d/arsrapport-2025-5.pdf#page=18"
+      },
+      {
+        "name": "Utførte tilsyn, råvare",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2023": 941,
+          "2024": 820,
+          "2025": 968
+        },
+        "src": "https://www.regjeringen.no/contentassets/1b8b3efc06924a96af0e647fea03065d/arsrapport-2025-5.pdf#page=18"
+      },
+      {
+        "name": "Utførte tilsyn, industri",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2023": 281,
+          "2024": 374,
+          "2025": 332
+        },
+        "src": "https://www.regjeringen.no/contentassets/1b8b3efc06924a96af0e647fea03065d/arsrapport-2025-5.pdf#page=18"
+      }
+    ],
+    "note": "Justervesenet viser til at veiledning og samarbeid i enkelte tilfeller kan ha bedre effekt enn stedlig kontroll.",
+    "links": [
+      "https://www.regjeringen.no/contentassets/1b8b3efc06924a96af0e647fea03065d/arsrapport-2025-5.pdf#page=18"
+    ]
+  },
+  "972417831": {
+    "task": "Utforme politikk for rettsvesen, beredskap, politi og innvandring",
+    "missing": "",
+    "name": "Justis- og beredskapsdepartementet"
+  },
+  "970550259": {
+    "task": "Samordne nasjonale oppgaver i Den norske kirke og følge opp Kirkemøtet",
+    "missing": "Andel vedtak fulgt opp i tide",
+    "name": "Kirkerådet"
+  },
+  "999205437": {
+    "task": "Behandle klager på vedtak om patent, varemerke og design",
+    "missing": "",
+    "name": "Klagenemnda for industrielle rettar",
+    "metrics": [
+      {
+        "name": "Ferdigbehandlede klager i fire sakstyper",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2024": 111,
+          "2025": 87
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#tabx75"
+      }
+    ]
+  },
+  "918195548": {
+    "task": "Forberede og administrere saker for klagenemnder, blant annet KOFA",
+    "missing": "Gjennomsnittlig behandlingstid",
+    "name": "Klagenemndssekretariatet (KNS)",
+    "note": "Stiftelsesklagenemnda avgjorde ti saker i 2025. Tallene er følsomme for enkeltsaker og dekker kun én nemnd.",
+    "links": [
+      "https://www.regjeringen.no/contentassets/036ffda0c81e4b3f99456a78ec31df0e/klagenemndssekretariatet-arsrapport-2025.pdf#page=23"
+    ],
+    "metrics": [
+      {
+        "name": "Gjennomsnittstid i Stiftelsesklagenemnda",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2023": 84,
+          "2024": 82,
+          "2025": 81
+        },
+        "src": "https://www.regjeringen.no/contentassets/036ffda0c81e4b3f99456a78ec31df0e/klagenemndssekretariatet-arsrapport-2025.pdf#page=23"
+      }
+    ]
+  },
+  "972417882": {
+    "task": "Utforme politikk for klima, natur, forurensning og kulturmiljø",
+    "missing": "",
+    "name": "Klima- og miljødepartementet"
+  },
+  "985847215": {
+    "task": "Vurdere begjæringer om gjenåpning av rettskraftige straffesaker",
+    "missing": "Alder på uavsluttede saker",
+    "name": "Kommisjonen for gjenopptakelse av straffesaker",
+    "note": "Midlertidige ressurser i 2024–2026 skulle redusere restanser samtidig som flere krevende saker kom inn.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p647"
+    ],
+    "metrics": [
+      {
+        "name": "Mottatte begjæringer om gjenåpning",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2024": 300,
+          "2025": 301
+        },
+        "src": "https://www.gjenopptakelse.no/fileadmin/user_upload/AArsrapport_2025_med_regnskap.pdf#page=9"
+      },
+      {
+        "name": "Avsluttede saker",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2025": 340
+        },
+        "src": "https://www.gjenopptakelse.no/fileadmin/user_upload/AArsrapport_2025_med_regnskap.pdf#page=9"
+      },
+      {
+        "name": "Gjennomsnittstid, om lag",
+        "kind": "time",
+        "unit": "måneder",
+        "values": {
+          "2025": 15
+        },
+        "src": "https://www.gjenopptakelse.no/fileadmin/user_upload/AArsrapport_2025_med_regnskap.pdf#page=10"
+      }
+    ]
+  },
+  "972417858": {
+    "task": "Utforme politikk for kommuner, distrikt, bolig og arealplanlegging",
+    "missing": "",
+    "name": "Kommunal- og distriktsdepartementet"
+  },
+  "992375434": {
+    "task": "Bygge kunnskap og veilede kommuner om distriktsutvikling",
+    "missing": "Andel kommuner som tar rådene i bruk",
+    "name": "Kompetansesenter for distriktsutvikling"
+  },
+  "986074465": {
+    "task": "Mekle i konflikter og følge opp ungdomsstraff og ungdomsoppfølging",
+    "missing": "Andel fullførte ungdomsreaksjoner",
+    "name": "Konfliktrådene",
+    "metrics": [
+      {
+        "name": "Innkomne ungdomsstraffsaker",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2024": 97,
+          "2025": 218
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p221"
+      },
+      {
+        "name": "Fra mottatt sak til signert ungdomsplan, median",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2016": 74,
+          "2017": 72,
+          "2018": 66,
+          "2019": 60,
+          "2020": 54,
+          "2021": 54,
+          "2022": 54,
+          "2023": 56,
+          "2024": 57,
+          "2025": 52
+        },
+        "src": "https://konfliktraadet.no/content/uploads/2026/06/Konfliktradets-arsrapport-2025_inkl-Riksrevisjonens-beretning-2025-1.pdf#page=34"
+      }
+    ]
+  },
+  "974761246": {
+    "task": "Håndheve konkurransereglene og kontrollere foretakssammenslutninger",
+    "missing": "Andel fusjonssaker avgjort innen frist",
+    "name": "Konkurransetilsynet",
+    "metrics": [
+      {
+        "name": "Fusjonsmeldinger innen 25 virkedager",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2024": 97.35,
+          "2025": 96.8
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#kap5-p579"
+      },
+      {
+        "name": "Mottatte fusjonsmeldinger",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2024": 151,
+          "2025": 188
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#kap5-p579"
+      }
+    ],
+    "note": "Rapportene omtaler henholdsvis klarering og behandling innen fristen.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20252026/id3123253/?ch=2#kap5-p540"
+    ]
+  },
+  "986187243": {
+    "task": "Behandle søknader om erstatning etter voldshandlinger",
+    "missing": "",
+    "name": "Kontoret for voldsoffererstatning",
+    "metrics": [
+      {
+        "name": "Behandlingstid etter ny lov",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 105,
+          "2025": 188
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p738"
+      },
+      {
+        "name": "Vedtaksklare saker etter gammel lov",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 675,
+          "2025": 978
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p740"
+      },
+      {
+        "name": "Saker i restanse etter gammel lov",
+        "kind": "backlog",
+        "unit": "saker",
+        "values": {
+          "2024": 4717,
+          "2025": 3156
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p740"
+      }
+    ],
+    "note": "Prosjekt for å avvikle eldre saker kan øke gjennomsnittlig behandlingstid mens køen krymper.",
+    "links": []
+  },
+  "911830868": {
+    "task": "Gjennomføre straff i fengsel og samfunn og tilrettelegge for tilbakeføring",
+    "missing": "Andel innsatte med daglig aktivitet",
+    "name": "Kriminalomsorgsdirektoratet",
+    "note": "Flere innsatte med lange dommer endrer ressursbehovet. Departementet melder om få brudd ved gjennomføring i samfunnet i 2025.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p141"
+    ],
+    "metrics": [
+      {
+        "name": "Innsatte med under åtte timer utenfor cellen, høyt sikkerhetsnivå, snitt",
+        "kind": "adverse",
+        "unit": "personer",
+        "values": {
+          "2024": 811,
+          "2025": 637
+        },
+        "src": "https://www.regjeringen.no/globalassets/departementene/jd/dokumenter/tildelingsbrev-og-arsrapporter/2025/arsrapport-kdi-2025.pdf#page=25"
+      }
+    ]
+  },
+  "972417866": {
+    "task": "Utforme politikk for kultur, idrett, medier og likestilling",
+    "missing": "",
+    "name": "Kultur- og likestillingsdepartementet"
+  },
+  "971527412": {
+    "task": "Forvalte kulturtilskudd og utvikle kunnskap om kulturlivet",
+    "missing": "Andel søknader behandlet i tide",
+    "name": "Kulturdirektoratet",
+    "metrics": [
+      {
+        "name": "Tildelinger fra Norsk kulturfond",
+        "kind": "volume",
+        "unit": "tildelinger",
+        "values": {
+          "2023": 3680,
+          "2024": 3049,
+          "2025": 3298
+        },
+        "src": "https://www.regjeringen.no/contentassets/bfc80a4a827d42a28f66e5d1f379ae35/arsrapport-kulturdirektoratet-2025-med-riksrevisjonens-beretning-for-kulturdir-norskkulturfond-fond-for-lydog-bilde.pdf#page=10"
+      },
+      {
+        "name": "Søknader til Norsk kulturfond",
+        "kind": "context",
+        "unit": "søknader",
+        "values": {
+          "2023": 8926,
+          "2024": 8493,
+          "2025": 9133
+        },
+        "src": "https://www.regjeringen.no/contentassets/bfc80a4a827d42a28f66e5d1f379ae35/arsrapport-kulturdirektoratet-2025-med-riksrevisjonens-beretning-for-kulturdir-norskkulturfond-fond-for-lydog-bilde.pdf#page=10"
+      }
+    ]
+  },
+  "974761114": {
+    "task": "Utvikle og samordne Den kulturelle skolesekken",
+    "missing": "Andel elever nådd av tilbudet",
+    "name": "Kulturtanken - Den kulturelle skolesekken Norge",
+    "metrics": [
+      {
+        "name": "Turneer og besøksplaner lagt i DKS-portalen",
+        "kind": "volume",
+        "unit": "planer",
+        "values": {
+          "2021": 1478,
+          "2022": 2472,
+          "2023": 2806,
+          "2024": 2908,
+          "2025": 3020
+        },
+        "src": "https://media.wpd.digital/kulturtanken/uploads/2026/05/Kulturtanken_Arsrapport_2025.pdf#page=28"
+      }
+    ]
+  },
+  "872417842": {
+    "task": "Utforme politikk for barnehage, skole, høyere utdanning og forskning",
+    "missing": "",
+    "name": "Kunnskapsdepartementet"
+  },
+  "919477822": {
+    "task": "Levere digitale fellestjenester og datainfrastruktur til kunnskapssektoren",
+    "missing": "Oppetid for fellestjenester",
+    "name": "Kunnskapssektorens Tjenesteleverandør (Sikt)"
+  },
+  "974778998": {
+    "task": "Produsere og forvalte kunst i offentlige rom",
+    "missing": "Kunstprosjekter levert etter plan",
+    "name": "Kunst i offentlige rom KORO",
+    "metrics": [
+      {
+        "name": "Kunstprosjekter i arbeid",
+        "kind": "context",
+        "unit": "prosjekter",
+        "values": {
+          "2023": 324,
+          "2024": 322,
+          "2025": 334
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#tabx21"
+      }
+    ]
+  },
+  "977027233": {
+    "task": "Utdanne kunstnere og designere og drive kunstnerisk utviklingsarbeid",
+    "missing": "",
+    "name": "Kunsthøgskolen i Oslo"
+  },
+  "874783242": {
+    "task": "Sikre farleder, tilby lostjenester og håndtere akutt forurensning",
+    "missing": "",
+    "name": "Kystverket",
+    "metrics": [
+      {
+        "name": "Utførte losoppdrag",
+        "kind": "volume",
+        "unit": "oppdrag",
+        "values": {
+          "2024": 38228,
+          "2025": 39576
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#tabx49"
+      }
+    ]
+  },
+  "972417874": {
+    "task": "Utforme politikk for landbruk, skogbruk, reindrift og mat",
+    "missing": "",
+    "name": "Landbruks- og matdepartementet"
+  },
+  "981544315": {
+    "task": "Forvalte landbruksordninger og regulere markeder for landbruksvarer",
+    "missing": "Andel korrekte tilskuddsvedtak",
+    "name": "Landbruksdirektoratet"
+  },
+  "988681873": {
+    "task": "Veilede om diskriminering og følge opp likestillingskonvensjoner",
+    "missing": "Andel veiledningssaker besvart i tide",
+    "name": "Likestillings- og diskrimineringsombudet",
+    "metrics": [
+      {
+        "name": "Veiledningssaker om aktivitets- og redegjørelsesplikten",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2023": 50,
+          "2024": 51,
+          "2025": 39
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#kap4-p916"
+      },
+      {
+        "name": "Registrerte henvendelser om veiledning",
+        "kind": "context",
+        "unit": "henvendelser",
+        "values": {
+          "2023": 2400,
+          "2024": 2403,
+          "2025": 2487
+        },
+        "src": "https://www.regjeringen.no/contentassets/7810678ef3fe48d2927637a83abcd90f/ldo-arsrapport-2025-med-riksrevberetning.pdf#page=7"
+      }
+    ]
+  },
+  "982391490": {
+    "task": "Føre tilsyn med pengespill og stiftelser og forvalte tilskudd",
+    "missing": "Andel tilsynsavvik rettet innen frist",
+    "name": "Lotteri- og stiftelsestilsynet",
+    "note": "Antall registrerte tilsynssaker hos Stiftelsestilsynet økte svakt til 444 i 2025.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#kap4-p768"
+    ],
+    "metrics": [
+      {
+        "name": "Kontakt med Hjelpelinjen",
+        "kind": "context",
+        "unit": "kontakter",
+        "values": {
+          "2022": 1172,
+          "2023": 1143,
+          "2024": 1105,
+          "2025": 1303
+        },
+        "src": "https://lottstift.no/app/uploads/2026/04/2025-Arsrapport-Lotteri-og-stiftelsestilsynet-UU.pdf#page=8"
+      }
+    ]
+  },
+  "981105516": {
+    "task": "Føre tilsyn med flysikkerhet og utstede tillatelser og sertifikater",
+    "missing": "Tid til sertifikatutstedelse",
+    "name": "Luftfartstilsynet",
+    "metrics": [
+      {
+        "name": "Pilotsertifikater, gjennomsnittstid",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 15,
+          "2025": 25
+        },
+        "src": "https://www.luftfartstilsynet.no/globalassets/dokumenter/arsrapporter/arsrapport-2025.pdf#page=19"
+      }
+    ],
+    "note": "Luftfartstilsynet knytter økt behandlingstid til mer krevende rutiner og lavere bemanning enn planlagt. Søknadsmengden var omtrent uendret.",
+    "links": [
+      "https://www.luftfartstilsynet.no/globalassets/dokumenter/arsrapporter/arsrapport-2025.pdf#page=19"
+    ]
+  },
+  "985399077": {
+    "task": "Kontrollere mattrygghet, dyrevelferd og plantehelse",
+    "missing": "Andel alvorlige avvik lukket innen frist",
+    "name": "Mattilsynet",
+    "metrics": [
+      {
+        "name": "Utstedte helsesertifikater (2024 = 100)",
+        "kind": "volume",
+        "unit": "indeks",
+        "values": {
+          "2024": 100,
+          "2025": 118
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175272/?ch=2#kap5-p162"
+      },
+      {
+        "name": "Innbyggere som vurderer tjenesten som god, uten «vet ikke»",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 75,
+          "2025": 72
+        },
+        "src": "https://www.dfo.no/undersokelser/innbyggerundersokelsen/tilfredshet-med-offentlige-tjenester"
+      }
+    ],
+    "note": "Serien gjelder eksport. I klagesaker ble flere avgjørelser tatt, men eldre og mer sammensatte saker trakk behandlingstiden opp.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175272/?ch=2#kap5-p172"
+    ]
+  },
+  "974760886": {
+    "task": "Føre medietilsyn, forvalte mediestøtte og fremme mediekompetanse",
+    "missing": "Søknader behandlet innen fristen",
+    "name": "Medietilsynet"
+  },
+  "971274042": {
+    "task": "Varsle vær og naturfare og levere klimadata",
+    "missing": "Treffsikkerhet for farevarsler",
+    "name": "Meteorologisk institutt"
+  },
+  "999601391": {
+    "task": "Forvalte natur, redusere forurensning og følge opp klimatiltak",
+    "missing": "Andel miljøpålegg fulgt opp innen frist",
+    "name": "Miljødirektoratet"
+  },
+  "988983837": {
+    "task": "Forske på jordbruk, skog, arealer og biologiske ressurser",
+    "missing": "Andel kunnskapsleveranser tatt i bruk",
+    "name": "NIBIO - Norsk institutt for bioøkonomi",
+    "metrics": [
+      {
+        "name": "Rapporter i egen serie",
+        "kind": "volume",
+        "unit": "rapporter",
+        "values": {
+          "2021": 210,
+          "2022": 159,
+          "2023": 167,
+          "2024": 159,
+          "2025": 179
+        },
+        "src": "https://www.regjeringen.no/contentassets/f5613dadb8d4485a96a5c817e4a5b3a1/nibio-arsrapport-2025.pdf#page=14"
+      }
+    ]
+  },
+  "974446871": {
+    "task": "Forvalte frekvenser og føre tilsyn med elektronisk kommunikasjon og post",
+    "missing": "Tid til avklaring av frekvenssøknader",
+    "name": "Nasjonal kommunikasjonsmyndighet"
+  },
+  "985165262": {
+    "task": "Forebygge sikkerhetstruende virksomhet og bistå ved digitale hendelser",
+    "missing": "Tid til første respons ved hendelser",
+    "name": "Nasjonal sikkerhetsmyndighet (NSM)"
+  },
+  "976029100": {
+    "task": "Bevare, digitalisere og tilgjengeliggjøre kulturarv og tilrettelagt litteratur",
+    "missing": "",
+    "name": "Nasjonalbiblioteket",
+    "metrics": [
+      {
+        "name": "Digitaliserte boksider",
+        "kind": "volume",
+        "unit": "mill.",
+        "values": {
+          "2022": 2.2,
+          "2023": 1.9,
+          "2024": 1.7,
+          "2025": 1.9
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#tabx32"
+      },
+      {
+        "name": "Utlån av tilrettelagt litteratur",
+        "kind": "volume",
+        "unit": "mill.",
+        "values": {
+          "2023": 1.6,
+          "2024": 1.8,
+          "2025": 2
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#tabx33"
+      }
+    ]
+  },
+  "979529783": {
+    "task": "Forske på sjømatens betydning for ernæring og helse",
+    "missing": "Fagfellevurderte publikasjoner",
+    "name": "Nasjonalt institutt for ernærings- og sjømatforskning (NIFES)"
+  },
+  "984936966": {
+    "task": "Behandle klager og forberede nemndssaker på helseområdet",
+    "missing": "Tid til avsluttet klagesak",
+    "name": "Nasjonalt klageorgan for helsetjenesten",
+    "metrics": [
+      {
+        "name": "Pasientskadesaker, gjennomsnittstid",
+        "kind": "time",
+        "unit": "måneder",
+        "values": {
+          "2023": 13.8,
+          "2024": 12.4,
+          "2025": 12.9
+        },
+        "src": "https://www.helseklage.no/media/nzaiyr5m/aarsrapporten-for-2025.pdf#page=16"
+      }
+    ]
+  },
+  "985042667": {
+    "task": "Akkreditere og føre tilsyn med utdanning og kvalitetssystemer",
+    "missing": "",
+    "name": "Nasjonalt organ for kvalitet i utdanningen NOKUT",
+    "metrics": [
+      {
+        "name": "Restanser, akkreditering (2024 = 100)",
+        "kind": "backlog",
+        "unit": "indeks",
+        "values": {
+          "2024": 100,
+          "2025": 60
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175106/?ch=2#kap4-p952"
+      }
+    ],
+    "note": "Restansene falt 40 %. NOKUT behandlet 67 flere søknader og fikk inn 36 færre.",
+    "links": []
+  },
+  "938966397": {
+    "task": "Restaurere Nidarosdomen og bevare Erkebispegården",
+    "missing": "Andel tiltak i vedlikeholdsplanen utført",
+    "name": "Nidaros domkirkes restaureringsarbeider",
+    "metrics": [
+      {
+        "name": "Besøk i Nidaros domkirke etter utstedte billetter",
+        "kind": "volume",
+        "unit": "besøk",
+        "values": {
+          "2023": 212530,
+          "2024": 236910,
+          "2025": 245907
+        },
+        "src": "https://www.nidarosdomen.no/uploads/files/ARSRAPPORT-2025.pdf#page=26"
+      }
+    ]
+  },
+  "974789523": {
+    "task": "Utdanne økonomer og drive forskning i økonomi og administrasjon",
+    "missing": "",
+    "name": "Norges Handelshøyskole"
+  },
+  "970141669": {
+    "task": "Finansiere forskning, vurdere søknader og gi forskningspolitiske råd",
+    "missing": "Tid til vedtak om prosjektstøtte",
+    "name": "Norges forskningsråd"
+  },
+  "970188290": {
+    "task": "Kartlegge geologi og formidle geologiske data",
+    "missing": "Andel areal med oppdaterte geologiske kart",
+    "name": "Norges geologiske undersøkelse",
+    "metrics": [
+      {
+        "name": "Artikler i vitenskapelige tidsskrifter",
+        "kind": "volume",
+        "unit": "artikler",
+        "values": {
+          "2023": 108,
+          "2024": 82,
+          "2025": 92
+        },
+        "src": "https://www.regjeringen.no/contentassets/fab9d6c8411a4aa78d4d643cb38f2eda/ngu-arsrapport-2025.pdf#page=38"
+      },
+      {
+        "name": "NGU-rapporter",
+        "kind": "volume",
+        "unit": "rapporter",
+        "values": {
+          "2023": 28,
+          "2024": 26,
+          "2025": 37
+        },
+        "src": "https://www.regjeringen.no/contentassets/fab9d6c8411a4aa78d4d643cb38f2eda/ngu-arsrapport-2025.pdf#page=38"
+      }
+    ]
+  },
+  "870961642": {
+    "task": "Gi høyere yrkesfaglig utdanning innen grønne fag",
+    "missing": "Fullføring på normert tid",
+    "name": "Norges grønne fagskole - Vea"
+  },
+  "971526033": {
+    "task": "Utdanne og forske innen idrett og fysisk aktivitet",
+    "missing": "",
+    "name": "Norges idrettshøgskole"
+  },
+  "914781175": {
+    "task": "Overvåke menneskerettighetene og gi råd til myndighetene",
+    "missing": "Anbefalinger fulgt opp av myndighetene",
+    "name": "Norges institusjon for menneskerettigheter"
+  },
+  "969159570": {
+    "task": "Utdanne og forske innen miljø, biovitenskap og bærekraft",
+    "missing": "",
+    "name": "Norges miljø- og biovitenskapelige universitet (NMBU)"
+  },
+  "974761106": {
+    "task": "Utdanne musikere og pedagoger og drive kunstnerisk utviklingsarbeid",
+    "missing": "",
+    "name": "Norges musikkhøgskole"
+  },
+  "974767880": {
+    "task": "Utdanne kandidater og drive forskning med teknisk-naturvitenskapelig hovedprofil",
+    "missing": "",
+    "name": "Norges teknisk-naturvitenskaplige universitet NTNU"
+  },
+  "970205039": {
+    "task": "Forvalte vann- og energiressurser, behandle konsesjoner og varsle naturfare",
+    "missing": "Behandlingstid for konsesjonssaker",
+    "name": "Norges vassdrags- og energidirektorat (NVE)",
+    "metrics": [
+      {
+        "name": "Utsendte flomvarsler",
+        "kind": "context",
+        "unit": "varsler",
+        "values": {
+          "2024": 86,
+          "2025": 70
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175070/?ch=2#kap4-p412"
+      },
+      {
+        "name": "Detaljplanvedtak (2024 = 100)",
+        "kind": "volume",
+        "unit": "indeks",
+        "values": {
+          "2024": 100,
+          "2025": 113
+        },
+        "src": "https://www.nve.no/media/19772/aarsrapport-2025-konsesjon-endelig.pdf#page=6"
+      }
+    ],
+    "note": "NVE fattet 307 detaljplanvedtak i 2025, opp 13 %. NVE viser til flere saksbehandlere og digitalisering i konsesjonsarbeidet. Omfanget varierer mellom saker.",
+    "links": [
+      "https://www.nve.no/media/19772/aarsrapport-2025-konsesjon-endelig.pdf#page=4",
+      "https://www.nve.no/media/19772/aarsrapport-2025-konsesjon-endelig.pdf#page=6"
+    ]
+  },
+  "986028307": {
+    "task": "Vurdere og akkreditere laboratorier og andre kontrollorganer",
+    "missing": "Tid til akkrediteringsvedtak",
+    "name": "Norsk Akkreditering"
+  },
+  "971022264": {
+    "task": "Forske på og overvåke miljøet i polarområdene",
+    "missing": "Leveranser av overvåkingsdata i tide",
+    "name": "Norsk Polarinstitutt"
+  },
+  "970955992": {
+    "task": "Forske på og formidle kunnskap om internasjonale forhold",
+    "missing": "Fagfellevurderte publikasjoner",
+    "name": "Norsk Utenrikspolitisk Institutt"
+  },
+  "892211442": {
+    "task": "Forvalte filmstøtte og fremme norsk film og spill",
+    "missing": "Andel søknader ferdigbehandlet i tide",
+    "name": "Norsk filminstitutt",
+    "metrics": [
+      {
+        "name": "Besøk på norsk film på kino",
+        "kind": "volume",
+        "unit": "besøk",
+        "values": {
+          "2023": 2513233,
+          "2024": 2025224,
+          "2025": 2624344
+        },
+        "src": "https://www.regjeringen.no/contentassets/4c8a3c491a484f4084d5a315140eaacd/norsk-filminstitutt-arsrapport-2025.pdf#page=7"
+      }
+    ],
+    "note": "Publikumsbesøk er et sektorresultat. Filmutvalg og kinoenes repertoar påvirker besøkstallene.",
+    "links": []
+  },
+  "985980101": {
+    "task": "Gi støtte til bevaring av privateide kulturminner",
+    "missing": "Andel ferdigstilte restaureringer",
+    "name": "Norsk kulturminnefond",
+    "metrics": [
+      {
+        "name": "Søknader, gjennomsnittstid",
+        "kind": "time",
+        "unit": "måneder",
+        "values": {
+          "2021": 1.4,
+          "2022": 1.3,
+          "2023": 1.3,
+          "2024": 1.5,
+          "2025": 1.3
+        },
+        "src": "https://kulturminnefondet.no/wp-content/uploads/2026/05/Rapport-2025ny24.april_.pdf#page=14"
+      },
+      {
+        "name": "Behandlede søknader",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2021": 1960,
+          "2022": 1667,
+          "2023": 1685,
+          "2024": 1688,
+          "2025": 2061
+        },
+        "src": "https://kulturminnefondet.no/wp-content/uploads/2026/05/Rapport-2025ny24.april_.pdf#page=14"
+      }
+    ]
+  },
+  "974770458": {
+    "task": "Dokumentere og formidle lokalhistorie",
+    "missing": "Bruk av digitale samlinger",
+    "name": "Norsk lokalhistorisk institutt"
+  },
+  "970145567": {
+    "task": "Tilby tilgjengelig litteratur for personer med lesevansker",
+    "missing": "Leveringstid for tilrettelagte bøker",
+    "name": "Norsk lyd- og blindeskriftbibliotek"
+  },
+  "920440754": {
+    "task": "Planlegge nedbygging av atomanlegg og håndtering av radioaktivt avfall",
+    "missing": "Milepæler nådd i tråd med sikkerhetskrav",
+    "name": "Norsk nukleær dekommisjonering"
+  },
+  "984936923": {
+    "task": "Behandle krav og beregne erstatning etter pasientskader",
+    "missing": "",
+    "name": "Norsk pasientskadeerstatning",
+    "metrics": [
+      {
+        "name": "Produserte saker per årsverk",
+        "kind": "productivity",
+        "unit": "saker",
+        "values": {
+          "2024": 67.2,
+          "2025": 76.3
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175316/?ch=2#kap4-p669"
+      }
+    ],
+    "note": "Produktivitet per årsverk er brukt som ressursmål. Omgjøringsandelen i påklagede avslag lå stabilt mellom 2 og 3 %. Køen av ubehandlede saker vokste.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175316/?ch=2#kap4-p670"
+    ]
+  },
+  "981965132": {
+    "task": "Forvalte internasjonal utveksling og kompetansesamarbeid",
+    "missing": "Andel fullførte utvekslinger",
+    "name": "Norsk senter for utvekslingssamarbeid (Norec)",
+    "metrics": [
+      {
+        "name": "Gjennomførte kurs",
+        "kind": "volume",
+        "unit": "kurs",
+        "values": {
+          "2024": 35,
+          "2025": 25
+        },
+        "src": "https://cdn.sanity.io/files/v25d367e/production/28e14e13bb0d544e53745ceba059214834da05a5.pdf#page=13"
+      }
+    ],
+    "note": "Norec forklarer nedgangen med endret organisering av introduksjonskurs. Færre kurs trenger ikke bety færre deltakere.",
+    "links": [
+      "https://cdn.sanity.io/files/v25d367e/production/28e14e13bb0d544e53745ceba059214834da05a5.pdf#page=13"
+    ]
+  },
+  "912660680": {
+    "task": "Utforme politikk for næringsliv, fiskeri, havbruk og handel",
+    "missing": "",
+    "name": "Nærings- og fiskeridepartementet"
+  },
+  "971526157": {
+    "task": "Behandle søknader om patenter, varemerker og design",
+    "missing": "Tid til første realitetsuttalelse",
+    "name": "Patentstyret",
+    "metrics": [
+      {
+        "name": "Avgjorte varemerkesøknader per årsverk, ca.",
+        "kind": "productivity",
+        "unit": "saker",
+        "values": {
+          "2024": 526,
+          "2025": 490
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#kap5-p1136"
+      }
+    ],
+    "note": "Mer tid til internasjonale saker, digitalisering og opplæring bidro til nedgangen i 2025. Designavgjørelser per årsverk var omtrent uendret.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#kap5-p1137"
+    ]
+  },
+  "915429785": {
+    "task": "Forebygge og etterforske kriminalitet, opprettholde orden og yte beredskap",
+    "missing": "",
+    "name": "Politi- og lensmannsetaten",
+    "metrics": [
+      {
+        "name": "Påtaleavgjorte saker",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2019": 316377,
+          "2020": 315471,
+          "2021": 286751,
+          "2022": 304717,
+          "2023": 334787,
+          "2024": 340242,
+          "2025": 349450
+        },
+        "src": "https://www.politiet.no/globalassets/dokumenter-strategier-og-horinger/pod/arsrapport-2025/vedlegg-1-politiets-straffesaksbehandling.-politiet-og-riksadvokaten.pdf"
+      },
+      {
+        "name": "Oppklaringsprosent",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2019": 50.9,
+          "2020": 49.4,
+          "2021": 48.8,
+          "2022": 44.3,
+          "2023": 42.3,
+          "2024": 39.9,
+          "2025": 39.4
+        },
+        "src": "https://www.politiet.no/globalassets/dokumenter-strategier-og-horinger/pod/arsrapport-2025/vedlegg-1-politiets-straffesaksbehandling.-politiet-og-riksadvokaten.pdf"
+      },
+      {
+        "name": "Responstid, over 20 000 innbyggere",
+        "kind": "time",
+        "unit": "min",
+        "values": {
+          "2023": 11,
+          "2024": 11,
+          "2025": 11
+        },
+        "src": "https://www.politiet.no/globalassets/dokumenter-strategier-og-horinger/pod/arsrapport-2025/politiets-arsrapport-2025.pdf"
+      },
+      {
+        "name": "Responstid, 2 000–19 999 innbyggere",
+        "kind": "time",
+        "unit": "min",
+        "values": {
+          "2023": 18,
+          "2024": 19,
+          "2025": 19
+        },
+        "src": "https://www.politiet.no/globalassets/dokumenter-strategier-og-horinger/pod/arsrapport-2025/politiets-arsrapport-2025.pdf"
+      },
+      {
+        "name": "Responstid, under 2 000 innbyggere",
+        "kind": "time",
+        "unit": "min",
+        "values": {
+          "2023": 30,
+          "2024": 30,
+          "2025": 30
+        },
+        "src": "https://www.politiet.no/globalassets/dokumenter-strategier-og-horinger/pod/arsrapport-2025/politiets-arsrapport-2025.pdf"
+      },
+      {
+        "name": "Innbyggere som vurderer tjenesten som god, uten «vet ikke»",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 74,
+          "2025": 78
+        },
+        "src": "https://www.dfo.no/undersokelser/innbyggerundersokelsen/tilfredshet-med-offentlige-tjenester"
+      }
+    ],
+    "note": "Nasjonale tall. Responstid er 80-prosentilen ved ekstraordinære hendelser. Oppklaring påvirkes av sakssammensetningen.",
+    "links": []
+  },
+  "916195613": {
+    "task": "Vurdere konsekvenser av nye regler for næringslivet",
+    "missing": "Andel uttalelser avgitt innen frist",
+    "name": "Regelrådet"
+  },
+  "974760673": {
+    "task": "Registrere virksomheter og rettigheter og levere offentlige registerdata",
+    "missing": "",
+    "name": "Registerenheten i Brønnøysund",
+    "metrics": [
+      {
+        "name": "Foretaksregisteret, gjennomsnittlig behandlingstid",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 5.7,
+          "2025": 6
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#tabx26"
+      },
+      {
+        "name": "Enhetsregisteret, gjennomsnittlig behandlingstid",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 5.8,
+          "2025": 6.6
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#tabx26"
+      },
+      {
+        "name": "Konkursregisteret, gjennomsnittlig behandlingstid",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 1,
+          "2025": 1
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#tabx26"
+      },
+      {
+        "name": "Løsøreregisteret, gjennomsnittlig behandlingstid",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 0,
+          "2025": 0
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#tabx26"
+      }
+    ]
+  },
+  "974761378": {
+    "task": "Føre rettssaker for staten og gi juridiske råd",
+    "missing": "Tid til juridisk uttalelse",
+    "name": "Regjeringsadvokaten",
+    "metrics": [
+      {
+        "name": "Nye saker (2024 = 100)",
+        "kind": "context",
+        "unit": "indeks",
+        "values": {
+          "2024": 100,
+          "2025": 98
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#kap4-p13"
+      },
+      {
+        "name": "Sivile saker prosedert for staten i Høyesterett",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2024": 18,
+          "2025": 8
+        },
+        "src": "https://www.regjeringen.no/contentassets/b831a4fd35c748b68157eae52659b5b4/arsrapport-2025-regjeringsadvokaten.pdf#page=13"
+      }
+    ],
+    "note": "Regjeringsadvokaten viser til tilfeldig variasjon i hvilke saker som kommer opp i Høyesterett. Færre saker viser ikke at advokatene jobber langsommere.",
+    "links": [
+      "https://www.regjeringen.no/contentassets/b831a4fd35c748b68157eae52659b5b4/arsrapport-2025-regjeringsadvokaten.pdf#page=13"
+    ]
+  },
+  "971524758": {
+    "task": "Lede påtalemyndigheten og sikre kvalitet i straffesaksbehandlingen",
+    "missing": "Andel prioriterte saker avgjort innen frist",
+    "name": "Riksadvokaten",
+    "metrics": [
+      {
+        "name": "Avgjorte saker ved Riksadvokatembetet",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2021": 876,
+          "2022": 741,
+          "2023": 618,
+          "2024": 603,
+          "2025": 673
+        },
+        "src": "https://www.riksadvokaten.no/wp-content/uploads/2026/03/Arsrapport-2025-for-Den-hoyere-patalemyndighet.pdf#page=12"
+      },
+      {
+        "name": "Restanser ved regionale statsadvokatembeter, om lag",
+        "kind": "backlog",
+        "unit": "saker",
+        "values": {
+          "2024": 600,
+          "2025": 450
+        },
+        "src": "https://www.riksadvokaten.no/wp-content/uploads/2026/03/Arsrapport-2025-for-Den-hoyere-patalemyndighet.pdf#page=15"
+      }
+    ]
+  },
+  "974760819": {
+    "task": "Forvalte kulturmiljø og gi faglige råd om vern",
+    "missing": "Andel fredningssaker ferdigbehandlet i tide",
+    "name": "Riksantikvaren"
+  },
+  "971524626": {
+    "task": "Mekle i arbeidskonflikter mellom partene i arbeidslivet",
+    "missing": "Andel meklinger med løsning",
+    "name": "Riksmekleren"
+  },
+  "974760843": {
+    "task": "Revidere statsregnskapet og undersøke forvaltningens måloppnåelse",
+    "missing": "Revisjoner levert innen frist",
+    "name": "Riksrevisjonen",
+    "metrics": [
+      {
+        "name": "Rapporterte forvaltningsrevisjoner",
+        "kind": "volume",
+        "unit": "rapporter",
+        "values": {
+          "2025": 14
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#kap4-p145"
+      },
+      {
+        "name": "Forvaltningsrevisjoner rapportert til Stortinget",
+        "kind": "volume",
+        "unit": "revisjoner",
+        "values": {
+          "2024": 13,
+          "2025": 14
+        },
+        "src": "https://www.riksrevisjonen.no/globalassets/om-riksrevisjonen/arsrapport/2025.pdf#page=53"
+      },
+      {
+        "name": "Rapporterte revisjoner av disposisjoner",
+        "kind": "volume",
+        "unit": "revisjoner",
+        "values": {
+          "2024": 5,
+          "2025": 5
+        },
+        "src": "https://www.riksrevisjonen.no/globalassets/om-riksrevisjonen/arsrapport/2025.pdf#page=51"
+      }
+    ],
+    "note": "Undersøkelser kan gå over flere år. Antallet sier lite om omfanget av den enkelte revisjonen, funnenes betydning eller oppfølgingen i forvaltningen. Tall fra 2024 står på side 13 og 9.",
+    "links": [
+      "https://www.riksrevisjonen.no/globalassets/om-riksrevisjonen/arsrapport/arsrapport-2024.pdf#page=13",
+      "https://www.riksrevisjonen.no/globalassets/om-riksrevisjonen/arsrapport/arsrapport-2024.pdf#page=9"
+    ]
+  },
+  "974907550": {
+    "task": "Tilby profesjonelt turnéteater i hele landet",
+    "missing": "Publikumsbelegg på turné",
+    "name": "Riksteatret",
+    "metrics": [
+      {
+        "name": "Forestillinger",
+        "kind": "volume",
+        "unit": "forestillinger",
+        "values": {
+          "2024": 463,
+          "2025": 489
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#tabx24"
+      },
+      {
+        "name": "Publikum på forestillinger",
+        "kind": "volume",
+        "unit": "besøk",
+        "values": {
+          "2024": 129011,
+          "2025": 85142
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#tabx24"
+      }
+    ],
+    "note": "Riksteatret prioriterte nye målgrupper og formater, særlig for barn og unge.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3176084/?ch=2#kap4-p321"
+    ]
+  },
+  "974760347": {
+    "task": "Representere samiske interesser og forvalte samiske virkemidler",
+    "missing": "Tid til behandling av tilskudd",
+    "name": "Sametinget"
+  },
+  "972417904": {
+    "task": "Utforme politikk for transport, veinett, jernbane og luftfart",
+    "missing": "",
+    "name": "Samferdselsdepartementet"
+  },
+  "971519363": {
+    "task": "Gi samisk høyere utdanning og forske på samiske språk og samfunn",
+    "missing": "",
+    "name": "Samisk høgskole"
+  },
+  "985211132": {
+    "task": "Forberede saker for Markedsrådet og Forbrukerklageutvalget",
+    "missing": "Gjennomsnittlig tid til vedtak",
+    "name": "Sekretariatet for Markedsrådet og Forbrukerklageutvalget"
+  },
+  "994615203": {
+    "task": "Fremme bruk av digitale verktøy i utdanningen",
+    "missing": "Andel skoler som bruker tjenestene",
+    "name": "Senter for IKT i utdanningen"
+  },
+  "820327462": {
+    "task": "Utvikle metoder og kunnskap for å forebygge marin forsøpling",
+    "missing": "Andel tiltak med målt effekt",
+    "name": "Senter mot marin forsøpling"
+  },
+  "918929673": {
+    "task": "Behandle sikkerhetsklareringer i sivil sektor",
+    "missing": "Median tid til klarering",
+    "name": "Sivil klareringsmyndighet",
+    "note": "EOS-utvalget har pekt på lang behandlingstid i klareringssaker.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p495"
+    ],
+    "metrics": [
+      {
+        "name": "Avsluttede saker, alle typer",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2024": 9743,
+          "2025": 9837
+        },
+        "src": "https://www.regjeringen.no/globalassets/departementene/jd/dokumenter/tildelingsbrev-og-arsrapporter/2025/arsrapport-skm-2025.pdf#page=8"
+      },
+      {
+        "name": "Restanse av klareringssaker",
+        "kind": "backlog",
+        "unit": "saker",
+        "values": {
+          "2024": 1590,
+          "2025": 1900
+        },
+        "src": "https://www.regjeringen.no/globalassets/departementene/jd/dokumenter/tildelingsbrev-og-arsrapporter/2025/arsrapport-skm-2025.pdf#page=8"
+      },
+      {
+        "name": "Gjennomsnittstid for innsyn",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 11,
+          "2025": 9
+        },
+        "src": "https://www.regjeringen.no/globalassets/departementene/jd/dokumenter/tildelingsbrev-og-arsrapporter/2025/arsrapport-skm-2025.pdf#page=8"
+      }
+    ]
+  },
+  "974761270": {
+    "task": "Undersøke klager på forvaltningen og forebygge umenneskelig behandling",
+    "missing": "Median tid til ferdigbehandlet klage",
+    "name": "Sivilombudet Stortingets ombud for kontroll med forvaltningen",
+    "metrics": [
+      {
+        "name": "Avsluttede saker",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2024": 5001,
+          "2025": 6147
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#kap4-p98"
+      }
+    ],
+    "note": "Mange klager avvises av formelle grunner. Antallet alene sier lite om kvalitet. Ombruk av tall for 2024 fra forrige proposisjon.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20252026/id3123375/?ch=2#kap5-p96",
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#kap4-p93"
+    ]
+  },
+  "974761262": {
+    "task": "Føre tilsyn med skip og sjøfolk og utstede sertifikater",
+    "missing": "Tid til utstedelse av sertifikat",
+    "name": "Sjøfartsdirektoratet",
+    "metrics": [
+      {
+        "name": "Tilsyn med skip",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2025": 7694
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175167/?ch=2#kap5-p534"
+      },
+      {
+        "name": "Obligatoriske sertifikatinspeksjoner",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2023": 2427,
+          "2024": 2241,
+          "2025": 1998
+        },
+        "src": "https://www.sdir.no/contentassets/8ad4d81b8695483596e4cb32ebd2d27a/sdir-aarsrapport-2025-april.pdf#page=15"
+      },
+      {
+        "name": "Andre inspeksjoner",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2023": 2631,
+          "2024": 2679,
+          "2025": 2564
+        },
+        "src": "https://www.sdir.no/contentassets/8ad4d81b8695483596e4cb32ebd2d27a/sdir-aarsrapport-2025-april.pdf#page=15"
+      },
+      {
+        "name": "Uanmeldte inspeksjoner av norske skip",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2023": 449,
+          "2024": 497,
+          "2025": 648
+        },
+        "src": "https://www.sdir.no/contentassets/8ad4d81b8695483596e4cb32ebd2d27a/sdir-aarsrapport-2025-april.pdf#page=15"
+      }
+    ],
+    "note": "Over 7 000 tilsyn i 2024. Sammenligning krever et mer presist tall.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20252026/id3123253/?ch=2#kap5-p499"
+    ]
+  },
+  "974761076": {
+    "task": "Fastsette og kreve inn skatt og avgift, forvalte Folkeregisteret og veilede skattepliktige",
+    "missing": "",
+    "name": "Skatteetaten",
+    "metrics": [
+      {
+        "name": "Klager ved skattekontorene behandlet innen tre måneder",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2024": 71.9,
+          "2025": 86.6
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#kap4-p447"
+      },
+      {
+        "name": "Innbetalt andel av fastsatt skatt og mva.",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 99.8,
+          "2024": 99.6,
+          "2025": 99.7
+        },
+        "src": "https://www.skatteetaten.no/globalassets/om-skatteetaten/analyse-og-rapporter/arsrapporter/skatteetatens-arsrapport-for-2025.pdf#page=24"
+      },
+      {
+        "name": "Skattemeldinger med tekniske feil eller mangler",
+        "kind": "error",
+        "unit": "%",
+        "values": {
+          "2023": 9.2,
+          "2024": 1.1,
+          "2025": 4.6
+        },
+        "src": "https://www.skatteetaten.no/globalassets/om-skatteetaten/analyse-og-rapporter/arsrapporter/skatteetatens-arsrapport-for-2025.pdf#page=24"
+      },
+      {
+        "name": "Gjennomsnittlig ventetid på telefon",
+        "kind": "time",
+        "unit": "min",
+        "values": {
+          "2023": 42,
+          "2024": 30,
+          "2025": 23
+        },
+        "src": "https://www.skatteetaten.no/globalassets/om-skatteetaten/analyse-og-rapporter/arsrapporter/skatteetatens-arsrapport-for-2025.pdf#page=109"
+      },
+      {
+        "name": "Besvarte telefonhenvendelser, andel",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 71,
+          "2024": 69,
+          "2025": 84
+        },
+        "src": "https://www.skatteetaten.no/globalassets/om-skatteetaten/analyse-og-rapporter/arsrapporter/skatteetatens-arsrapport-for-2025.pdf#page=109"
+      },
+      {
+        "name": "Privatpersoner fornøyd med saksbehandlingen",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2024": 60,
+          "2025": 69
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#kap4-p458"
+      },
+      {
+        "name": "Virksomheter fornøyd med saksbehandlingen",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2024": 61,
+          "2025": 68
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#kap4-p458"
+      },
+      {
+        "name": "Innbyggere som vurderer tjenesten som god, uten «vet ikke»",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 77,
+          "2025": 80
+        },
+        "src": "https://www.dfo.no/undersokelser/innbyggerundersokelsen/tilfredshet-med-offentlige-tjenester"
+      }
+    ],
+    "note": "Flere klager ble behandlet i tide. Telefontrafikken falt samtidig. Telefontall følger årsrapportens tabell på side 109. Tekstomtalen har avvikende tall. Tekniske feil inkluderer feil i innrapporterte data.",
+    "links": []
+  },
+  "870917732": {
+    "task": "Kartlegge og følge opp petroleumsressursene på norsk sokkel",
+    "missing": "Andel ressursdata publisert innen frist",
+    "name": "Sokkeldirektoratet"
+  },
+  "987248890": {
+    "task": "Etterforske og avgjøre påstander om straffbare handlinger i politiet og påtalemyndigheten",
+    "missing": "",
+    "name": "Spesialenheten for politisaker",
+    "metrics": [
+      {
+        "name": "Tid for å avgjøre saker",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 155,
+          "2025": 154
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p652"
+      }
+    ]
+  },
+  "971527404": {
+    "task": "Styrke norsk språk, gi språkråd og følge opp språkloven",
+    "missing": "Svartid på språkspørsmål",
+    "name": "Språkrådet"
+  },
+  "874761222": {
+    "task": "Forske på arbeidsmiljø, forebygge helseskader og formidle kunnskap",
+    "missing": "Fagfellevurderte publikasjoner",
+    "name": "Statens arbeidsmiljøinstitutt",
+    "metrics": [
+      {
+        "name": "Vitenskapelige artikler",
+        "kind": "volume",
+        "unit": "artikler",
+        "values": {
+          "2016": 74,
+          "2017": 70,
+          "2018": 76,
+          "2019": 91,
+          "2020": 69,
+          "2021": 79,
+          "2022": 88,
+          "2023": 71,
+          "2024": 68,
+          "2025": 84
+        },
+        "src": "https://www.regjeringen.no/contentassets/954d78080cab4585a4b15c8b67ab113b/stami-arsrapport-2025.pdf#page=17"
+      }
+    ]
+  },
+  "933489965": {
+    "task": "Levere og drifte graderte digitale plattformer for staten",
+    "missing": "Tilgjengelighet for kritiske tjenester",
+    "name": "Statens graderte plattformtjenester"
+  },
+  "881143712": {
+    "task": "Undersøke ulykker og gi sikkerhetstilrådinger",
+    "missing": "Tid til publisert undersøkelsesrapport",
+    "name": "Statens havarikommisjon",
+    "metrics": [
+      {
+        "name": "Avsluttet innen tolv måneder",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2024": 47.22,
+          "2025": 58.62
+        },
+        "src": "https://havarikommisjonen.no/?iid=41453&lcid=1044&nid=13473&pid=SH-Modules-FilesModule-Files.SH-FileLine-File#page=5"
+      },
+      {
+        "name": "Avsluttede undersøkelser",
+        "kind": "volume",
+        "unit": "undersøkelser",
+        "values": {
+          "2024": 36,
+          "2025": 29
+        },
+        "src": "https://havarikommisjonen.no/?iid=41453&lcid=1044&nid=13473&pid=SH-Modules-FilesModule-Files.SH-FileLine-File#page=5"
+      },
+      {
+        "name": "Sikkerhetstilrådinger",
+        "kind": "context",
+        "unit": "tilrådinger",
+        "values": {
+          "2024": 68,
+          "2025": 44
+        },
+        "src": "https://havarikommisjonen.no/?iid=41453&lcid=1044&nid=13473&pid=SH-Modules-FilesModule-Files.SH-FileLine-File#page=5"
+      }
+    ],
+    "note": "17 undersøkelser ble ferdige innen fristen i begge år. Andelen steg fordi færre undersøkelser ble avsluttet. Kommisjonen peker på kompleksitet og antall involverte parter.",
+    "links": [
+      "https://havarikommisjonen.no/?iid=39948&lcid=1044&nid=13473&pid=SH-Modules-FilesModule-Files.SH-FileLine-File#page=5",
+      "https://havarikommisjonen.no/?iid=41453&lcid=1044&nid=13473&pid=SH-Modules-FilesModule-Files.SH-FileLine-File#page=5"
+    ]
+  },
+  "974761394": {
+    "task": "Føre overordnet tilsyn med helse-, omsorgs-, sosial- og barnevernstjenester",
+    "missing": "Andel tilsynssaker avsluttet innen frist",
+    "name": "Statens helsetilsyn",
+    "note": "Tilgangen av saker økte mer enn antallet avsluttede saker. 2025-rapporten oppgir 237 avsluttede året før, mot 236 i 2024-rapporten. Her brukes den nyeste sammenstillingen. Medianen i 2024 er hentet fra side 75.",
+    "links": [
+      "https://www.helsetilsynet.no/globalassets/opplastinger/publikasjoner/aarsrapporter/aarsrapport2024.pdf#page=75",
+      "https://www.helsetilsynet.no/publikasjoner/arsrapporter/aarsrapport-helsetilsynet-2025/3.arets-aktiviteter-og-resultater/3.5svikt-i-tjenestene-forebygges-avdekkes-og-folges-opp"
+    ],
+    "metrics": [
+      {
+        "name": "Median behandlingstid, avsluttede tilsynssaker",
+        "kind": "time",
+        "unit": "måneder",
+        "values": {
+          "2024": 5.1,
+          "2025": 3.7
+        },
+        "src": "https://www.helsetilsynet.no/publikasjoner/arsrapporter/aarsrapport-helsetilsynet-2025/3.arets-aktiviteter-og-resultater/3.5svikt-i-tjenestene-forebygges-avdekkes-og-folges-opp"
+      },
+      {
+        "name": "Avsluttede tilsynssaker i helse- og omsorgstjenesten",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2024": 237,
+          "2025": 319
+        },
+        "src": "https://www.helsetilsynet.no/publikasjoner/arsrapporter/aarsrapport-helsetilsynet-2025/3.arets-aktiviteter-og-resultater/3.5svikt-i-tjenestene-forebygges-avdekkes-og-folges-opp"
+      },
+      {
+        "name": "Tilsynssaker til behandling ved årsslutt",
+        "kind": "backlog",
+        "unit": "saker",
+        "values": {
+          "2024": 114,
+          "2025": 184
+        },
+        "src": "https://www.helsetilsynet.no/publikasjoner/arsrapporter/aarsrapport-helsetilsynet-2025/3.arets-aktiviteter-og-resultater/3.5svikt-i-tjenestene-forebygges-avdekkes-og-folges-opp"
+      },
+      {
+        "name": "Nye tilsynssaker",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2024": 232,
+          "2025": 390
+        },
+        "src": "https://www.helsetilsynet.no/publikasjoner/arsrapporter/aarsrapport-helsetilsynet-2025/3.arets-aktiviteter-og-resultater/3.5svikt-i-tjenestene-forebygges-avdekkes-og-folges-opp"
+      }
+    ]
+  },
+  "979363974": {
+    "task": "Føre tilsyn med jernbane, taubaner og fornøyelsesinnretninger",
+    "missing": "Andel pålegg lukket i tide",
+    "name": "Statens jernbanetilsyn",
+    "note": "Færre ulykker og alvorlige hendelser i 2025 enn i 2024. Utviklingen påvirkes også av operatører og infrastruktur.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175333/?ch=2#kap4-p869"
+    ],
+    "metrics": [
+      {
+        "name": "Vedtak om bruk av infrastruktur",
+        "kind": "volume",
+        "unit": "vedtak",
+        "values": {
+          "2023": 58,
+          "2024": 40,
+          "2025": 69
+        },
+        "src": "https://www.regjeringen.no/contentassets/1daede0e53004959a7c9020d3362d569/sjt_arsrapport_2025.pdf#page=10"
+      },
+      {
+        "name": "Vedtak om bruk av kjøretøy",
+        "kind": "volume",
+        "unit": "vedtak",
+        "values": {
+          "2023": 132,
+          "2024": 164,
+          "2025": 150
+        },
+        "src": "https://www.regjeringen.no/contentassets/1daede0e53004959a7c9020d3362d569/sjt_arsrapport_2025.pdf#page=10"
+      },
+      {
+        "name": "Sikkerhetstilsyn på jernbane",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2023": 11,
+          "2024": 8,
+          "2025": 14
+        },
+        "src": "https://www.regjeringen.no/contentassets/1daede0e53004959a7c9020d3362d569/sjt_arsrapport_2025.pdf#page=10"
+      }
+    ]
+  },
+  "971040238": {
+    "task": "Forvalte kart, matrikkel og grunnbok og tinglyse rettigheter",
+    "missing": "Tid til tinglysing",
+    "name": "Statens kartverk",
+    "metrics": [
+      {
+        "name": "Eiendommer med veiadresse",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 98.3,
+          "2024": 98.5,
+          "2025": 98.6
+        },
+        "src": "https://www.regjeringen.no/contentassets/8774a0bd274047478db22e206a24e2a1/2025_kartverket_arsrapport.pdf#page=9"
+      },
+      {
+        "name": "Andel dokumenter innsendt elektronisk",
+        "kind": "context",
+        "unit": "%",
+        "values": {
+          "2023": 70.4,
+          "2024": 73.8,
+          "2025": 78.5
+        },
+        "src": "https://www.regjeringen.no/contentassets/8774a0bd274047478db22e206a24e2a1/2025_kartverket_arsrapport.pdf#page=9"
+      }
+    ]
+  },
+  "960885406": {
+    "task": "Administrere stipend og lån til utdanning og følge opp tilbakebetaling",
+    "missing": "Tid fra søknad til vedtak",
+    "name": "Statens lånekasse for utdanning",
+    "metrics": [
+      {
+        "name": "Søkere med utbetaling innen 31. august",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2025": 79
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175106/?ch=2#kap4-p1201"
+      },
+      {
+        "name": "Svarandel på telefon",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2025": 79
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175106/?ch=2#kap4-p1202"
+      },
+      {
+        "name": "Innbyggere som vurderer tjenesten som god, uten «vet ikke»",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 84,
+          "2025": 83
+        },
+        "src": "https://www.dfo.no/undersokelser/innbyggerundersokelsen/tilfredshet-med-offentlige-tjenester"
+      },
+      {
+        "name": "Total behandlingstid",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2021": 10,
+          "2022": 12,
+          "2023": 11,
+          "2024": 11,
+          "2025": 11
+        },
+        "src": "https://lanekassen.no/api/mt1534/CMSProxy/LKNO/HentFil/fa90567740f046c38275e21e04e90619#page=33"
+      },
+      {
+        "name": "Søknader om sletting av renter, om lag",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 37,
+          "2025": 29
+        },
+        "src": "https://lanekassen.no/api/mt1534/CMSProxy/LKNO/HentFil/fa90567740f046c38275e21e04e90619#page=34"
+      },
+      {
+        "name": "Saker totalt",
+        "kind": "volume",
+        "unit": "mill. saker",
+        "values": {
+          "2021": 1.27,
+          "2022": 1.32,
+          "2023": 1.32,
+          "2024": 1.38,
+          "2025": 1.41
+        },
+        "src": "https://lanekassen.no/api/mt1534/CMSProxy/LKNO/HentFil/fa90567740f046c38275e21e04e90619#page=33"
+      },
+      {
+        "name": "Manuelt behandlede saker",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2021": 436000,
+          "2022": 460000,
+          "2023": 462000,
+          "2024": 483000,
+          "2025": 494000
+        },
+        "src": "https://lanekassen.no/api/mt1534/CMSProxy/LKNO/HentFil/fa90567740f046c38275e21e04e90619#page=33"
+      }
+    ]
+  },
+  "982583462": {
+    "task": "Forvalte offentlig tjenestepensjon, forsikring og boliglån",
+    "missing": "",
+    "name": "Statens pensjonskasse",
+    "metrics": [
+      {
+        "name": "Tilfredshet blant medlemmer",
+        "kind": "quality",
+        "unit": "av 100",
+        "values": {
+          "2024": 84,
+          "2025": 86
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175670/?ch=2#kap6-p641"
+      },
+      {
+        "name": "Tilfredshet blant medlemsvirksomheter",
+        "kind": "quality",
+        "unit": "av 100",
+        "values": {
+          "2024": 75,
+          "2025": 78
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175670/?ch=2#kap6-p641"
+      }
+    ],
+    "note": "Kun kapittel 2470 inngår i driften. Tilskudd til pensjon og separate forsikringsordninger er holdt utenfor, selv om de kan stå på driftsposter.",
+    "links": []
+  },
+  "986186999": {
+    "task": "Forvalte rettshjelp og erstatningsordninger og følge opp vergemål",
+    "missing": "",
+    "name": "Statens sivilrettsforvaltning",
+    "metrics": [
+      {
+        "name": "Behandlede erstatningssaker etter strafforfølgning",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2024": 965,
+          "2025": 1116
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p725"
+      }
+    ],
+    "note": "Behandlingstiden økte med 2,6 måneder samtidig som flere saker ble behandlet.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p725"
+    ]
+  },
+  "921018924": {
+    "task": "Undersøke alvorlige hendelser i helse- og omsorgstjenesten",
+    "missing": "Tid til publisert rapport",
+    "name": "Statens undersøkelseskommisjon for helse- og omsorgstjenesten",
+    "metrics": [
+      {
+        "name": "Bekymringsmeldinger via ukom.no",
+        "kind": "context",
+        "unit": "meldinger",
+        "values": {
+          "2019": 81,
+          "2020": 78,
+          "2021": 96,
+          "2022": 143,
+          "2023": 98,
+          "2024": 84,
+          "2025": 60
+        },
+        "src": "https://ukom.no/om-ukom/arsmeldinger/arsrapport-2025/arets-aktiviteter-og-resultater/_/service/no.seeds.ukom/download-pdf#page=12"
+      }
+    ]
+  },
+  "971032081": {
+    "task": "Forvalte riksveier, gjennomføre førerprøver og kontrollere kjøretøy",
+    "missing": "Ventetid til praktisk førerprøve",
+    "name": "Statens vegvesen",
+    "metrics": [
+      {
+        "name": "Første ledige førerprøve klasse B",
+        "kind": "time",
+        "unit": "virkedager",
+        "values": {
+          "2024": 26,
+          "2025": 34
+        },
+        "src": "https://www.vegvesen.no/contentassets/1965cea0073b470eba99533aeb713576/arsrapport-for-statens-vegvesen-2025.pdf?v=49985e#page=130"
+      },
+      {
+        "name": "Ventetid for kontroll av lette kjøretøy",
+        "kind": "time",
+        "unit": "virkedager",
+        "values": {
+          "2024": 10,
+          "2025": 10.5
+        },
+        "src": "https://www.vegvesen.no/contentassets/1965cea0073b470eba99533aeb713576/arsrapport-for-statens-vegvesen-2025.pdf?v=49985e#page=130"
+      },
+      {
+        "name": "Ventetid for kontroll av tunge kjøretøy",
+        "kind": "time",
+        "unit": "virkedager",
+        "values": {
+          "2024": 7.5,
+          "2025": 7.5
+        },
+        "src": "https://www.vegvesen.no/contentassets/1965cea0073b470eba99533aeb713576/arsrapport-for-statens-vegvesen-2025.pdf?v=49985e#page=130"
+      },
+      {
+        "name": "Tunneler med tilstandsgrad 0 for sikkerhetskrav",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2024": 35,
+          "2025": 38
+        },
+        "src": "https://www.vegvesen.no/contentassets/1965cea0073b470eba99533aeb713576/arsrapport-for-statens-vegvesen-2025.pdf?v=49985e#page=64"
+      },
+      {
+        "name": "Innbyggere som vurderer tjenesten som god, uten «vet ikke»",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 67,
+          "2025": 72
+        },
+        "src": "https://www.dfo.no/undersokelser/innbyggerundersokelsen/tilfredshet-med-offentlige-tjenester"
+      }
+    ],
+    "note": "Årsrapporten viser 34 virkedager til førerprøve i 2025 mot et mål på 20. Ved full booking brukes 80 dager. Vegutbygging og trafikanttjenester har svært forskjellige kostnader.",
+    "links": []
+  },
+  "971526920": {
+    "task": "Produsere og publisere offisiell statistikk og gjennomføre analyser",
+    "missing": "",
+    "name": "Statistisk sentralbyrå",
+    "metrics": [
+      {
+        "name": "Fra referanseperiode til månedsstatistikk",
+        "kind": "time",
+        "unit": "uker",
+        "values": {
+          "2021": 3.3,
+          "2022": 3.4,
+          "2023": 3.3,
+          "2024": 3.3,
+          "2025": 3.4
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#tabx43"
+      },
+      {
+        "name": "Fra referanseperiode til kvartalsstatistikk",
+        "kind": "time",
+        "unit": "uker",
+        "values": {
+          "2021": 7.3,
+          "2022": 7.5,
+          "2023": 7.5,
+          "2024": 7.3,
+          "2025": 7.3
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#tabx43"
+      },
+      {
+        "name": "Fra referanseperiode til årsstatistikk",
+        "kind": "time",
+        "unit": "uker",
+        "values": {
+          "2021": 30.6,
+          "2022": 32.2,
+          "2023": 28.6,
+          "2024": 29,
+          "2025": 28.5
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#tabx43"
+      }
+    ]
+  },
+  "998554640": {
+    "task": "Gi spesialpedagogisk støtte og utvikle tilrettelagte læremidler",
+    "missing": "Tid fra henvisning til oppstart",
+    "name": "Statped",
+    "metrics": [
+      {
+        "name": "Saksbehandling og ventetid for individtjenester",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2023": 45,
+          "2024": 37,
+          "2025": 40
+        },
+        "src": "https://www.statped.no/content/uploads/2026/06/Statped_Arsrapport-2025.pdf#page=19"
+      },
+      {
+        "name": "Saksbehandling for systemtjenester",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2023": 22,
+          "2024": 24,
+          "2025": 31
+        },
+        "src": "https://www.statped.no/content/uploads/2026/06/Statped_Arsrapport-2025.pdf#page=19"
+      },
+      {
+        "name": "Deltakere på kurs og konferanser",
+        "kind": "volume",
+        "unit": "deltakere",
+        "values": {
+          "2023": 13560,
+          "2024": 8055,
+          "2025": 9080
+        },
+        "src": "https://www.statped.no/content/uploads/2026/06/Statped_Arsrapport-2025.pdf#page=19"
+      }
+    ]
+  },
+  "971278374": {
+    "task": "Forvalte statlige bygg og gjennomføre byggeprosjekter",
+    "missing": "Andel prosjekter levert innen kostnadsrammen",
+    "name": "Statsbygg",
+    "metrics": [
+      {
+        "name": "Ferdigstilte bygg",
+        "kind": "volume",
+        "unit": "bygg",
+        "values": {
+          "2023": 10,
+          "2024": 10,
+          "2025": 16
+        },
+        "src": "https://dok.statsbygg.no/wp-content/uploads/2026/03/aarsrapport2025.pdf#page=9"
+      },
+      {
+        "name": "Kjøpt energi per m², korrigert for klima og sted",
+        "kind": "intensity",
+        "unit": "kWh/m²",
+        "values": {
+          "2023": 192,
+          "2024": 184,
+          "2025": 177
+        },
+        "src": "https://dok.statsbygg.no/wp-content/uploads/2026/03/aarsrapport2025.pdf#page=9"
+      }
+    ]
+  },
+  "921627009": {
+    "task": "Levere administrative og digitale fellestjenester til statsforvalterne",
+    "missing": "Andel henvendelser løst innen avtalt tid",
+    "name": "Statsforvalterens fellestjenester"
+  },
+  "972417777": {
+    "task": "Samordne regjeringens arbeid og støtte statsministeren",
+    "missing": "",
+    "name": "Statsministerens kontor"
+  },
+  "971524960": {
+    "task": "Behandle lovforslag, vedta budsjett og kontrollere regjeringen",
+    "missing": "Tid fra sak mottatt til behandling",
+    "name": "Stortinget"
+  },
+  "982110777": {
+    "task": "Kontrollere at etterretnings-, overvåkings- og sikkerhetstjenestene respekterer rettigheter",
+    "missing": "Behandlingstid for klager",
+    "name": "Stortingets kontrollutvalg for etterretnings-, overvåkings- og sikkerhetstjeneste, EOS-utvalget",
+    "metrics": [
+      {
+        "name": "Klager tatt til behandling",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2024": 29,
+          "2025": 38
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#kap4-p122"
+      },
+      {
+        "name": "Utførte inspeksjoner",
+        "kind": "volume",
+        "unit": "inspeksjoner",
+        "values": {
+          "2024": 21,
+          "2025": 18
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#kap4-p120"
+      }
+    ],
+    "note": "Tilsynenes omfang varierer. Klager tatt inn er ikke det samme som avgjorte klager.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20252026/id3123375/?ch=2#kap5-p114",
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20252026/id3123375/?ch=2#kap5-p116"
+    ]
+  },
+  "971527439": {
+    "task": "Ivareta rettighetene til personell i Forsvaret gjennom uavhengig kontroll",
+    "missing": "Tid til ferdigbehandlet henvendelse",
+    "name": "Stortingets ombudsnemnd for Forsvaret"
+  },
+  "893300732": {
+    "task": "Ivareta kirkelige tjenester og beredskap på Svalbard",
+    "missing": "Tilgjengelighet for samtaler",
+    "name": "Svalbard kirke"
+  },
+  "971456523": {
+    "task": "Ivareta politi, redning og miljøforvaltning på Svalbard",
+    "missing": "Responstid ved redningsoppdrag",
+    "name": "Sysselmesteren på Svalbard",
+    "metrics": [
+      {
+        "name": "Behandlingstid i straffesaker",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 58,
+          "2025": 35
+        },
+        "src": "https://www.sysselmesteren.no/contentassets/c55496447f8848faac61a3460d7084a6/sysselmesterens-arsrapport-2025.pdf#page=14"
+      }
+    ]
+  },
+  "974764814": {
+    "task": "Utvikle sørsamiske læremidler og støtte språk og opplæring",
+    "missing": "Andel læremidler levert som planlagt",
+    "name": "Sørsamisk kunnskapspark"
+  },
+  "880455702": {
+    "task": "Kontrollere grensekryssende varer, behandle deklarasjoner og forebygge smugling",
+    "missing": "",
+    "name": "Tolletaten",
+    "metrics": [
+      {
+        "name": "Kontrollerte objekter",
+        "kind": "volume",
+        "unit": "kontroller",
+        "values": {
+          "2023": 197287,
+          "2024": 265931,
+          "2025": 303512
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#tabx33"
+      },
+      {
+        "name": "Beslag",
+        "kind": "context",
+        "unit": "beslag",
+        "values": {
+          "2023": 43097,
+          "2024": 51894,
+          "2025": 60434
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#tabx33"
+      },
+      {
+        "name": "Alvorlige overtredelser avdekket",
+        "kind": "context",
+        "unit": "funn",
+        "values": {
+          "2023": 408,
+          "2024": 580,
+          "2025": 922
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175217/?ch=2#tabx33"
+      },
+      {
+        "name": "Innbyggere som vurderer tjenesten som god, uten «vet ikke»",
+        "kind": "quality",
+        "unit": "%",
+        "values": {
+          "2023": 78,
+          "2025": 77
+        },
+        "src": "https://www.dfo.no/undersokelser/innbyggerundersokelsen/tilfredshet-med-offentlige-tjenester"
+      }
+    ]
+  },
+  "974761084": {
+    "task": "Avgjøre anker om trygd og pensjon",
+    "missing": "",
+    "name": "Trygderetten",
+    "metrics": [
+      {
+        "name": "Gjennomsnittlig saksbehandlingstid",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2021": 359,
+          "2022": 414,
+          "2023": 398,
+          "2024": 211,
+          "2025": 127
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175670/?ch=2#tabx21"
+      },
+      {
+        "name": "Behandlede saker",
+        "kind": "volume",
+        "unit": "saker",
+        "values": {
+          "2021": 3415,
+          "2022": 4114,
+          "2023": 5149,
+          "2024": 4918,
+          "2025": 4437
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175670/?ch=2#tabx21"
+      },
+      {
+        "name": "Gjenstående saker ved årsskiftet",
+        "kind": "backlog",
+        "unit": "saker",
+        "values": {
+          "2021": 4826,
+          "2022": 4646,
+          "2023": 2505,
+          "2024": 1448,
+          "2025": 1640
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175670/?ch=2#tabx21"
+      },
+      {
+        "name": "Innkomne ankesaker",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2021": 4663,
+          "2022": 3934,
+          "2023": 3108,
+          "2024": 3861,
+          "2025": 4629
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175670/?ch=2#tabx21"
+      }
+    ]
+  },
+  "970018131": {
+    "task": "Forvalte læreplaner, prøver, eksamen og kvalitetsutvikling i skolen",
+    "missing": "Andel eksamener med sensur innen frist",
+    "name": "Utdanningsdirektoratet",
+    "metrics": [
+      {
+        "name": "Avsluttede tilsyn med privatskoler",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2021": 40,
+          "2022": 44,
+          "2023": 49,
+          "2024": 65,
+          "2025": 64
+        },
+        "src": "https://www.udir.no/contentassets/7ae8db9785c64dce8eceb7115c4a34f1/arsrapport-endelig-2025.pdf#page=110"
+      },
+      {
+        "name": "Endelige tilsynsrapporter om privatskoler",
+        "kind": "volume",
+        "unit": "rapporter",
+        "values": {
+          "2021": 36,
+          "2022": 55,
+          "2023": 53,
+          "2024": 54,
+          "2025": 60
+        },
+        "src": "https://www.udir.no/contentassets/7ae8db9785c64dce8eceb7115c4a34f1/arsrapport-endelig-2025.pdf#page=110"
+      }
+    ]
+  },
+  "972417920": {
+    "task": "Utforme utenrikspolitikk, fremme norske interesser og samordne utviklingspolitikk",
+    "missing": "",
+    "name": "Utenriksdepartementet"
+  },
+  "974760746": {
+    "task": "Behandle søknader om opphold og beskyttelse og organisere asylmottak",
+    "missing": "Median behandlingstid for familieinnvandring",
+    "name": "Utlendingsdirektoratet",
+    "note": "Departementet oppgir at flere saker er behandlet enn mottatt de siste årene, men mange venter fortsatt lenge. Mottaksdrift inngår i kostnadene.",
+    "links": [
+      "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p847"
+    ],
+    "metrics": [
+      {
+        "name": "Median behandlingstid, samlet",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 50,
+          "2025": 62
+        },
+        "src": "https://www.regjeringen.no/contentassets/c7a16faa2e014a6ca48990e162c23778/arsrapport-2025.pdf#page=15"
+      },
+      {
+        "name": "Median behandlingstid, familieinnvandring",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 158,
+          "2025": 199
+        },
+        "src": "https://www.regjeringen.no/contentassets/c7a16faa2e014a6ca48990e162c23778/arsrapport-2025.pdf#page=15"
+      },
+      {
+        "name": "Median behandlingstid, arbeid",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 37,
+          "2025": 44
+        },
+        "src": "https://www.regjeringen.no/contentassets/c7a16faa2e014a6ca48990e162c23778/arsrapport-2025.pdf#page=15"
+      },
+      {
+        "name": "Median behandlingstid, asyl på individuelt grunnlag",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 162,
+          "2025": 221
+        },
+        "src": "https://www.regjeringen.no/contentassets/c7a16faa2e014a6ca48990e162c23778/arsrapport-2025.pdf#page=15"
+      },
+      {
+        "name": "Median behandlingstid, EØS-saker",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 199,
+          "2025": 111
+        },
+        "src": "https://www.regjeringen.no/contentassets/c7a16faa2e014a6ca48990e162c23778/arsrapport-2025.pdf#page=15"
+      },
+      {
+        "name": "Median alder på ventende saker ved årsslutt",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 291,
+          "2025": 264
+        },
+        "src": "https://www.regjeringen.no/contentassets/c7a16faa2e014a6ca48990e162c23778/arsrapport-2025.pdf#page=15"
+      }
+    ]
+  },
+  "982019095": {
+    "task": "Avgjøre klager på vedtak om asyl, opphold og statsborgerskap",
+    "missing": "",
+    "name": "Utlendingsnemnda",
+    "metrics": [
+      {
+        "name": "Samlet behandlingstid",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 183,
+          "2025": 196
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p955"
+      },
+      {
+        "name": "Behandlingstid i asylsaker",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 132,
+          "2025": 146
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p957"
+      },
+      {
+        "name": "Behandlingstid for opphold og statsborgerskap",
+        "kind": "time",
+        "unit": "dager",
+        "values": {
+          "2024": 197,
+          "2025": 216
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p958"
+      },
+      {
+        "name": "Innkomne ordinære asylsaker",
+        "kind": "context",
+        "unit": "saker",
+        "values": {
+          "2023": 615,
+          "2024": 862,
+          "2025": 1471
+        },
+        "src": "https://www.regjeringen.no/no/dokumenter/prop.-1-s-20262027/id3175360/?ch=2#kap3-p957"
+      }
+    ]
+  },
+  "916132727": {
+    "task": "Tilrettelegge valg, drifte valgsystemer og veilede kommunene",
+    "missing": "Tilgjengelighet for valgsystemet under valget",
+    "name": "Valgdirektoratet"
+  },
+  "917928010": {
+    "task": "Føre tilsyn med sikkerhet på riksveier",
+    "missing": "Andel tilsynsfunn lukket i tide",
+    "name": "Vegtilsynet",
+    "metrics": [
+      {
+        "name": "Gjennomførte tilsynssaker",
+        "kind": "volume",
+        "unit": "tilsyn",
+        "values": {
+          "2023": 7,
+          "2024": 10,
+          "2025": 8
+        },
+        "src": "https://www.regjeringen.no/contentassets/83ba0d352f484043bfaaa950624adb5c/arsrapport-2025.pdf#page=16"
+      }
+    ]
+  },
+  "970955623": {
+    "task": "Overvåke dyrehelse, diagnostisere sykdom og gi beredskapsråd",
+    "missing": "Svartid ved mistanke om alvorlig smitte",
+    "name": "Veterinærinstituttet"
+  }
+}

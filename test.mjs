@@ -15,6 +15,7 @@ for (const name of [
   "staffData",
   "municipalData",
   "serviceData",
+  "resultData",
 ]) {
   ctx[name] = JSON.parse(gunzipSync(Buffer.from(ctx.window[name], "base64")));
 }
@@ -168,6 +169,61 @@ for(const [id,boundary] of [["12280_8",2024],["12255_4",2022],["midwife",2018]])
  assert.ok(!serviceView.split(measure,boundary,2025));
 }
 console.log("OK · 56 målepunkter på 16 områder, kommunegrenser og seriebrudd");
+`,
+  ctx,
+);
+vm.runInContext(fs.readFileSync("results.js", "utf8"), ctx);
+vm.runInContext(
+  `
+{
+ const {signal,assess} = agencyResults;
+ const check=(kind,x,z,unit="dager")=>signal({kind,unit,values:{2024:x,2025:z}},2024,2025);
+ assert.equal(check("time",100,98),0);
+ assert.equal(check("time",100,97),1);
+ assert.equal(check("quality",85,85.5,"%"),0);
+ assert.equal(check("error",5,5.6,"%"),-1);
+ assert.equal(check("volume",0,1),1);
+ assert.equal(check("backlog",1,0),1);
+ assert.equal(check("backlog",undefined,0),null);
+ assert.equal(check("context",1,5),null);
+ const panel={costs:{2024:100,2025:100*cpi(2025)/cpi(2024)},metrics:[{kind:"time",values:{2024:6,2025:5}}]};
+ const series={2024:{net:false},2025:{net:false}};
+ assert.equal(assess(panel,series,2024,2025).grade,4);
+ assert.equal(assess({...panel,metrics:[]},series,2024,2025).grade,null);
+ assert.equal(assess({...panel,costs:{}},series,2024,2025).grade,null);
+ series[2025].net=true;
+ assert.equal(assess(panel,series,2024,2025).grade,null);
+ assert.deepEqual(Object.keys(resultData).sort(),Object.keys(staffData.org).sort());
+ let rated=0, activity=0, comparable=0, timed=0, single=0, measured=0, active=0;
+ for(const [k,d] of Object.entries(resultData)){
+   const org=staffData.org[k];
+   assert.equal(d.name,org.name);
+   assert.ok(d.task && (d.missing || d.metrics.length),k);
+   for(const m of d.metrics){
+     assert.ok(m.name && m.unit && m.src.startsWith("https://"),m.name);
+     for(const [y,v] of Object.entries(m.values)){
+       assert.ok(Number.isFinite(v) && +y>=2016 && +y<=2025,m.name);
+       if(m.unit==="%")assert.ok(v>=0 && v<=100,m.name);
+     }
+   }
+   const r=assess(d,org.series,2024,2025);
+   if(r.z>0)active++;
+   if(r.growth!=null)comparable++;
+   if(r.grade==null){assert.ok(r.reason);continue}
+   assert.ok(r.grade>=1 && r.grade<=5 && r.measured.length);
+   rated++;
+   measured+=r.measured.length;
+   if(r.measured.length===1)single++;
+   if(r.measured.every(m=>m.kind==="volume"))activity++;
+   if(r.measured.some(m=>m.kind==="time"))timed++;
+ }
+ for(const [k,grade] of [["889640782",2],["974761076",4],["974761335",2]]){
+   assert.equal(assess(resultData[k],staffData.org[k].series,2024,2025).grade,grade);
+ }
+ assert.equal(resultData["982583462"].costs[2025],843763863);
+ assert.ok(rated>=131);
+ console.log("OK · 2024–2025", {active,comparable,rated,measured,activity,timed,single});
+}
 `,
   ctx,
 );

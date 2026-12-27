@@ -475,6 +475,7 @@ const workforce = (() => {
  <button id="wfjump">Sammenlign virksomheter ↓</button></div>
  <div id="wfYears"></div>
  <p class="hint">${esc(item.name)} · org.nr. ${org} · hele virksomheten · ${a}–${b} · regnskap i ${b}-kroner</p>
+ ${agencyResults.preview(org, a, b)}
  ${overviewTop(series)}
  <div id="wfbreakdown">${splitView()}</div>
  <div id="wfMetrics">${overviewRest(series)}</div>
@@ -582,12 +583,19 @@ const workforce = (() => {
     const [tab, id, start, end] = location.hash.split("/");
     const on = tab === "#bemanning";
     const municipal = tab === "#kommuner";
-    $("page").hidden = on || municipal;
+    const results = tab === "#resultater";
+    $("agency").hidden = !results;
+    $("agencyTab").setAttribute("aria-pressed", String(results));
+    if (results) agencyResults.route(location.hash);
+    $("page").hidden = on || municipal || results;
     $("komm").hidden = !municipal;
     $("kommTab").setAttribute("aria-pressed", String(municipal));
     if (municipal) municipalities.route(location.hash);
     $("staff").hidden = !on;
-    $("budgetTab").setAttribute("aria-pressed", String(!on && !municipal));
+    $("budgetTab").setAttribute(
+      "aria-pressed",
+      String(!on && !municipal && !results),
+    );
     $("staffTab").setAttribute("aria-pressed", String(on));
     if (on) {
       if (
@@ -626,7 +634,13 @@ const workforce = (() => {
     else location.hash = h;
   }
   async function init() {
-    [data] = await Promise.all([decode("staffData"), municipalities.init()]);
+    const [staffData, records] = await Promise.all([
+      decode("staffData"),
+      decode("resultData"),
+      municipalities.init(),
+    ]);
+    data = staffData;
+    agencyResults.init(data.org, table, records);
     list = Object.keys(data.org).sort((i, j) =>
       data.org[i].name.localeCompare(data.org[j].name, "nb"),
     );
@@ -690,7 +704,7 @@ const workforce = (() => {
         rank();
       }
     });
-    if (/^#(bemanning|kommuner)/.test(location.hash)) navigate();
+    if (/^#(bemanning|kommuner|resultater)/.test(location.hash)) navigate();
     else $("budgetTab").setAttribute("aria-pressed", "true");
   }
   return { init, links, explain, postPay };

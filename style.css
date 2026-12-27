@@ -1515,3 +1515,242 @@ tr.active {
     grid-column: 1/-1;
   }
 }
+
+/* Results by agency */
+#agency {
+  padding-bottom: 30px;
+}
+#agency .box {
+  margin: 17px 0;
+}
+.rsControls,
+.rsFilters,
+#rsCustom,
+.rsHero,
+.rsFacts,
+.rsPlots {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 130px 130px;
+  align-items: end;
+}
+.rsFilters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+#agency :is(select, input) {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+#agency label,
+.rsHero > div,
+.rsFacts > div,
+.rsPlots > div {
+  min-width: 0;
+}
+.rsQuick,
+.rsSources,
+.rsPreview {
+  display: flex;
+  gap: 9px 15px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.86rem;
+  margin: 12px 0;
+}
+.rsQuick a,
+.rsPreview {
+  font-weight: 600;
+  text-decoration: none;
+}
+.rsSources {
+  font-size: 0.79rem;
+  overflow-wrap: anywhere;
+}
+.rsHero {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 31%);
+  align-items: stretch;
+}
+.rsHero h2 {
+  margin: 5px 0;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.rsHero p {
+  margin: 8px 0;
+}
+.rsHero a {
+  font-size: 0.85rem;
+}
+.rsRating {
+  padding: 15px 18px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 0.9rem;
+}
+.rsRating b {
+  font-size: 1.85rem;
+  line-height: 1.25;
+  margin: 4px 0;
+}
+.rsRating small {
+  color: inherit;
+}
+.rsTag {
+  display: inline-block;
+  font-size: 0.79rem;
+  border-radius: 6px;
+  padding: 4px 9px;
+  white-space: nowrap;
+  font-weight: 650;
+}
+:is(.rsRating, .rsTag).good {
+  background: #e0f3e9;
+  color: #056050;
+}
+:is(.rsRating, .rsTag).bad {
+  background: #ffebe4;
+  color: #943820;
+}
+:is(.rsRating, .rsTag).even {
+  background: #fff4d9;
+  color: #744908;
+}
+:is(.rsRating, .rsTag).none {
+  background: #edf1f4;
+  color: #425a6b;
+}
+.rsFacts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  padding: 16px 0;
+  margin-top: 18px;
+  border-block: 1px solid var(--faint);
+}
+.rsFacts b,
+.rsFacts small {
+  display: block;
+}
+.rsFacts b {
+  font-size: 1.3rem;
+}
+.rsFlag,
+.rsNote {
+  padding: 10px 14px;
+  border-left: 3px solid var(--teal);
+  background: var(--pale);
+  font-size: 0.9rem;
+}
+.rsFlag {
+  border-color: #c48222;
+  background: #fff8e9;
+}
+.rsPlots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0;
+  align-items: stretch;
+}
+.rsPlots .svBar b {
+  min-width: 105px;
+}
+#agency .line {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+#agency :is(th, td):last-child {
+  min-width: auto;
+  white-space: nowrap;
+  text-align: right;
+}
+#agency th:first-child {
+  min-width: 180px;
+  max-width: 380px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#agency th small {
+  display: block;
+  font-weight: 400;
+}
+#agency tr:hover {
+  background: #f3f9f6;
+}
+#agency summary {
+  font-weight: 600;
+  color: var(--teal);
+  cursor: pointer;
+}
+#agency details {
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+#rsCustom {
+  grid-template-columns: 2fr 1.4fr 1fr 1fr auto;
+}
+#rsRows {
+  max-height: 70vh;
+  overflow: auto;
+}
+#rsRows thead {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 2;
+}
+#rsRows .scroll {
+  overflow: visible;
+}
+@media (max-width: 750px) {
+  #sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rsControls,
+  #rsCustom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .rsControls label:first-child,
+  #rsCustom label:nth-child(-n + 2) {
+    grid-column: 1/-1;
+  }
+  .rsHero,
+  .rsPlots,
+  .rsFilters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .rsFacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .rsFacts > div:first-child {
+    grid-column: 1/-1;
+  }
+  #agency .box {
+    padding: 14px;
+  }
+  #agency th:first-child {
+    position: sticky;
+    left: 0;
+    min-width: 120px;
+    max-width: 137px;
+    background: white;
+  }
+  #agency th,
+  #agency td {
+    padding: 6px;
+    font-size: 0.78rem;
+  }
+  .rsPlots .svBar b {
+    min-width: 86px;
+  }
+  .rsPlots .svBar {
+    grid-template-columns: 30px 1fr auto;
+  }
+}
