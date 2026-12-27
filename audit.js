@@ -88,6 +88,7 @@ const auditView = (() => {
     "": "Observasjoner",
     etat: "Statlige virksomheter",
     kommune: "Institusjonsomsorg",
+    ...traceView.tabs,
     tester: "Hypoteser",
     metode: "Datakvalitet",
   };
@@ -335,7 +336,7 @@ const auditView = (() => {
  <section class="box"><small>${title} · ${yearsOf(f)}</small><h2>${esc(f.name)}</h2>
  ${tiles(stat("Referanse", val(f.reference, f.unit)), stat("Observert", val(f.actual, f.unit), "Differanse " + (delta > 0 ? "+" : "") + val(delta, f.unit === "%" && f.kind !== "output" ? "pp" : f.unit)), stat(amount, money(f.amount), ["current", "step", "output"].includes(f.kind) ? "2025-kroner" : "Løpende kroner"))}
  <p>${method}</p><div class="avCaution"><b>Andre forklaringer</b> · ${why}</div>
- ${evidence(f)}<p class="hint">Det er ikke beregnet noen innsparingsmulighet. ${jump("metode", "Vurder datakvaliteten")}</p></section>${archive(f)}`;
+ ${evidence(f)}${traceView.related(data, f.key, "sak")}<p class="hint">Det er ikke beregnet noen innsparingsmulighet. ${jump("metode", "Vurder datakvaliteten")}</p></section>${archive(f)}`;
   }
   const months =
     "januar februar mars april mai juni juli august september oktober november desember".split(
@@ -358,6 +359,7 @@ const auditView = (() => {
  ${tiles(stat("Reell vekst 2024–25", pct(e.growth)), stat("Desemberandel 2025", valPct(y?.dec), s ? "Historisk median " + valPct(s.ref) : "Ingen stabil femårsreferanse"), stat("Konsulenter 2025", money(y?.consult), valPct(y?.share)))}
  ${e.warning ? `<p class="avCaution">${esc(e.warning)} ${link(e.warningUrl, "Kilde")} Utelatt fra delårsvarsler.</p>` : ""}
  <div class="line"><small>Org.nr. ${k} · ${e.measures == null ? "Mangler sammenlignbar drift i 2024–25" : e.measures + " sammenlignbare resultatmål"}</small><button id="avSeries" data-entity="${k}">Grunnlag som JSON ↓</button></div>
+ ${traceView.related(data, k, "etat")}
  ${related(k)}
  ${history(e, 2016, data.latest)}
  <p class="hint">* Januar–${months[data.sources[data.latest].months - 1]} ${data.latest}. Foreløpig med anslått KPI. Årsverk fra bemanningspanelet. SRS er periodisert. Øvrige år er kontantregnskap. Manglende tall vises med –.</p>
@@ -403,6 +405,7 @@ const auditView = (() => {
       entries = Object.entries(t.series);
     return `<section class="box"><div class="line"><h2>Hva koster et institusjonsdøgn?</h2>${input("avTown", "Kommune", opts(data.towns), k)}</div>
  <p>${esc(t.name)} · Brutto driftsutgift på funksjon 253 per oppholdsdøgn. Lokaler på funksjon 261 er holdt utenfor.</p>${peers(k)}
+ ${traceView.related(data, k, "kommune")}
  ${related(k)}<h3>Utvikling i 2025-kroner</h3>
  ${
    entries.length
@@ -512,12 +515,19 @@ const auditView = (() => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
   }
-  function render() {
+  async function render() {
     const [, tab, id] = location.hash.split("/");
     const f = tab === "sak" && data.findings.find((x) => x.id === id);
     selection = f || null;
     const root = $("audit");
     let body;
+    if (Object.hasOwn(traceView.tabs, tab)) {
+      root.innerHTML = shell(
+        tab,
+        '<div id="traceArea">Åpner kildegrunnlaget …</div>',
+      );
+      return traceView.show(data, save, tab, id, location.hash);
+    }
     if (f) body = observation(f);
     else if (tab === "kommune") body = town(id);
     else if (tab === "etat") body = agency(id);
@@ -531,7 +541,7 @@ const auditView = (() => {
     if (!loading) loading = decode("auditData");
     try {
       data = await loading;
-      if (location.hash.split("/")[0] === "#revisjon") render();
+      if (location.hash.split("/")[0] === "#revisjon") await render();
     } catch (e) {
       console.error(e);
       $("audit").textContent =

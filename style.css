@@ -2033,3 +2033,35 @@ tr.active {
     width: 100%;
   }
 }
+/* Procurement, drivers and delivery */
+.trBox {overflow-wrap:anywhere;min-width:0}
+.trBox p {margin:10px 0}
+.trBox h2 {max-width:100%}
+.trFilters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:14px;margin:18px 0}
+.trTable {overflow:auto;max-height:420px;max-width:100%}
+#audit .trTable td,#audit .trTable th {white-space:nowrap}
+.trGraph {display:grid;grid-template-columns:24% 18% 58%;align-items:center;margin:15px 0;background:#f6faf8;padding:15px;border-radius:12px}
+.trGraph.inbound {grid-template-columns:58% 18% 24%}
+.trGraph.inbound>b {order:3}
+.trGraph.inbound>svg {order:2;transform:scaleX(-1)}
+.trGraph>b {padding:12px;background:#102e3d;color:white;border-radius:6px;line-height:1.26}
+.trGraph svg {width:100%;height:100%;min-height:54px}
+.trGraph>div>div {display:flex;align-items:center;justify-content:space-between;gap:8px;height:54px;padding:0 12px;border-bottom:1px solid var(--faint);font-size:.92rem}
+.trGraph a {display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.trGraph strong {white-space:nowrap}
+#audit .trRow>summary {display:flex;align-items:center;gap:16px}
+.trRow>summary:before {content:'+';color:var(--teal);font-size:1.25rem}
+.trRow[open]>summary:before {content:'−'}
+.trRow>summary span {flex:1}
+.trRow>summary small {display:block;font-weight:450}
+.trRow>summary b {color:var(--teal);text-align:right}
+.trLine {display:inline-block;width:140px;height:36px;margin-right:15px;vertical-align:middle}
+@media(max-width:720px){
+.trGraph,.trGraph.inbound {display:block;padding:7px}
+.trGraph svg {display:none}
+.trGraph>b {display:block}
+.trGraph>div>div {padding:0 4px;font-size:.81rem}
+#audit .trRow>summary {display:block}
+.trRow>summary:before {float:left;margin-right:10px}
+.trRow>summary b {display:block;margin-top:8px}
+}

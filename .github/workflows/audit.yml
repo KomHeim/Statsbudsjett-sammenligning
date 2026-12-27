@@ -23,7 +23,7 @@ jobs:
   verify:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     permissions:
       contents: write
       pages: write
@@ -36,7 +36,16 @@ jobs:
         with:
           node-version: '22'
       - name: Install analysis dependencies
-        run: python -m pip install numpy==2.3.5 playwright==1.55.0
+        run: |
+          python -m pip install numpy==2.3.5 playwright==1.55.0 scikit-learn==1.8.0 scipy==1.17.0 openpyxl==3.1.5
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - uses: actions/cache@v4
+        if: github.event_name != 'push'
+        with:
+          path: .cache/trace
+          key: trace-v1-${{ hashFiles('tools/flows.py','tools/evidence.py') }}-${{ github.run_id }}
+          restore-keys: |
+            trace-v1-${{ hashFiles('tools/flows.py','tools/evidence.py') }}-
       - uses: actions/cache@v4
         if: github.event_name != 'push'
         with:
@@ -48,11 +57,16 @@ jobs:
         if: github.event_name != 'push'
         run: |
           python tools/audit.py --refresh
+          python tools/flows.py --refresh
+          python tools/delivery.py --refresh
+          python tools/evidence.py
+          python tools/patterns.py
           python tools/bundle.py
       - name: Reconcile and check statistical models
         run: |
           node test.mjs
           python tests/test_audit.py
+          python tests/test_trace.py
           python tools/facts.py
           CHROME="$(command -v google-chrome)" python tests/browser.py
       - name: Export standardized facts
@@ -66,7 +80,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A -- index.html 'data/auditData*.js'
+          git add -A -- index.html 'data/*Data*.js'
           if git diff --cached --quiet; then exit 0; fi
           test "$(git ls-remote origin refs/heads/gh-pages | cut -f1)" = "$GITHUB_SHA"
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "chore: refresh public audit data"

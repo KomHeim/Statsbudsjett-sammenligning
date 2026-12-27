@@ -1,4 +1,17 @@
-# Status for fase 1–4
+# Status for fase 1–8
+
+## Fase 5–8
+
+Første utvalg 28. desember 2026. [Metode og dekning](SPOR.md)
+
+| Fase | Implementert | Gjenstår |
+|---|---|---|
+| 5 | Fire separate kildeutvalg, organisasjonskobling, flytdiagram, konsentrasjon, gjentatte kjøp og mulige overlapp | Faktisk betaling per mottaker, kontraktsendringer, eierskap og flernivåsporing av den samme kronen |
+| 6 | Lederandel, årsverk og konsulenter, aktivitetsfall og innleie av sykepleiere | Full administrativ bemanning, kostnad ved regelverk, overlappende mandat, direkte kostnad ved fast bemanning og dokumentert midlertidighet |
+| 7 | Isolation Forest, LOF, robuste avvik, nivåskifter, panel med faste effekter, bootstrap og sensitivitetsanalyse | Behovsjustering utover dagens kontroller, validerte sammenligningsgrupper og kausale analyser med egnet kontrollgruppe |
+| 8 | Uttrekk med sidetall fra seks dokumenter, 18 veiprosjekter, utvalgte mål og gevinster, søkeindeks over 60 PDF-er | Full historikk fra tildelingsbrev, prosjektdokumenter og politiske vedtak, automatisk kobling mellom eldre løfter og reviderte mål |
+
+## Fase 1–4
 
 Første publiserte utvalg per 27. desember 2026. [Metode og datakilder](METODE.md)
 

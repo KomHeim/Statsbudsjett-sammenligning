@@ -1,5 +1,7 @@
 # Kontrollregler og data
 
+[Pengestrømmer, kostnadsdrivere, statistiske avvik og dokumenter](SPOR.md)
+
 [Åpne revisjonsoversikten](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon) · [Gjennomføring og restanser](STATUS.md)
 
 En observasjon er et spørsmål som kan undersøkes. Et dokumentasjonsgap gjelder det publiserte datasettet. Undersøkelser av årsak, lovlighet og mulige besparelser krever mer dokumentasjon. Regler og terskler er prosjektets egne valg. Ingen funn oppgraderes automatisk til «dokumentert revisjonsfunn».

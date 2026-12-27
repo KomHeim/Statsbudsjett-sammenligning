@@ -4,6 +4,14 @@
 
 [Last ned prosjektet som ZIP](https://github.com/KomHeim/Statsbudsjett-sammenligning/archive/refs/heads/main.zip), pakk det ut og åpne **index.html** i en oppdatert nettleser. Behold mappen `data` ved siden av nettsiden. Appen leser data lokalt uten server eller eksterne skript. Bare kildelenkene krever internett.
 
+## Følg pengene fra en virksomhet
+
+- [Pengestrømmer](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/strom) viser norsk kjøper og vinner i TED, rammeavtaler, norske resultater på Doffin og tilskudd. Prøv [Molde](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/strom/921221967). Kunngjorte verdier må undersøkes mot fakturaer for å fastslå betaling.
+- [Kostnadsdrivere](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/kostnad) sammenholder ledere, årsverk, konsulentkjøp og innleie. [Statistiske avvik](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/monster) viser modellutslag, mulige nivåskifter og panelanalyse.
+- [Mål og resultater](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/leveranse) viser styringsrammer, sluttoppgjør og rapporterte gevinster. [Dokumentsøk](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/kilder) leder til aktuelle PDF-sider.
+
+[Metode, datakilder og begrensninger for fase 5–8](SPOR.md)
+
 ## [Revisjon og produktivitet](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon)
 
 I revisjonsfanen kan du filtrere observasjoner, undersøke beløp og usikkerhet, åpne enkeltposter og lage et innsynsutkast. Ingen forespørsler sendes. Hvert treff er en grunn til å undersøke mer. Samme utgift kan opptre i flere kontroller.
