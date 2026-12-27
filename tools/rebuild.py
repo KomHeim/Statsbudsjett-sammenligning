@@ -26,7 +26,7 @@ if __name__ == "__main__":
         files.update(json.loads((root / "proposals.json").read_text()))
     with concurrent.futures.ThreadPoolExecutor(5) as pool:
         list(pool.map(fetch, files.items()))
-    for f in ("budget", "account", "pack", "references"):
+    for f in ("budget", "account", "pack", "references", "bundle"):
         script = root / (f + ".py")
         if script.exists():
             subprocess.run([sys.executable, str(script)], check=True)

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Statsbudsjettet · 2010–2027</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap line">
+        <b
+          ><svg width="26" height="25" viewBox="0 0 29 27" aria-hidden="true">
+            <path
+              fill="#79e3bc"
+              d="M0 26V15H7V26ZM10 26V8H17V26ZM20 26V1H27V26Z"
+            />
+          </svg>
+          Statsbudsjettet</b
+        ><span>2010 — 2027</span><button id="info">Metode og kilder</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="loading" role="status">Åpner budsjett og regnskap for 18 år …</p>
+      <div id="page" hidden>
+        <div class="line intro">
+          <h1>Hvor går pengene?</h1>
+          <div id="side" class="tabs"></div>
+        </div>
+        <div class="line controls">
+          <div id="basis" class="tabs"></div>
+          <div class="line">
+            <label
+              >Fra
+              <select id="start"></select></label
+            ><label
+              >Til
+              <select id="end"></select
+            ></label>
+          </div>
+          <select aria-label="Prisnivå" id="price">
+            <option value="1">Faste kroner</option>
+            <option value="0">Løpende kroner</option>
+          </select>
+          <select aria-label="Avgrensning" id="scope">
+            <option value="1">Uten olje, fond og lån</option>
+            <option value="0">Alle poster</option>
+          </select>
+        </div>
+        <section id="overview"></section>
+        <div class="finder">
+          <label for="lookup">Åpne en post</label
+          ><input
+            type="search"
+            id="lookup"
+            placeholder="Søk i alle 4 081 koder, også regnskapsposter"
+            autocomplete="off"
+          />
+          <div id="matches" hidden></div>
+        </div>
+        <div class="examples">
+          <b>Se sammenhenger</b
+          ><button data-post="73276">Sykehusfinansiering</button
+          ><button data-post="267072">Alderspensjon</button
+          ><button data-post="175021">Ukraina</button
+          ><button data-post="44001">Politiets drift</button
+          ><button data-post="57160">Kommuner</button>
+        </div>
+        <details class="box gaps" id="gapBox">
+          <summary>Budsjett mot regnskap · Se de største avvikene</summary>
+          <div class="line">
+            <label
+              >Regnskapsår
+              <select id="gapYear"></select></label
+            ><label
+              >Avvik fra
+              <select id="gapBase">
+                <option value="b">Saldert budsjett</option>
+                <option value="f">Endelig budsjett</option>
+              </select></label
+            >
+          </div>
+          <div id="gaps"></div>
+        </details>
+        <section class="box list">
+          <div class="line">
+            <h2>Hva endret seg?</h2>
+            <button id="csv">Last ned CSV ↓</button>
+          </div>
+          <div class="line filters">
+            <div id="level" class="tabs"></div>
+            <input
+              type="search"
+              id="search"
+              placeholder="Søk på navn eller 440.01"
+              aria-label="Søk på kapittel eller post"
+            />
+            <select id="filter" aria-label="Utvikling"></select>
+            <select id="sort" aria-label="Sortering">
+              <option value="abs">Største utslag</option>
+              <option value="end">Størst beløp</option>
+              <option value="pct">Størst prosentutslag</option>
+              <option value="code">Kapittelnummer</option>
+            </select>
+          </div>
+          <div id="result"></div>
+        </section>
+        <footer>
+          Datagrunnlag per 27. desember 2026 · Stortinget, Finansdepartementet,
+          DFØ og SSB ·
+          <a href="https://github.com/KomHeim/Statsbudsjett-sammenligning"
+            >Kildekode</a
+          >
+        </footer>
+      </div>
+    </main>
+    <dialog id="dialog"><div id="inside"></div></dialog>
+    <!-- data -->
+<script src="data/coreData00.js"></script>
+<script src="data/coreData01.js"></script>
+<script src="data/coreData02.js"></script>
+<script src="data/coreData03.js"></script>
+<script src="data/coreData04.js"></script>
+<script src="data/coreData05.js"></script>
+<script src="data/coreData06.js"></script>
+<script src="data/coreData07.js"></script>
+<script src="data/coreData08.js"></script>
+<script src="data/coreData09.js"></script>
+<script src="data/coreData10.js"></script>
+<script src="data/coreData11.js"></script>
+<script src="data/coreData12.js"></script>
+<script src="data/coreData13.js"></script>
+<script src="data/refsData00.js"></script>
+<script src="data/refsData01.js"></script>
+<!-- /data -->
+    <script src="model.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
