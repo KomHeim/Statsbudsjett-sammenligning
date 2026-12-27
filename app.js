@@ -779,9 +779,12 @@ function lookup() {
   target.hidden = false;
 }
 $("lookup").oninput = lookup;
-$("lookup").onfocus = lookup;
+$("lookup").onclick = lookup;
 $("lookup").onkeydown = (e) => {
-  if (e.key === "Enter") $("matches").querySelector("button")?.click();
+  if (e.key === "Enter") {
+    e.preventDefault();
+    $("matches").querySelector("button")?.click();
+  }
   if (e.key === "Escape") $("matches").hidden = true;
 };
 document.addEventListener("click", (e) => {
@@ -799,7 +802,10 @@ function chartEvent(e) {
 document.addEventListener("pointerover", chartEvent);
 document.addEventListener("focusin", chartEvent);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && e.target.id === "other") $("compare").click();
+  if (e.key === "Enter" && e.target.id === "other") {
+    e.preventDefault();
+    $("compare").click();
+  }
   if (e.key === "Enter" && e.target.dataset.chart && selected)
     annual(charts[e.target.dataset.chart].range[e.target.dataset.i]);
 });
