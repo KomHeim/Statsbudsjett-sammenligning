@@ -9,7 +9,7 @@ const html = fs.readFileSync("index.html", "utf8");
 for (const [, file] of html.matchAll(/<script src="(data\/\w+\.js)"/g)) {
   vm.runInContext(fs.readFileSync(file, "utf8"), ctx);
 }
-for (const name of ["coreData", "refsData"]) {
+for (const name of ["coreData", "refsData", "staffData"]) {
   ctx[name] = JSON.parse(gunzipSync(Buffer.from(ctx.window[name], "base64")));
 }
 vm.runInContext(fs.readFileSync("model.js", "utf8"), ctx);
@@ -53,3 +53,38 @@ for(const level of ['post','chapter'])for(const income of [false,true])for(const
   ctx,
 );
 console.log("OK · 18 budsjetter, 16 årsregnskap, 13 DFØ-filer og 4 081 koder");
+vm.runInContext(fs.readFileSync("staff.js", "utf8"), ctx);
+vm.runInContext(
+  `
+const orgs=Object.values(staffData.org);
+const rows25=orgs.map(o=>o.series[2025]).filter(Boolean);
+assert.equal(rows25.filter(r=>r.n>0).length,187);
+assert.equal(rows25.filter(r=>r.split).length,21);
+assert.equal(staffData.org['915429785'].series[2025].n,19261);
+const policeSplit=(y,i)=>staffData.police['Hele politiet'][y].reduce((s,v,j)=>s+(j%3===i?v:0),0)
+assert.equal((policeSplit(2025,0)-policeSplit(2024,0)).toFixed(1),'619.5');
+assert.equal((policeSplit(2025,1)-policeSplit(2024,1)).toFixed(1),'-230.3');
+assert.equal(workforce.explain({n:1,net:false},{n:1,net:true},1),null)
+const payroll=r=>r.f+r.m+r.o
+for(const o of orgs){
+ for(const [a,x] of Object.entries(o.series)){
+  if(!x.net)assert.ok(Math.abs(Object.values(x.posts).reduce((s,v)=>s+v,0)-payroll(x))<0.01)
+  for(const [b,y] of Object.entries(o.series)){
+   if(+b<=+a||!x.n||!y.n||x.net!==y.net) continue
+   const parts=workforce.explain(x,y,cpi(b)/cpi(a));
+   assert.ok(Math.abs(parts.reduce((s,v)=>s+v,0)-payroll(y)+payroll(x))<0.01)
+  }
+ }
+}
+for(const y of [2024,2025]){
+ const p=workforce.postPay(44001,y)
+ assert.ok(p.every(v=>v>0))
+ const total=orgs.reduce((sum,o)=>sum+(o.series[y]?.posts[44001]||0),0)
+ assert.ok(Math.abs(p[0]+p[1]+p[2]-total)<0.01)
+}
+`,
+  ctx,
+);
+console.log(
+  "OK · Lønn, årsverk, post 440.01 og avstemming av alle sammenlignbare årspar",
+);

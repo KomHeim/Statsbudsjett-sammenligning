@@ -4,6 +4,20 @@
 
 [Last ned prosjektet som ZIP](https://github.com/KomHeim/Statsbudsjett-sammenligning/archive/refs/heads/main.zip), pakk det ut og åpne **index.html** i en oppdatert nettleser. Behold mappen `data` ved siden av nettsiden. Appen leser data lokalt uten server eller eksterne skript. Bare kildelenkene krever internett.
 
+## [Bemanning og ressursbruk](https://komheim.github.io/Statsbudsjett-sammenligning/#bemanning)
+
+Velg en virksomhet og to år fra 2016 til 2025. Sammenligningen deler veksten i bokført lønn på prisstigning, avtalte årsverk, lønn per årsverk og overtid. Du kan også åpne en utgiftspost og se utviklingen i lønn til fast ansatte, midlertidige og overtid fra 2014 der det finnes artskontoer.
+
+- [DFØ](https://statsregnskapet.dfo.no/) gir regnskapet. Kontoene er 500–503, 510–513 og 505–506 / 515–516. Kontantregnskap prioriteres. Periodisert virksomhetsregnskap (SRS) brukes for nettobudsjetterte virksomheter. Konsulenter (670–673) og vikarinnleie (674) vises separat fra 2019.
+- SSB gir [avtalte årsverk](https://www.ssb.no/statbank/table/12623/), [deltid](https://www.ssb.no/statbank/table/12624/), [ledere](https://www.ssb.no/statbank/table/12827/) og [folketall](https://www.ssb.no/statbank/table/07459/). I 2025 har 187 virksomheter tall for både årsverk og lønn. Koblingen bruker navn, organisasjonsnummer og utvalgte SSB-koder. Sjekk endret oppgavefordeling ved store hopp.
+- [Politiet](https://www.politiet.no/om-politiet/tall-og-fakta/bemanning/) viser faste og midlertidige lønnede årsverk per enhet og stillingskategori fra 2018. Gjennomsnittet inkluderer lønnet foreldrepermisjon. PST er utelatt i denne statistikken. Politiets nasjonale indikatorer er hentet fra 2025-rapportene som er lenket i visningen.
+- [HK-dir, DBH 225](https://dbh-data.dataporten-api.no/Tabeller/bulk-csv?rptNr=225) gir årsverk fordelt på ansettelsesform per 1. oktober for 21 universiteter og høyskoler i 2025.
+
+Bemanningseffekten bruker startårets KPI-justerte lønn uten overtid per avtalt årsverk. Endret reell lønn per årsverk multipliseres med antall årsverk i sluttåret. Dette siste leddet omfatter også stillingsmiks og etterbetaling. Det kan ikke tolkes som et individuelt lønnstillegg. Bidragene gjelder hele virksomheten. En post kan finansiere flere virksomheter, og én virksomhet kan ha flere poster.
+
+Bygg bemanningsdata separat med Python 3.10+, openpyxl og curl. Kjør `python tools/workforce.py` og deretter `python tools/bundle.py` fra roten. Råfiler og mellomresultater gjenbrukes i `staffing/` og `inputs/`. Kjør fra en ren kopi for å hente alt på nytt. Test med `node test.mjs`.
+
+
 ## Slik undersøker du et beløp
 
 1. Velg utgifter eller inntekter, deretter budsjett eller årsregnskap. Velg to år og faste eller løpende kroner.

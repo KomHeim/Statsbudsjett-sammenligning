@@ -323,10 +323,9 @@ input {
 .row {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 3fr) repeat(2, minmax(0, 1.1fr)) minmax(
-      0,
-      1.25fr
-    ) minmax(0, 1.18fr) 12px;
+  grid-template-columns:
+    minmax(0, 3fr) repeat(2, minmax(0, 1.1fr)) minmax(0, 1.25fr)
+    minmax(0, 1.18fr) 12px;
   align-items: center;
   text-align: right;
   font-size: 0.92rem;
@@ -740,4 +739,314 @@ tr.active {
   .finder input {
     width: 100%;
   }
+}
+
+/* Workforce */
+#sections {
+  margin-top: 16px;
+  border-bottom: 1px solid #d5e0dc;
+}
+#sections button {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+#sections button[aria-pressed="true"] {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+#staff {
+  padding-bottom: 40px;
+}
+#staff .box {
+  margin: 16px 0;
+}
+.wfcontrols,
+.wfcards,
+.wfgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.wfcontrols {
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: end;
+}
+.wfcontrols label,
+#staff select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+.wfcontrols select {
+  margin-top: 4px;
+}
+#wfjump {
+  background: var(--ink);
+  color: white;
+}
+.wfcards > div {
+  border-left: 3px solid #81b9ae;
+  padding-left: 14px;
+  min-width: 0;
+}
+.wfcards b {
+  display: block;
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  letter-spacing: -0.04em;
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+.wfcards small {
+  display: block;
+}
+.wfgrid {
+  grid-template-columns: 1.13fr 1fr;
+}
+#staff .wfgrid .box {
+  margin: 0;
+}
+.wfgrid svg {
+  display: block;
+  width: 100%;
+  margin: 12px auto;
+  font: 13px system-ui;
+  fill: var(--muted);
+}
+.wfgrid svg g {
+  cursor: help;
+}
+.wflegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  font-size: 0.81rem;
+  font-weight: 650;
+}
+.wfcall {
+  background: #e2f2eb;
+  padding: 14px 18px;
+  font-size: 0.91rem;
+  border-radius: 11px;
+  margin: 16px 0;
+}
+.wfbar,
+.wfsplit {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 100px;
+  gap: 10px;
+  font-size: 0.86rem;
+  align-items: center;
+  padding: 6px 0;
+}
+.wfbar strong,
+.wfsplit {
+  text-align: right;
+}
+.wfbar div {
+  position: relative;
+  background: linear-gradient(
+    to right,
+    #f0f3f2 49.5%,
+    #8ca1ac 49.5% 50.5%,
+    #f0f3f2 50.5%
+  );
+  height: 18px;
+  border-radius: 3px;
+}
+.wfbar i,
+.wfsplit i {
+  display: block;
+  background: var(--teal);
+  height: 12px;
+}
+.wfbar i {
+  position: absolute;
+  top: 3px;
+}
+.wfsplit {
+  grid-template-columns: 50px 1fr 96px 90px;
+  padding: 5px 12px;
+}
+.wfsplit > :nth-child(-n + 2) {
+  text-align: left;
+}
+.wfsplit div {
+  display: flex;
+  background: #f1f5f4;
+}
+.wfsplit i + i {
+  background: #e6a045;
+}
+.wfsplit strong:nth-child(3) {
+  color: var(--teal);
+}
+.wfsplit strong:last-child {
+  color: #8f530c;
+}
+.wfsel {
+  background: #eef6f2;
+  font-weight: 650;
+}
+.wfperm .wfcards {
+  margin: 22px 0;
+}
+#staff .line > * {
+  min-width: 0;
+  max-width: 100%;
+}
+#staff .line select {
+  width: auto;
+  max-width: 100%;
+}
+#staff .scroll {
+  margin: 14px 0;
+}
+#staff td:last-child,
+#staff th:last-child {
+  min-width: 0;
+  white-space: nowrap;
+  text-align: right;
+}
+#staff th:first-child {
+  text-align: left;
+  white-space: normal;
+  min-width: 140px;
+}
+#staff th button {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.35;
+  font-size: 0.83rem;
+  color: var(--teal);
+  padding: 4px 0;
+  border: none;
+  min-height: 32px;
+}
+#staff tbody th {
+  font-weight: 550;
+}
+#staff tbody tr:hover {
+  background: #f3f8f6;
+}
+#staff summary {
+  font-weight: 680;
+  cursor: pointer;
+}
+#wfranking .scroll {
+  max-height: 490px;
+}
+#wfranking thead {
+  position: sticky;
+  top: 0;
+  background: #f1f5f4;
+}
+#wfonly {
+  min-height: 0;
+  accent-color: var(--teal);
+}
+@media (max-width: 940px) {
+  .wfgrid,
+  .wfcards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wfgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wfcontrols {
+    grid-template-columns: auto auto 1fr;
+  }
+  .wfcontrols label:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 600px) {
+  #sections button {
+    padding: 6px 5px;
+    font-size: 13px;
+  }
+  #staff .box {
+    padding: 16px;
+  }
+  .wfcards {
+    gap: 16px 8px;
+  }
+  .wfcards > div {
+    padding-left: 8px;
+  }
+  .wfcards small {
+    font-size: 0.77rem;
+  }
+  .wfcontrols {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #wfjump {
+    grid-column: 1/-1;
+  }
+  .wfbar {
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  .wfbar div {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .wfsplit {
+    grid-template-columns: 34px minmax(0, 1fr) 64px 60px;
+    font-size: 0.76rem;
+    gap: 4px;
+    padding: 4px;
+  }
+  .wfsplit small {
+    font-size: 0.68rem;
+  }
+  #staff .line select {
+    width: 100%;
+  }
+  #staff th:first-child {
+    min-width: 105px;
+    max-width: 122px;
+    overflow-wrap: anywhere;
+    position: sticky;
+    left: 0;
+    background: white;
+  }
+  #staff th,
+  #staff td {
+    font-size: 0.75rem;
+    padding: 6px;
+  }
+  #staff th button {
+    font-size: 0.76rem;
+    overflow-wrap: anywhere;
+  }
+  #wfranking thead {
+    z-index: 1;
+  }
+}
+
+#wfsplitjump {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--teal);
+  background: #e2f2eb;
+  border-color: #c5e1d7;
+  padding: 12px 16px;
+}
+.wfcall details {
+  margin-bottom: 12px;
+}
+.wfcall summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+.wfcall th:last-child,
+.wfcall td:last-child {
+  min-width: 0;
+  white-space: nowrap;
+  text-align: right;
 }

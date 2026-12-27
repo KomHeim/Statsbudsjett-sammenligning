@@ -618,6 +618,7 @@ function detail(k, fresh = true, focusYear = null) {
     analysis(series, k) +
     chart(series, years) +
     context(k, year) +
+    workforce.links(k, year) +
     ledger(k, year) +
     postingDrivers(k) +
     '<div id="relview">' +
@@ -843,7 +844,8 @@ document.addEventListener("click", (e) => {
   if (t.chapter) chapterView(+t.chapter, !!t.all);
   switch (b.id) {
     case "info":
-      if (db && refs) method();
+      if (!$("staff").hidden) $("wfsource").click();
+      else if (db && refs) method();
       break;
     case "close":
       $("dialog").close();
@@ -952,6 +954,7 @@ async function init() {
   render();
   $("loading").hidden = true;
   $("page").hidden = false;
+  await workforce.init();
 }
 init().catch((e) => {
   console.error(e);
