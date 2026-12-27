@@ -4,6 +4,17 @@
 
 [Last ned prosjektet som ZIP](https://github.com/KomHeim/Statsbudsjett-sammenligning/archive/refs/heads/main.zip), pakk det ut og åpne **index.html** i en oppdatert nettleser. Behold mappen `data` ved siden av nettsiden. Appen leser data lokalt uten server eller eksterne skript. Bare kildelenkene krever internett.
 
+## [Revisjon og produktivitet](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon)
+
+I revisjonsfanen kan du filtrere observasjoner, undersøke beløp og usikkerhet, åpne enkeltposter og lage et innsynsutkast. Ingen forespørsler sendes. Hvert treff er en grunn til å undersøke mer. Samme utgift kan opptre i flere kontroller.
+
+- [Desemberforbruk](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/liste/dec) sammenlignes med egen historikk.
+- [Virksomhetsanalyse](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/etat/889640782) kobler månedstall med drift og aktivitet. [Resultater](https://komheim.github.io/Statsbudsjett-sammenligning/#resultater) viser kjerneoppgaver, behandlingstid, kvalitet og vurderinger for valgte år.
+- [Molde og institusjonsomsorg](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/kommune/1506) viser utgift per døgn og hvilke kommuner som er sammenlignbare.
+- [Hypoteser](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/tester) viser 16 sammenhenger, inkludert dem uten tydelig statistisk utslag.
+
+[Metode og reproduksjon](METODE.md) · [Status og avgrensninger](STATUS.md)
+
 ## [Kommuner og helseutgifter](https://komheim.github.io/Statsbudsjett-sammenligning/#kommuner/0301/2024/2025/1506)
 
 Velg to av 357 kommuner og sammenlign utviklingen i helse og omsorg med andre tjenester. Du kan se brutto utgifter per innbygger i faste kroner, andelen av kommunens netto drift og årsverk per 10 000 innbyggere side om side. Oversikten omfatter 3 688 kommuneregnskap fra 2015 til 2025. Ved kommunedeling og sammenslåing starter vi en ny serie. Rene nummerendringer følger [SSB Klass](https://www.ssb.no/klass/klassifikasjoner/131).

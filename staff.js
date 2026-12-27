@@ -583,18 +583,22 @@ const workforce = (() => {
     const [tab, id, start, end] = location.hash.split("/");
     const on = tab === "#bemanning";
     const municipal = tab === "#kommuner";
+    const audit = tab === "#revisjon";
+    $("audit").hidden = !audit;
+    $("auditTab").setAttribute("aria-pressed", String(audit));
+    if (audit) auditView.go();
     const results = tab === "#resultater";
     $("agency").hidden = !results;
     $("agencyTab").setAttribute("aria-pressed", String(results));
     if (results) agencyResults.route(location.hash);
-    $("page").hidden = on || municipal || results;
+    $("page").hidden = on || municipal || results || audit;
     $("komm").hidden = !municipal;
     $("kommTab").setAttribute("aria-pressed", String(municipal));
     if (municipal) municipalities.route(location.hash);
     $("staff").hidden = !on;
     $("budgetTab").setAttribute(
       "aria-pressed",
-      String(!on && !municipal && !results),
+      String(!on && !municipal && !results && !audit),
     );
     $("staffTab").setAttribute("aria-pressed", String(on));
     if (on) {
@@ -640,6 +644,7 @@ const workforce = (() => {
       municipalities.init(),
     ]);
     data = staffData;
+    auditView.init(table, records);
     agencyResults.init(data.org, table, records);
     list = Object.keys(data.org).sort((i, j) =>
       data.org[i].name.localeCompare(data.org[j].name, "nb"),
@@ -704,7 +709,8 @@ const workforce = (() => {
         rank();
       }
     });
-    if (/^#(bemanning|kommuner|resultater)/.test(location.hash)) navigate();
+    if (/^#(bemanning|kommuner|resultater|revisjon)/.test(location.hash))
+      navigate();
     else $("budgetTab").setAttribute("aria-pressed", "true");
   }
   return { init, links, explain, postPay };

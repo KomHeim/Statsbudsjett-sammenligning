@@ -27,7 +27,9 @@
         <button id="staffTab">Bemanning og ressursbruk</button>
         <button id="agencyTab">Resultater</button>
         <button id="kommTab">Kommuner</button>
+        <button id="auditTab">Revisjon</button>
       </nav>
+      <section id="audit" hidden></section>
       <section id="agency" hidden></section>
       <section id="komm" hidden></section>
       <section id="staff" hidden></section>
@@ -126,6 +128,9 @@
     </main>
     <dialog id="dialog"><div id="inside"></div></dialog>
     <!-- data -->
+<script src="data/auditData00.js"></script>
+<script src="data/auditData01.js"></script>
+<script src="data/auditData02.js"></script>
 <script src="data/coreData00.js"></script>
 <script src="data/coreData01.js"></script>
 <script src="data/coreData02.js"></script>
@@ -155,6 +160,7 @@
     <script src="services.js"></script>
     <script src="municipal.js"></script>
     <script src="results.js"></script>
+    <script src="audit.js"></script>
     <script src="staff.js"></script>
     <script src="app.js"></script>
   </body>

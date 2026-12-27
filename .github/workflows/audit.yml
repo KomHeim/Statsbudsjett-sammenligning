@@ -1,0 +1,77 @@
+name: Audit data
+on:
+  schedule:
+    - cron: '24 5 * * 3'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/audit.yml'
+      - 'tools/*.py'
+      - 'tests/**'
+      - '*.js'
+      - 'test.mjs'
+      - 'index.html'
+      - 'style.css'
+      - 'data/*.js'
+concurrency:
+  group: audit-data
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install analysis dependencies
+        run: python -m pip install numpy==2.3.5 playwright==1.55.0
+      - uses: actions/cache@v4
+        if: github.event_name != 'push'
+        with:
+          path: .cache/audit
+          key: audit-v1-${{ hashFiles('tools/audit_data.py') }}-${{ github.run_id }}
+          restore-keys: |
+            audit-v1-${{ hashFiles('tools/audit_data.py') }}-
+      - name: Refresh source files and recompute observations
+        if: github.event_name != 'push'
+        run: |
+          python tools/audit.py --refresh
+          python tools/bundle.py
+      - name: Reconcile and check statistical models
+        run: |
+          node test.mjs
+          python tests/test_audit.py
+          python tools/facts.py
+          CHROME="$(command -v google-chrome)" python tests/browser.py
+      - name: Export standardized facts
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-facts
+          path: .cache/audit/facts.csv.gz
+          retention-days: 10
+      - name: Publish verified changes to synchronized branches
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A -- index.html 'data/auditData*.js'
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git ls-remote origin refs/heads/gh-pages | cut -f1)" = "$GITHUB_SHA"
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "chore: refresh public audit data"
+          git push --atomic origin HEAD:refs/heads/main HEAD:refs/heads/gh-pages
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Document failure
+        if: failure()
+        run: echo "Kontroller siste feilmelding, kildeperiode, avstemming og status for Pages før ny kjøring." >> "$GITHUB_STEP_SUMMARY"

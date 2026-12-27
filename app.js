@@ -923,6 +923,10 @@ document.addEventListener("click", (e) => {
   if (t.chapter) chapterView(+t.chapter, !!t.all);
   switch (b.id) {
     case "info":
+      if (!$("audit").hidden) {
+        location.hash = "#revisjon/metode";
+        break;
+      }
       if (!$("komm").hidden) $("kmSource").click();
       else if (!$("staff").hidden) $("wfsource").click();
       else if (db && refs) method();
