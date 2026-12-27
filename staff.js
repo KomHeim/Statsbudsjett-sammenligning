@@ -606,7 +606,9 @@ const workforce = (() => {
       }
       renderStaff();
     }
-    window.scrollTo(0, 0);
+    if (municipal && location.hash.split("/")[5])
+      $("kmServices").scrollIntoView();
+    else window.scrollTo(0, 0);
   }
   function openOrg(id, end) {
     const available = Object.keys(data.org[id].series).map(Number);

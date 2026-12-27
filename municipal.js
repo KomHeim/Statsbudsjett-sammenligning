@@ -182,6 +182,11 @@ const municipalities = (() => {
         $("kmAccounts").innerHTML = accountTables();
         $("kmKs").innerHTML = staffTable(true);
         $("kmSsb").innerHTML = staffTable(false);
+        serviceView.expand(
+          $("kmYears").querySelector("button").getAttribute("aria-expanded") ===
+            "true",
+        );
+        outcomes();
       },
     );
   }
@@ -194,7 +199,7 @@ const municipalities = (() => {
  <label>Sammenlign med<select id="kmPeer">${towns(peer)}</select></label>
  <label>Fra<select id="kmFrom">${yrs(2015, b - 1, a)}</select></label><label>Til<select id="kmTo">${yrs(a + 1, 2025, b)}</select></label></div>
  <div id="kmYears"></div>
- <div class="kmnav"><button data-kmto="kmPeople">Vikarer og ansatte</button><button data-kmto="kmAreas">Hvor gikk pengene?</button><button data-kmto="kmAll">Alle 357 kommuner</button><button id="kmCsv">Last ned CSV</button></div>`;
+ <div class="kmnav"><button data-kmto="kmServices">Kostnader og tjenester</button><button data-kmto="kmPeople">Vikarer og ansatte</button><button data-kmto="kmAreas">Hvor gikk pengene?</button><button data-kmto="kmAll">Alle 357 kommuner</button><button id="kmCsv">Last ned CSV</button></div>`;
   }
   function counts(label, caption, rows) {
     const period = periodView.columns("kmYears", a, b);
@@ -492,7 +497,8 @@ const municipalities = (() => {
  ${table(
    ["Tjeneste", ...period, "Endring", "Herav lønnsendring"],
    rows.map(({ i, v, w, d, pay }) => [
-     functions[i] + `<small>${i === 7 ? "254 / 257 + 258" : codes[i]}</small>`,
+     serviceView.button(codes[i], functions[i]) +
+       `<small>${i === 7 ? "254 / 257 + 258" : codes[i]}</small>`,
      ...period.map((y) => shown(sub(i, y))),
      `<div class="km-bar">${shown(d, true)}<i style="width:${(Math.abs(d) * 100) / max}%;background:${d < 0 ? "var(--red)" : "var(--teal)"}"></i></div>`,
      shown(pay, true),
@@ -519,7 +525,7 @@ const municipalities = (() => {
      const v = category(x, a, j - 1),
        w = category(z, b, j - 1);
      return [
-       l,
+       serviceView.button(j === 0 ? "FGK9" : j - 1, l),
        ...period.map((y) => shown(category(at(code, y), y, j - 1))),
        shown(diff(v, w), true),
        pct(change(v, w)),
@@ -634,12 +640,16 @@ const municipalities = (() => {
       }
     download(`kommuner-${code}-${peer}-${a}-${b}-nominelle-kr`, rows);
   }
+  function outcomes() {
+    serviceView.draw({ a, b, code, peer, at, name, price, table });
+  }
   function render() {
     const x = at(code, a),
       z = at(code, b);
     $("komm").innerHTML =
       header() +
       summary(x, z) +
+      '<section class="box" id="kmServices"></section>' +
       staff(x, z) +
       `<section class="box" id="kmAreas">${services(x, z)}</section>
  <section class="box"><h2>År for år · ${name(code)}</h2>
@@ -674,11 +684,16 @@ const municipalities = (() => {
  <div class="line"><input type="search" id="kmFind" aria-label="Søk etter kommune" placeholder="Navn eller kommunenummer" value="${esc(query)}">
  ${select("kmOrder", "Sorter etter", { growth: "Realvekst per innbygger", pc: "Brutto drift per innbygger", share: "Endret andel av netto drift", rate: "Endring i årsverk per 10 000", staff: "Vekst i KS-årsverk", agency: "Sykepleierbyrå per innbygger", byChange: "Endring i byrå per innbygger" }, order)}</div><div id="kmList"></div></section>${methods()}`;
     municipalYears();
+    outcomes();
     rank();
   }
   const hash = () => `#kommuner/${code}/${a}/${b}/${peer}`;
   function route(h) {
-    const [, k, start, end, p] = h.split("/");
+    const [, k, start, end, p, indicator] = h.split("/");
+    serviceView.choose(
+      indicator,
+      indicator ? h.split("/")[6] || "pc" : undefined,
+    );
     if (keys.includes(k)) code = k;
     if (keys.includes(p)) peer = p;
     if (code === peer) peer = code === "0301" ? "1506" : "0301";
@@ -700,7 +715,8 @@ const municipalities = (() => {
     go();
   }
   async function init() {
-    dbm = await decode("municipalData");
+    [dbm] = await Promise.all([decode("municipalData"), serviceView.init()]);
+    serviceView.bind($("komm"), outcomes);
     keys = Object.keys(dbm).sort((i, j) =>
       dbm[i].name.localeCompare(dbm[j].name, "nb"),
     );
@@ -746,6 +762,11 @@ const municipalities = (() => {
       const t = e.target.closest("button");
       if (!t) return;
       const d = t.dataset;
+      if (d.svstart) {
+        a = +d.svstart;
+        b = +d.svend;
+        location.hash = hash() + "/" + serviceView.path();
+      }
       if (d.kmtown) switchTown(d.kmtown);
       if (d.kmto) $(d.kmto).scrollIntoView();
       if (d.kmperiod) {

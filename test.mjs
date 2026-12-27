@@ -9,7 +9,13 @@ const html = fs.readFileSync("index.html", "utf8");
 for (const [, file] of html.matchAll(/<script src="(data\/\w+\.js)"/g)) {
   vm.runInContext(fs.readFileSync(file, "utf8"), ctx);
 }
-for (const name of ["coreData", "refsData", "staffData", "municipalData"]) {
+for (const name of [
+  "coreData",
+  "refsData",
+  "staffData",
+  "municipalData",
+  "serviceData",
+]) {
   ctx[name] = JSON.parse(gunzipSync(Buffer.from(ctx.window[name], "base64")));
 }
 vm.runInContext(fs.readFileSync("model.js", "utf8"), ctx);
@@ -124,6 +130,44 @@ for (const city of towns){
 }
 assert.equal(Math.round(municipalData['0301'].series[2025].gross*1000/municipalData['0301'].series[2025].pop),31756)
 console.log("OK · 357 kommuner, "+seen.size+" kommuneregnskap, funksjoner, vikardata og grenseendringer")
+`,
+  ctx,
+);
+vm.runInContext(fs.readFileSync("services.js", "utf8"), ctx);
+vm.runInContext(
+  `
+const measures = serviceView.groups.flatMap(g=>g[3]);
+assert.equal(serviceView.groups.length,16);
+assert.equal(measures.length,56);
+assert.deepEqual(measures.map(m=>m[0]).sort(), [...serviceData.keys].sort());
+assert.deepEqual(Object.keys(serviceData.rows),Object.keys(municipalData));
+for (const [town, {series}] of Object.entries(municipalData)) {
+  const values = serviceData.rows[town];
+  assert.deepEqual(Object.keys(values),Object.keys(series));
+  for (const [year,row] of Object.entries(values)){
+    assert.equal(row.length,56);
+    assert.ok(row.every(v=>v===null||Number.isFinite(v)));
+    for(const [field] of serviceView.groups){
+      const amount=serviceView.cost(series[year],field);
+      assert.ok(amount===null || Number.isFinite(amount));
+    }
+  }
+}
+const mol = (y,key)=>serviceData.rows["1506"][y][serviceData.keys.indexOf(key)];
+assert.equal(mol(2024,"14304_8"),42);
+assert.equal(mol(2025,"14304_8"),36);
+assert.equal(mol(2024,"13142_0"),null);
+assert.equal(mol(2025,"nurse"),62.1);
+assert.equal(mol(2025,"12292_37"),102283);
+assert.equal(serviceView.cost(municipalData["1506"].series[2025],"253"),508394);
+assert.equal(serviceView.cost(municipalData["1506"].series[2025],6),61031);
+assert.equal(serviceView.cost(municipalData["1506"].series[2025],"254"),640727);
+for(const [id,boundary] of [["12280_8",2024],["12255_4",2022],["midwife",2018]]){
+ const measure=measures.find(i=>i[0]===id);
+ assert.ok(serviceView.split(measure,boundary-1,boundary));
+ assert.ok(!serviceView.split(measure,boundary,2025));
+}
+console.log("OK · 56 målepunkter på 16 områder, kommunegrenser og seriebrudd");
 `,
   ctx,
 );
