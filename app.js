@@ -844,7 +844,8 @@ document.addEventListener("click", (e) => {
   if (t.chapter) chapterView(+t.chapter, !!t.all);
   switch (b.id) {
     case "info":
-      if (!$("staff").hidden) $("wfsource").click();
+      if (!$("komm").hidden) $("kmSource").click();
+      else if (!$("staff").hidden) $("wfsource").click();
       else if (db && refs) method();
       break;
     case "close":

@@ -4,6 +4,18 @@
 
 [Last ned prosjektet som ZIP](https://github.com/KomHeim/Statsbudsjett-sammenligning/archive/refs/heads/main.zip), pakk det ut og åpne **index.html** i en oppdatert nettleser. Behold mappen `data` ved siden av nettsiden. Appen leser data lokalt uten server eller eksterne skript. Bare kildelenkene krever internett.
 
+## [Kommuner og helseutgifter](https://komheim.github.io/Statsbudsjett-sammenligning/#kommuner/0301/2024/2025/1506)
+
+Velg to av 357 kommuner og sammenlign utviklingen i helse og omsorg med andre tjenester. Du kan se brutto utgifter per innbygger i faste kroner, andelen av kommunens netto drift og årsverk per 10 000 innbyggere side om side. Oversikten omfatter 3 688 kommuneregnskap fra 2015 til 2025. Ved kommunedeling og sammenslåing starter vi en ny serie. Rene nummerendringer følger [SSB Klass](https://www.ssb.no/klass/klassifikasjoner/131).
+
+- SSB KOSTRA [12367](https://www.ssb.no/statbank/table/12367/) og [12362](https://www.ssb.no/statbank/table/12362/) gir utgifter i kommunekonsernet. Hjemmetjenester følger funksjon 254 til og med 2023 og summen av 257 og 258 deretter. Alle funksjoner i FGK9 avstemmes mot samlet brutto drift. Befolkningsgrunnlaget er [11805](https://www.ssb.no/statbank/table/11805/) per 31. desember.
+- [12209](https://www.ssb.no/statbank/table/12209/) og [14534](https://www.ssb.no/statbank/table/14534/) viser årsverksdekning og ansatte omregnet til årsverk. [KS](https://www.ks.no/fagomrader/statistikk-og-analyse/statistikk-om-heltid--deltid/statistikk-for-heltid-og-stillingsstorrelse/) gir en egen serie uten blant annet vikarer. Den dekker 299 kommuner i 2025. Den er ingen fullstendig opptelling av faste stillinger.
+- Innleie av sykepleiere fra private byråer følger NSF og Zynk, publisert av Sykepleien i [2023-tallene](https://sykepleien.no/2024/09/sa-mye-penger-brukte-din-kommune-pa-sykepleiervikarer), [2024-tallene](https://sykepleien.no/2025/09/kraftig-reduksjon-i-innleie-av-sykepleiervikarer) og [2025-tallene](https://sykepleien.no/vikarregningen-falt-med-30-prosent-men-knapt-okning-i-sykepleierarsverk). Manglende svar beholdes som ukjent. Fire avvik mellom 2024 og 2025 er merket i visningen. Privat tjenestekjøp på art 370 er ikke vikarutgifter.
+- [Molde](https://komheim.github.io/Statsbudsjett-sammenligning/#kommuner/1506/2024/2025/0301) viser egne faste og variable årsverk. [Skiptvet](https://komheim.github.io/Statsbudsjett-sammenligning/#kommuner/3116/2023/2024/0301) viser lokale lønnsarter for tre avdelinger. Disse to eksemplene er lagt inn fra kommunenes årsregnskap med sidehenvisninger i appen. Lokale tall du skriver inn selv, brukes bare i den åpne fanen og inngår ikke i CSV-eksporten.
+
+Kjør `python ../tools/municipal.py` fra en egen arbeidsmappe under prosjektroten, for eksempel `.cache`, med Python 3.10+, openpyxl og curl. Kjør deretter `python ../tools/bundle.py`. Rådata gjenbrukes, så bruk en tom arbeidsmappe ved oppdatering. Test med `node test.mjs` fra roten.
+
+
 ## [Bemanning og ressursbruk](https://komheim.github.io/Statsbudsjett-sammenligning/#bemanning)
 
 Velg en virksomhet og to år fra 2016 til 2025. Sammenligningen deler veksten i bokført lønn på prisstigning, avtalte årsverk, lønn per årsverk og overtid. Du kan også åpne en utgiftspost og se utviklingen i lønn til fast ansatte, midlertidige og overtid fra 2014 der det finnes artskontoer.

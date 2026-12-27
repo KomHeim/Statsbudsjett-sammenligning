@@ -541,9 +541,13 @@ const workforce = (() => {
   function navigate() {
     const [tab, id, start, end] = location.hash.split("/");
     const on = tab === "#bemanning";
-    $("page").hidden = on;
+    const municipal = tab === "#kommuner";
+    $("page").hidden = on || municipal;
+    $("komm").hidden = !municipal;
+    $("kommTab").setAttribute("aria-pressed", String(municipal));
+    if (municipal) municipalities.route(location.hash);
     $("staff").hidden = !on;
-    $("budgetTab").setAttribute("aria-pressed", String(!on));
+    $("budgetTab").setAttribute("aria-pressed", String(!on && !municipal));
     $("staffTab").setAttribute("aria-pressed", String(on));
     if (on) {
       if (
@@ -580,7 +584,7 @@ const workforce = (() => {
     else location.hash = h;
   }
   async function init() {
-    data = await decode("staffData");
+    [data] = await Promise.all([decode("staffData"), municipalities.init()]);
     list = Object.keys(data.org).sort((i, j) =>
       data.org[i].name.localeCompare(data.org[j].name, "nb"),
     );
@@ -644,7 +648,7 @@ const workforce = (() => {
         rank();
       }
     });
-    if (location.hash.startsWith("#bemanning")) navigate();
+    if (/^#(bemanning|kommuner)/.test(location.hash)) navigate();
     else $("budgetTab").setAttribute("aria-pressed", "true");
   }
   return { init, links, explain, postPay };

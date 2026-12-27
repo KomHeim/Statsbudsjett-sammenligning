@@ -4,12 +4,12 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
-const ctx = vm.createContext({ window: {}, assert });
+const ctx = vm.createContext({ window: {}, assert, console });
 const html = fs.readFileSync("index.html", "utf8");
 for (const [, file] of html.matchAll(/<script src="(data\/\w+\.js)"/g)) {
   vm.runInContext(fs.readFileSync(file, "utf8"), ctx);
 }
-for (const name of ["coreData", "refsData", "staffData"]) {
+for (const name of ["coreData", "refsData", "staffData", "municipalData"]) {
   ctx[name] = JSON.parse(gunzipSync(Buffer.from(ctx.window[name], "base64")));
 }
 vm.runInContext(fs.readFileSync("model.js", "utf8"), ctx);
@@ -87,4 +87,43 @@ for(const y of [2024,2025]){
 );
 console.log(
   "OK · Lønn, årsverk, post 440.01 og avstemming av alle sammenlignbare årspar",
+);
+vm.runInContext(fs.readFileSync("municipal.js", "utf8"), ctx);
+vm.runInContext(
+  `
+const towns=Object.values(municipalData)
+assert.equal(towns.length,357)
+const latestCities=towns.map(t=>t.series[2025])
+assert.equal(latestCities.filter(r=>r.staff!=null).length,299)
+assert.equal(latestCities.filter(r=>r.agency===0).length,116)
+assert.equal(latestCities.filter(r=>r.agency==null).length,5)
+assert.equal(towns.filter(t=>t.series[2024].disputed!=null).length,4)
+assert.equal(municipalData["1133"].series[2024].agency,null)
+assert.equal(municipalData['1560'].series[2025].agency,null)
+assert.equal(municipalData['1506'].series[2025].agency,0)
+assert.equal(municipalData['0301'].series[2025].agency,33404698)
+assert.equal(municipalData['5001'].series[2024].agency,98277000)
+assert.equal(municipalData['3101'].series[2015].code,'0101')
+assert.equal(municipalData['3101'].series[2021].code,'3001')
+assert.equal(municipalData['1506'].series[2019],undefined)
+assert.equal(municipalData['5001'].series[2019],undefined)
+assert.equal(municipalData['1508'].series[2023],undefined)
+assert.equal(municipalData['1580'].series[2023],undefined)
+const seen=new Set()
+for (const city of towns){
+ for(const [year,r] of Object.entries(city.series)){
+  const key=year+'-'+r.code
+  assert.ok(!seen.has(key))
+  seen.add(key)
+  assert.ok(r.pop>0 && r.gross>0)
+  assert.equal(r.parts.reduce((sum,v)=>sum+(v??0),0),r.gross)
+  assert.equal(r.sectors.length,13)
+  assert.equal(municipalities.home(r,'parts'),year<2024?r.parts[7]:r.parts[8]+r.parts[9])
+  if(year<2023)assert.equal(r.agency,null)
+ }
+}
+assert.equal(Math.round(municipalData['0301'].series[2025].gross*1000/municipalData['0301'].series[2025].pop),31756)
+console.log("OK · 357 kommuner, "+seen.size+" kommuneregnskap, funksjoner, vikardata og grenseendringer")
+`,
+  ctx,
 );
