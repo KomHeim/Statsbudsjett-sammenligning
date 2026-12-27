@@ -1301,8 +1301,10 @@ tr.active {
 }
 .period-view th:first-child,
 .year-matrix th:first-child,
-#komm :is(.period-view, #kmAreas, #kmAccounts, #kmKs, #kmSsb) th:first-child,
-#staff :is(.period-view, #wfMetrics) th:first-child {
+#komm .period-view th:first-child,
+#staff .period-view th:first-child,
+#komm :is(#kmAreas, #kmAccounts, #kmKs, #kmSsb) th:first-child,
+#staff #wfMetrics th:first-child {
   position: sticky;
   left: 0;
   background: white;
@@ -1317,6 +1319,8 @@ tr.active {
 #komm .period-view th:first-child,
 #staff .period-view th:first-child {
   min-width: 50px;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 .period-view :is(th, td):last-child,
 .year-matrix :is(th, td):last-child {
