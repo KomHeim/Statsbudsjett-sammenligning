@@ -152,6 +152,7 @@ function resultView(growth, group, mode) {
       "Resultat og kostnad · 2024–2025",
     ) +
     menu(
+      link("#historikk","Tjenester over tid"),
       select("growth", entries(populations), growth, "Drift"),
       select(
         "threshold",

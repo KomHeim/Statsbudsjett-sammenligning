@@ -221,6 +221,7 @@ function dashboard() {
       link("#budsjett/2025/ut", "Budsjettløp"),
       old("budsjett", "Budsjett og regnskap"),
       link("#resultat", "Tjenestemål"),
+      link("#historikk", "Tjenester over tid"),
       old("kommuner", "Kommuner"),
       audit("strom", "Pengestrømmer"),
       lab("kommune", "Effektivitet"),
@@ -376,6 +377,7 @@ function profile(k) {
       audit("etat/" + k, "Regnskapsdetaljer"),
       old("bemanning/" + k + "/2024/2025", "Bemanning"),
       old("resultater/" + k + "/2024/2025", "Resultater"),
+      historyLink(k),
       audit("strom/" + k, "Pengestrømmer"),
       audit("leveranse/" + k, "Mål og resultater"),
       audit("kilder/" + k, "Dokumentsøk"),
@@ -607,6 +609,7 @@ function towns(field, key) {
         "Kommune",
       ),
       select("field", entries(fields), field, "Kartlag"),
+      link("#historikk/kpr/" + key, "Omsorg over tid"), link("#historikk/ssb/" + key, "KOSTRA over tid"),
     ) +
     `<div class="duo">${panel(fields[field], map + `<div class="legend">${[...cuts, Infinity].map((c, i) => `<span><i style="background:${color(c)}"></i>${i === 4 ? "> " + fmt(cuts[3], 2) : "≤ " + fmt(c, 2)}</span>`).join("")}</div>` + tip("Oransje er valgt kommune. Grått betyr manglende data. Kartverket via " + link("https://github.com/robhop/fylker-og-kommuner", "robhop") + " · " + link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0") + ", forenklet 2024-kart."), '<button id="zoom">Forstørr valgt</button>')}<div>${panel(
       esc(t.name),
@@ -857,6 +860,7 @@ function save(type) {
 function render() {
   let [slug, a, b, c] = location.hash.slice(1).split("/");
   const html =
+    slug === "historikk" ? historyShell() :
     slug === "resultat"
       ? resultView(a, b, c)
       : slug === "budsjett"
@@ -883,6 +887,7 @@ function render() {
   $("main").innerHTML = html;
   bindResults();
   bindStages(c);
+  bindHistory();
   document.title =
     $("main").querySelector("h1")?.textContent + " · Offentlig ressursbruk";
   document

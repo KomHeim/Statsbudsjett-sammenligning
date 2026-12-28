@@ -144,6 +144,22 @@ try:
             p.locator('#dialog a[href*="oversikt/index.html#budsjett"]').first.click()
             p.wait_for_selector(".stageBar")
             check()
+            p.click('header a[href="#historikk"]')
+            p.wait_for_selector("#hSource")
+            p.select_option("#hFrom", "2020")
+            p.wait_for_function("document.querySelectorAll('#history tbody tr').length===6")
+            assert "Helsetjenester i hjemmet" in p.inner_text("#history h2:first-of-type >> nth=0")
+            check()
+            p.click("#hAll")
+            p.wait_for_function("document.querySelectorAll('#history tbody tr').length>=9")
+            for src in ["ssb", "npr", "sf", "st", "dbh", "kpr"]:
+                p.select_option("#hSource", src)
+                p.wait_for_function("s=>document.querySelector('#hSource')?.value===s && document.querySelectorAll('#history tbody tr').length>0", arg=src)
+                check()
+            with p.expect_download() as downloaded:
+                p.click('#history [data-save="json"]')
+            import json
+            assert any(r["år"]=="2025" and r["verdi"]==1138 for r in json.load(open(downloaded.value.path())))
             print(w, "OK")
             p.close()
         b.close()

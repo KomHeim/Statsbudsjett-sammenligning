@@ -1,4 +1,8 @@
-# Status for fase 1–18
+# Status for fase 1–19
+
+## Fase 19
+
+[Tjenester over tid](HISTORIKK.md) har seks automatiske uttrekk og 249 166 måleverdier i første versjon. NKI krever abonnement. Flere resultatmål og historiske regnskap gjenstår.
 
 ## Fase 16–18
 

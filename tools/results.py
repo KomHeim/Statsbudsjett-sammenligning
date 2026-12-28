@@ -83,7 +83,7 @@ def add(out, k, name, kind, unit, values, src, note=""):
         out[k]["note"] = note
 
 
-def university(out):
+def university(out, first=2016, last=2025, fetch=fetch):
     ids = "918108467 997058925 977027233 974761106 971519363 971567376 974809672 911770709 917641404 971555483 971526378 971564679 970940243 970546200 974789523 971526033 969159570 970422528 874789542 974767880 971035854".split()
     codes = "0264/1177 0257/1175 6220 1210 0217 0256 0236 0259/1176 0238 0232 1220 1160 1174 1171 1240 1260 1173 1130 1120 1150 1110".split()
     cross = {v: k for k, cs in zip(ids, codes, strict=True) for v in cs.split("/")}
@@ -98,7 +98,7 @@ def university(out):
     vals = defaultdict(dict)
     for r in list(csv.reader(fetch("750.csv", uri).open()))[1:]:
         k, field, y = cross.get(r[0]), r[2], r[4]
-        if not k or field not in fields or not "2016" <= y <= "2025":
+        if not k or field not in fields or not str(first) <= y <= str(last):
             continue
         v = r[5] if field in ("6", "14") else r[7]
         if not v.strip() or not r[6].strip() or float(r[6]) <= 0:
@@ -119,7 +119,7 @@ def university(out):
             )
 
 
-def counties(out):
+def counties(out, first=2023, last=2025, fetch=fetch):
     ids = "974764067 974763230 974760665 974762994 974761645 974764687 967311014 974764350 974762501 974761319".split()
     names = [
         "Møre og Romsdal",
@@ -137,9 +137,11 @@ def counties(out):
     cross["Oslo og Viken"] = ids[-1]
     src = "https://nokkeltall.statsforvalteren.no/Display/Table?tableId=257&year="
     vals = defaultdict(dict)
-    for y in ("2023", "2024", "2025"):
+    for y in map(str, range(first, last + 1)):
         s = fetch("sf" + y, src + y).read_text()
+        assert f"Tabeller fra embetene - {y}" in s
         regions = re.findall('officeTitle">(.+?)</h3>', s)
+        assert len(set(regions)) == len(ids)
         for label, js in zip(regions, re.findall("var data = (.+)", s), strict=True):
             k = cross[html.unescape(label).split(" i ")[-1]]
             d = json.JSONDecoder().raw_decode(js)[0]
@@ -158,7 +160,7 @@ def counties(out):
             "quality",
             "%",
             vals[k, 0],
-            src + "2025",
+            src + str(last),
             "Byggesaksklager utgjør bare en del av embetets oppgaver. Andelen beregnes av behandlede klager. Kilden har årsvalg.",
         )
         add(
@@ -168,11 +170,11 @@ def counties(out):
             "volume",
             "saker",
             vals[k, 1],
-            src + "2025",
+            src + str(last),
         )
 
 
-def ministries(out):
+def ministries(out, first=2023, last=2025, fetch=fetch, historical=False):
     cross = dict(
         zip(
             "ARI BABAD DFD END FIN FD HHD JUJUD KLD KMDI KUKUD KUNSD LMD NFD SD SMK UD".split(),
@@ -185,6 +187,21 @@ def ministries(out):
     ).items():
         cross[other] = cross[key]
 
+    if historical:
+        for key, aliases in {
+            "ARI": "ABD ASD ABS AIDA AID",
+            "BABAD": "BBD BLD BARNL BLDII BLID BLDI",
+            "HHD": "HOD HODH HODE",
+            "JUJUD": "JD JBD JJD JBI SJD",
+            "KMDI": "KRD KMD KOMMOD DIKOD",
+            "KUKUD": "KD KKD KKI KKDK",
+            "KUNSD": "KUND KUNDI",
+            "NFD": "FISK NFDFISK FND NH",
+            "KLD": "MDK",
+        }.items():
+            for alias in aliases.split():
+                cross[alias] = cross[key]
+
     def day(s):
         return datetime.fromtimestamp(
             int(re.search(r"-?\d+", s)[0]) / 1000, ZoneInfo("Europe/Oslo")
@@ -192,18 +209,18 @@ def ministries(out):
 
     src = "https://data.stortinget.no/dokumentasjon-og-hjelp/sporsmal/"
     rows = defaultdict(list)
-    for start in range(2022, 2026):
+    for start in range(first - 1, last + 1):
         uri = f"https://data.stortinget.no/eksport/skriftligesporsmal?sesjonid={start}-{start+1}&format=json"
-        for q in json.loads(fetch("st" + str(start)[2:], uri).read_text())[
-            "sporsmal_liste"
-        ]:
+        data = json.loads(fetch("st" + str(start)[2:], uri).read_text())
+        assert data["sesjon_id"] == f"{start}-{start+1}" and data["sporsmal_liste"]
+        for q in data["sporsmal_liste"]:
             if not q["besvart_dato"] or not q["sendt_dato"]:
                 continue
             k = cross.get(
                 q["besvart_pa_vegne_av_minister_id"] or q["besvart_av_minister_id"]
             )
             end = day(q["besvart_dato"])
-            if k and 2023 <= end.year <= 2025:
+            if k and first <= end.year <= last:
                 days = (end - day(q["sendt_dato"])).days
                 if days >= 0:
                     rows[k, str(end.year)].append(days)

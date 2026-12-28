@@ -467,3 +467,4 @@ const serviceView = (() => {
     path,
   };
 })();
+if (typeof module !== "undefined") module.exports = serviceView.groups;

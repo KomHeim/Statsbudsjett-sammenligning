@@ -6,6 +6,8 @@
 
 ## Fra bevilgning til tjeneste
 
+- [Tjenester over tid](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#historikk/kpr/1506/Tj_15/2020/2025) viser seks kilder med historiske måltall, realkostnader der de finnes og eksport. [Metode og dekning](HISTORIKK.md).
+
 - [Budsjettløp](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#budsjett/2025/ut/60501) viser NAVs driftspost fra saldert budsjett via vårstatus og nysaldert budsjett til regnskapet. Bytt år eller søk etter en annen post.
 - [Tjenestemål](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#resultat/opp/utslag/normal) viser både forbedring og forverring ved økt realdrift. Prøv to terskler og se hvilke virksomheter som skifter gruppe.
 - [Forbrukertilsynet](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#etat/974761335) viser hvorfor tid fra mottak av en sak og tid fra oppstart av mekling kan utvikle seg ulikt. Se [kilder, beregninger og dekning](VURDERING.md).

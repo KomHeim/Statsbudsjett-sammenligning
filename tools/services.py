@@ -108,7 +108,7 @@ visits = {
 }
 
 
-def source(t):
+def source(t, fetch=None):
     target = Path(t + ".data")
     dims = {"Region" if t == "13632" else "KOKkommuneregion0000": "*",
             "Tid": "*", "ContentsCode": "*"}
@@ -116,10 +116,14 @@ def source(t):
         dims["KOKhelsekontroll0000"] = "*"
     if t == "13632":
         dims["Alder"] = "Ialt"
-    if not target.exists():
+    if fetch or not target.exists():
         url = f"https://data.ssb.no/api/pxwebapi/v2/tables/{t}/data?lang=no&" + "&".join(
             f"valuecodes[{k}]={v}" for k, v in dims.items()
         )
+        if fetch:
+            d = json.loads(fetch(target.name, url).read_bytes())
+            assert set(d["id"]) == set(dims) and d["value"]
+            return d
         tmp = target.with_suffix(".tmp")
         subprocess.run(["curl", "-gfsSL", "--retry", "3", url, "-o", str(tmp)], check=True)
         assert json.loads(tmp.read_text())["value"]
