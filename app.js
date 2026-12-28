@@ -1011,6 +1011,17 @@ $("search").oninput = () => {
   filter();
 };
 async function decode(key) {
+  if (!window[key]) {
+    const files = document.querySelectorAll('script[data-lazy^="data/' + key + '"]');
+    await Promise.all(Array.from(files, ({dataset}) => new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.async = false;
+      script.src = dataset.lazy;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.append(script);
+    })));
+  }
   const bytes = Uint8Array.from(atob(window[key]), (c) => c.charCodeAt(0));
   window[key] = null;
   return new Response(

@@ -1,4 +1,16 @@
-# Status for fase 1–8
+# Status for fase 1–12
+
+## Fase 8.5–12
+
+Første utvalg 28. desember 2026. [Metode og kildeavgrensning](ANALYSE.md)
+
+| Fase | Implementert | Gjenstår |
+|---|---|---|
+| 8.5 | GitHub Pages, JSON, automatisk filkontroll, DuckDB, Parquet og versjonerte arkiver i Releases | Historisk råarkiv for alle eksterne kilder og radvis endringslogg. Budsjettsiden laster fortsatt felles grunndata |
+| 9 | Lokal DEA for institusjonsomsorg og separat universitetsanalyse med følsomhet | Sykehus, politi og NAV-kontorer trenger sammenlignbare utfall, kostnadsgrunnlag og enhetskoblinger |
+| 10 | Fire alternative baner med årsavvik og akkumulert forskjell | Gevinstplaner og midlertidige tiltak med identifisert sluttdato for flere år |
+| 11 | Eurostat, fire land, kjøpekraft, BNP-andeler og kontekstindikatorer | Supplerende OECD- og nasjonale kilder, full behovsjustering og sammenlignbare enhetskostnader |
+| 12 | Seks mål, seks utgiftsgrupper, omstilling, skatt, kapasitet og 20-årsbane | Dokumenterte konsekvenser for sysselsetting, kvalitet og makroøkonomi. Ingen mål er klassifisert som automatisk oppnåelige |
 
 ## Fase 5–8
 

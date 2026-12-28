@@ -5,10 +5,20 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 idx = root / "index.html"
-tags = "\n".join(
-    f'<script src="data/{p.name}"></script>'
-    for p in sorted((root / "data").glob("*.js"))
-)
+
+
+def tag(p):
+    attr = (
+        "data-lazy"
+        if p.name.startswith(
+            ("flowData", "auditData", "patternData", "deliveryData", "evidenceData")
+        )
+        else "src"
+    )
+    return f'<script {attr}="data/{p.name}"></script>'
+
+
+tags = "\n".join(tag(p) for p in sorted((root / "data").glob("*.js")))
 text = re.sub(
     "<!-- data -->.*?<!-- /data -->",
     "<!-- data -->\n" + tags + "\n<!-- /data -->",
@@ -17,6 +27,7 @@ text = re.sub(
 )
 idx.write_text(text)
 if len(sys.argv) > 1:
+    text = text.replace("<script data-lazy=", "<script src=")
     text = re.sub(
         '<link rel="stylesheet" href="style.css" */?>',
         lambda m: "<style>" + (root / "style.css").read_text() + "</style>",

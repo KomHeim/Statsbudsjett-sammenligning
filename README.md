@@ -4,6 +4,12 @@
 
 [Last ned prosjektet som ZIP](https://github.com/KomHeim/Statsbudsjett-sammenligning/archive/refs/heads/main.zip), pakk det ut og åpne **index.html** i en oppdatert nettleser. Behold mappen `data` ved siden av nettsiden. Appen leser data lokalt uten server eller eksterne skript. Bare kildelenkene krever internett.
 
+## [Effektivitet og scenarioer](https://komheim.github.io/Statsbudsjett-sammenligning/analyse/)
+
+Undersøk institusjonsomsorg i [Molde](https://komheim.github.io/Statsbudsjett-sammenligning/analyse/#kommune/1506), sammenlign universiteter eller se [nordiske utgifter](https://komheim.github.io/Statsbudsjett-sammenligning/analyse/#norden). Bruk [historiske alternativer](https://komheim.github.io/Statsbudsjett-sammenligning/analyse/#historikk) og [budsjettmodellen](https://komheim.github.io/Statsbudsjett-sammenligning/analyse/#modell) for å prøve egne forutsetninger.
+
+[Åpent JSON-API](https://komheim.github.io/Statsbudsjett-sammenligning/api/index.json) · [Parquet-arkiv](https://github.com/KomHeim/Statsbudsjett-sammenligning/releases) · [Metode og avgrensning](ANALYSE.md). Hele løsningen kjører på GitHub. Ved bruk fra ZIP må også mappene analyse og api følge med.
+
 ## Følg pengene fra en virksomhet
 
 - [Pengestrømmer](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/strom) viser norsk kjøper og vinner i TED, rammeavtaler, norske resultater på Doffin og tilskudd. Prøv [Molde](https://komheim.github.io/Statsbudsjett-sammenligning/#revisjon/strom/921221967). Kunngjorte verdier må undersøkes mot fakturaer for å fastslå betaling.

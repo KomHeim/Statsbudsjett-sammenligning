@@ -14,6 +14,9 @@ on:
       - 'index.html'
       - 'style.css'
       - 'data/*.js'
+      - 'api/**'
+      - 'analyse/**'
+      - 'tools/eurostat.json.gz'
 concurrency:
   group: audit-data
   cancel-in-progress: false
@@ -29,6 +32,8 @@ jobs:
       pages: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -37,7 +42,7 @@ jobs:
           node-version: '22'
       - name: Install analysis dependencies
         run: |
-          python -m pip install numpy==2.3.5 playwright==1.55.0 scikit-learn==1.8.0 scipy==1.17.0 openpyxl==3.1.5
+          python -m pip install numpy==2.3.5 playwright==1.55.0 scikit-learn==1.8.0 scipy==1.17.0 openpyxl==3.1.5 duckdb==1.4.3
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - uses: actions/cache@v4
         if: github.event_name != 'push'
@@ -61,14 +66,25 @@ jobs:
           python tools/delivery.py --refresh
           python tools/evidence.py
           python tools/patterns.py
+          python tools/lab.py --refresh
           python tools/bundle.py
       - name: Reconcile and check statistical models
         run: |
           node test.mjs
+          node tests/lab.mjs
+          python tests/test_lab.py
           python tests/test_audit.py
           python tests/test_trace.py
           python tools/facts.py
           CHROME="$(command -v google-chrome)" python tests/browser.py
+          CHROME="$(command -v google-chrome)" python tests/lab_browser.py
+      - name: Check Parquet round trip and prepare versioned snapshot
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python tools/archive.py HEAD^
+          else
+            python tools/archive.py HEAD
+          fi
       - name: Export standardized facts
         uses: actions/upload-artifact@v4
         with:
@@ -80,12 +96,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A -- index.html 'data/*Data*.js'
+          git add -A -- index.html 'data/*Data*.js' api analyse/local.js tools/eurostat.json.gz
           if git diff --cached --quiet; then exit 0; fi
           test "$(git ls-remote origin refs/heads/gh-pages | cut -f1)" = "$GITHUB_SHA"
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "chore: refresh public audit data"
           git push --atomic origin HEAD:refs/heads/main HEAD:refs/heads/gh-pages
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Archive verified data on GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            if git diff --quiet HEAD^ HEAD -- api data tools/eurostat.json.gz tools/archive.py; then exit 0; fi
+          elif [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]; then
+            exit 0
+          fi
+          tag="data-$(git rev-parse --short=12 HEAD)"
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" .cache/release/offentlige-data.zip .cache/release/SHA256SUMS \
+            --target "$(git rev-parse HEAD)" --title "Offentlige data · $tag" \
+            --notes "Årsfiler i Parquet, statisk API, kildeuttrekk og kontrollsummer. Se ANALYSE.md for avgrensning og bruk."
       - name: Document failure
         if: failure()
         run: echo "Kontroller siste feilmelding, kildeperiode, avstemming og status for Pages før ny kjøring." >> "$GITHUB_STEP_SUMMARY"

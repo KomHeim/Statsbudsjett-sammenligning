@@ -405,6 +405,7 @@ const auditView = (() => {
       entries = Object.entries(t.series);
     return `<section class="box"><div class="line"><h2>Hva koster et institusjonsdøgn?</h2>${input("avTown", "Kommune", opts(data.towns), k)}</div>
  <p>${esc(t.name)} · Brutto driftsutgift på funksjon 253 per oppholdsdøgn. Lokaler på funksjon 261 er holdt utenfor.</p>${peers(k)}
+ <p><a href="analyse/index.html#kommune/${k}">Se effektivitetsfronten for ${esc(t.name)} →</a></p>
  ${traceView.related(data, k, "kommune")}
  ${related(k)}<h3>Utvikling i 2025-kroner</h3>
  ${
