@@ -218,6 +218,7 @@ function dashboard() {
       ["Observasjoner", f.length, "2025 og hittil i 2026", "#kontroll"],
     ]) +
     menu(
+      link("#sjekk","Hva bør undersøkes?"),
       link("#budsjett/2025/ut", "Budsjettløp"),
       old("budsjett", "Budsjett og regnskap"),
       link("#resultat", "Tjenestemål"),
@@ -378,6 +379,7 @@ function profile(k) {
       old("bemanning/" + k + "/2024/2025", "Bemanning"),
       old("resultater/" + k + "/2024/2025", "Resultater"),
       historyLink(k),
+      link("#sjekk/21/state/2025/"+encodeURIComponent(e.name),"Undersøk drift"),
       audit("strom/" + k, "Pengestrømmer"),
       audit("leveranse/" + k, "Mål og resultater"),
       audit("kilder/" + k, "Dokumentsøk"),
@@ -609,6 +611,7 @@ function towns(field, key) {
         "Kommune",
       ),
       select("field", entries(fields), field, "Kartlag"),
+      link("#sjekk/21/day/2025/"+encodeURIComponent(t.name),"Undersøk kostnader"),
       link("#historikk/kpr/" + key, "Omsorg over tid"), link("#historikk/ssb/" + key, "KOSTRA over tid"),
     ) +
     `<div class="duo">${panel(fields[field], map + `<div class="legend">${[...cuts, Infinity].map((c, i) => `<span><i style="background:${color(c)}"></i>${i === 4 ? "> " + fmt(cuts[3], 2) : "≤ " + fmt(c, 2)}</span>`).join("")}</div>` + tip("Oransje er valgt kommune. Grått betyr manglende data. Kartverket via " + link("https://github.com/robhop/fylker-og-kommuner", "robhop") + " · " + link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0") + ", forenklet 2024-kart."), '<button id="zoom">Forstørr valgt</button>')}<div>${panel(
@@ -860,6 +863,7 @@ function save(type) {
 function render() {
   let [slug, a, b, c] = location.hash.slice(1).split("/");
   const html =
+    slug === "sjekk" ? checkShell() :
     slug === "historikk" ? historyShell() :
     slug === "resultat"
       ? resultView(a, b, c)
@@ -888,6 +892,7 @@ function render() {
   bindResults();
   bindStages(c);
   bindHistory();
+  bindChecks();
   document.title =
     $("main").querySelector("h1")?.textContent + " · Offentlig ressursbruk";
   document

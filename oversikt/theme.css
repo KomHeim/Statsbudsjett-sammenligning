@@ -804,3 +804,82 @@ h3 {
   color: var(--ink);
   font-size: 21px;
 }
+.checkTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.checkTabs a {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.checkTabs [aria-current="page"] {
+  background: var(--teal);
+  color: var(--card);
+}
+#checks .actions {
+  align-items: end;
+  flex-wrap: wrap;
+}
+#checks label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+#checks input,
+#checks select {
+  max-width: 100%;
+  min-width: 0;
+}
+#checks summary {
+  color: var(--blue);
+  font-weight: 600;
+  cursor: pointer;
+}
+#checks td {
+  vertical-align: top;
+}
+#checks td:first-child {
+  min-width: 180px;
+}
+#checks .flag {
+  color: var(--orange);
+}
+#checks .checkDetail {
+  width: min(420px, 65vw);
+  overflow-wrap: anywhere;
+  font-weight: 400;
+}
+#checks textarea {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--ink);
+  background: var(--card);
+}
+.scenarioInputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+.scenarioInputs output {
+  color: var(--teal);
+  font-size: 20px;
+}
+.scenarioInputs input {
+  width: 100%;
+  accent-color: var(--teal);
+}
+@media (max-width: 640px) {
+  .checkTabs a {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  #checks .line {
+    flex-wrap: wrap;
+  }
+}

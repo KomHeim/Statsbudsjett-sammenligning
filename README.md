@@ -6,6 +6,8 @@
 
 ## Fra bevilgning til tjeneste
 
+- [Hva bør undersøkes?](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#sjekk) samler ni analyser av tjenesteutvikling, avvik, effektivitet, rapportering, ventetid, leverandører, hypoteser, Norden og budsjettbaner. [Beregninger og begrensninger](KONTROLL.md).
+
 - [Tjenester over tid](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#historikk/kpr/1506/Tj_15/2020/2025) viser seks kilder med historiske måltall, realkostnader der de finnes og eksport. [Metode og dekning](HISTORIKK.md).
 
 - [Budsjettløp](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#budsjett/2025/ut/60501) viser NAVs driftspost fra saldert budsjett via vårstatus og nysaldert budsjett til regnskapet. Bytt år eller søk etter en annen post.

@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/audit.yml'
       - 'tools/*.py'
+      - 'tools/check_sources.json'
       - 'tests/**'
       - '*.js'
       - 'test.mjs'
@@ -44,7 +45,7 @@ jobs:
           node-version: '22'
       - name: Install analysis dependencies
         run: |
-          python -m pip install numpy==2.3.5 playwright==1.55.0 scikit-learn==1.8.0 scipy==1.17.0 openpyxl==3.1.5 duckdb==1.4.3
+          python -m pip install numpy==2.3.5 playwright==1.55.0 scikit-learn==1.8.0 scipy==1.17.0 openpyxl==3.1.5 duckdb==1.4.3 beautifulsoup4==4.13.5
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - uses: actions/cache@v4
         if: github.event_name != 'push'
@@ -74,6 +75,7 @@ jobs:
           python tools/lab.py --refresh
           python tools/monitor.py
           python tools/history.py --refresh
+          python tools/checks.py --refresh
           python tools/review.py
           python tools/stages.py
           python tools/bundle.py
@@ -84,6 +86,7 @@ jobs:
           python tests/test_lab.py
           python tests/test_monitor.py
           python tests/test_history.py
+          python tests/test_checks.py
           python tests/test_review.py
           python tests/test_audit.py
           python tests/test_trace.py

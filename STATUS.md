@@ -1,4 +1,15 @@
-# Status for fase 1–19
+# Status for fase 1–28
+
+## Fase 20–28
+
+[Metode og dekning](KONTROLL.md) · 28. desember 2026
+
+| Fase | Implementert | Gjenstår |
+|---|---|---|
+| 20–22 | Kostnads- og tjenestepar, årlig avviksanalyse, referansevekter og treårskontroll | Andre tjenester, justering for pleietyngde og mer direkte mål på administrasjon |
+| 23–24 | Tolv dokumenter med sidehenvisning, fire ventetidsmål og regiontall | Utvidet dokumentdekning, abonnementsnøkkel til NKI og sammenhengende tidsserier |
+| 25–26 | Leverandørhistorikk, konsulentandel og tolv tester i to perioder | Fakturagrunnlag og årsaksstudier |
+| 27–28 | Aktivitet per sykehusseng i fire land og alternative tiårsbaner | Nyere sammenlignbare aktivitetsdata og dokumenterte tjenestekonsekvenser |
 
 ## Fase 19
 

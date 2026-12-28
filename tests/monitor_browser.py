@@ -147,19 +147,73 @@ try:
             p.click('header a[href="#historikk"]')
             p.wait_for_selector("#hSource")
             p.select_option("#hFrom", "2020")
-            p.wait_for_function("document.querySelectorAll('#history tbody tr').length===6")
-            assert "Helsetjenester i hjemmet" in p.inner_text("#history h2:first-of-type >> nth=0")
+            p.wait_for_function(
+                "document.querySelectorAll('#history tbody tr').length===6"
+            )
+            assert "Helsetjenester i hjemmet" in p.inner_text(
+                "#history h2:first-of-type >> nth=0"
+            )
             check()
             p.click("#hAll")
-            p.wait_for_function("document.querySelectorAll('#history tbody tr').length>=9")
+            p.wait_for_function(
+                "document.querySelectorAll('#history tbody tr').length>=9"
+            )
             for src in ["ssb", "npr", "sf", "st", "dbh", "kpr"]:
                 p.select_option("#hSource", src)
-                p.wait_for_function("s=>document.querySelector('#hSource')?.value===s && document.querySelectorAll('#history tbody tr').length>0", arg=src)
+                p.wait_for_function(
+                    "s=>document.querySelector('#hSource')?.value===s && document.querySelectorAll('#history tbody tr').length>0",
+                    arg=src,
+                )
                 check()
             with p.expect_download() as downloaded:
                 p.click('#history [data-save="json"]')
             import json
-            assert any(r["år"]=="2025" and r["verdi"]==1138 for r in json.load(open(downloaded.value.path())))
+
+            assert any(
+                r["år"] == "2025" and r["verdi"] == 1138
+                for r in json.load(open(downloaded.value.path()))
+            )
+            p.click('header a[href="#sjekk"]')
+            p.wait_for_selector("#checkQuery")
+            p.fill("#checkQuery", "Molde")
+            assert "Molde" in p.inner_text("#checkRows")
+            p.locator("#checkRows summary").first.click()
+            check()
+            for tab in range(20, 29):
+                p.click(f'.checkTabs a[href^="#sjekk/{tab}/"]')
+                p.wait_for_selector(
+                    f'.checkTabs a[aria-current="page"][href^="#sjekk/{tab}/"]'
+                )
+                p.wait_for_selector("#checks tbody tr")
+                check()
+                if tab == 21:
+                    for key in [
+                        "gap",
+                        "consult",
+                        "lead",
+                        "home",
+                        "signal",
+                        "opposite",
+                        "day",
+                    ]:
+                        p.select_option("#checkKind", key)
+                        p.wait_for_function(
+                            "key=>location.hash.includes('/'+key+'/') && document.querySelector('#checkRows tbody tr')",
+                            arg=key,
+                        )
+                        check()
+                if tab == 28:
+                    before = p.inner_text("#trajectory")
+                    p.focus("#saving")
+                    p.keyboard.press("ArrowRight")
+                    assert p.inner_text("#trajectory") != before
+                    check()
+                else:
+                    p.locator("#checkRows summary").first.click()
+                    check()
+            with p.expect_download() as downloaded:
+                p.click('#checks [data-save="json"]')
+            assert len(json.load(open(downloaded.value.path()))) == 10
             print(w, "OK")
             p.close()
         b.close()
