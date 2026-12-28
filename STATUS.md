@@ -1,4 +1,14 @@
-# Status for fase 1–12
+# Status for fase 1–15
+
+## Fase 13–15
+
+Første måling 28. desember 2026. [Beregningsmetode og kilder](OVERSIKT.md)
+
+| Fase | Implementert | Gjenstår |
+|---|---|---|
+| 13 | 42 faglig avgrensede hypoteser, to tidsvinduer, FDR, prioritering av observasjoner og kostnadsfordeling for 141 virksomheter | Flere sektorer, uavhengige valideringsår, dokumenterte oppgaveendringer og kontroll for endret brukersammensetning |
+| 14 | Ny forside, søk, varmekart, budsjettkart, 357 kommuner, 225 historiske og aktive virksomhetsprofiler, sammenligning av fem, innkjøpsanalyse og tema i oversikten | Flere tjenester på kartet, flere faktiske betalinger og gjennomgående mørk modus i eldre visninger |
+| 15 | GitHub Actions, endringer i månedstall, poster, mål og observasjoner, ukesarkiv, RSS og nedlasting | Flere rapportuker, flere maskinelt oppdaterte kildepaneler og manuell bekreftelse av hva som faktisk er avsluttet |
 
 ## Fase 8.5–12
 

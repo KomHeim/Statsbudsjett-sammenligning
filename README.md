@@ -2,7 +2,14 @@
 
 [**Åpne den interaktive analysen på GitHub Pages**](https://komheim.github.io/Statsbudsjett-sammenligning/)
 
-[Last ned prosjektet som ZIP](https://github.com/KomHeim/Statsbudsjett-sammenligning/archive/refs/heads/main.zip), pakk det ut og åpne **index.html** i en oppdatert nettleser. Behold mappen `data` ved siden av nettsiden. Appen leser data lokalt uten server eller eksterne skript. Bare kildelenkene krever internett.
+[Last ned prosjektet som ZIP](https://github.com/KomHeim/Statsbudsjett-sammenligning/archive/refs/heads/main.zip), pakk det ut og åpne **index.html** i en oppdatert nettleser. Behold mappene `oversikt`, `rapporter`, `data`, `api` og `analyse` ved siden av nettsiden. Appen leser data lokalt uten server eller eksterne skript. Bare kildelenkene krever internett.
+
+## [Nasjonal oversikt](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/)
+
+- [Sammenlign NAV og Skatteetaten](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#stat/889640782,974761076) eller åpne [NAVs kostnadsfordeling](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#etat/889640782).
+- Utforsk [Molde og kommunekartet](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#kommune/day/1506), [42 statistiske hypoteser](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#tester) og [leverandørkonsentrasjon](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#innkjop).
+- Se [prioriterte observasjoner](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#kontroll) og [ukesrapporten](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#rapport). Abonner via [RSS](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/feed.xml).
+- Åpne [budsjett og regnskap 2010–2027](https://komheim.github.io/Statsbudsjett-sammenligning/#budsjett) direkte. Se [beregninger og kildebegrensninger](OVERSIKT.md) og [status](STATUS.md).
 
 ## [Effektivitet og scenarioer](https://komheim.github.io/Statsbudsjett-sammenligning/analyse/)
 

@@ -27,6 +27,9 @@ text = re.sub(
 )
 idx.write_text(text)
 if len(sys.argv) > 1:
+    text = re.sub('<script id="landing">.*?</script>', "", text, flags=re.S)
+    text = re.sub('<script id="loadExplorer">.*?</script>', "", text, flags=re.S)
+    text = text.replace('<template id="explorer">', '').replace('</template>', '')
     text = text.replace("<script data-lazy=", "<script src=")
     text = re.sub(
         '<link rel="stylesheet" href="style.css" */?>',

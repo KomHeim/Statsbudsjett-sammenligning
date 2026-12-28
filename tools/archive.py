@@ -51,7 +51,7 @@ def build(base):
     dest.mkdir(exist_ok=True, parents=True)
     n = partition(dest)
     files = {}
-    for folder in ["api", "data"]:
+    for folder in ["api", "data", "oversikt", "rapporter"]:
         for f in sorted((root / folder).rglob("*")):
             if f.is_file():
                 files[f.relative_to(root).as_posix()] = f

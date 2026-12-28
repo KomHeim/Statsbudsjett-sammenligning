@@ -1050,6 +1050,8 @@ async function init() {
   $("loading").hidden = true;
   $("page").hidden = false;
   await workforce.init();
+  const post = location.hash.match(/^#budsjett\/(\d+)$/);
+  if (post) detail(Number(post[1]));
 }
 init().catch((e) => {
   console.error(e);

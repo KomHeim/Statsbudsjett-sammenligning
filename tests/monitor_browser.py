@@ -1,0 +1,108 @@
+import os, threading
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+
+
+class Static(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Static, directory=str(root)))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+try:
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(
+            executable_path=os.getenv("CHROME"), args=["--no-sandbox"]
+        )
+        for w, url in [
+            (1280, f"http://127.0.0.1:{server.server_port}/"),
+            (390, (root / "index.html").as_uri()),
+        ]:
+            p = b.new_page(viewport={"width": w, "height": 900})
+            p.set_default_timeout(10000)
+            errors = []
+            p.on("pageerror", lambda err: (errors.append(str(err)), print(err)))
+            p.on("requestfailed", lambda r: print("failed", r.url))
+            p.goto(url)
+            p.wait_for_selector("main h1")
+
+            def check():
+                assert not errors, errors
+                assert p.evaluate(
+                    "document.documentElement.scrollWidth<=innerWidth"
+                ), p.url
+                assert not any(
+                    word in p.inner_text("main")
+                    for word in ["undefined", "NaN", "null %", "[object Object]"]
+                ), p.url
+                if os.getenv("CAPTURE"):
+                    p.screenshot(
+                        path=str(
+                            root
+                            / ".cache"
+                            / f"ui{w}{p.url.split('#')[-1].split('/')[0]}.png"
+                        )
+                    )
+
+            check()
+            assert p.locator(".tree a").count() == 12
+            p.click("#theme")
+            p.fill("#search", "NAV")
+            p.locator('#matches a[href="#etat/889640782"]').click()
+            p.wait_for_selector(".driver")
+            check()
+            p.click('a[href="#stat/889640782"]')
+            p.wait_for_selector("#add")
+            p.select_option("#add", index=1)
+            p.wait_for_function(
+                "location.hash.includes(',') && document.querySelectorAll('main > section:first-of-type tbody tr').length===2"
+            )
+            check()
+            for tab, selector in [
+                ("kommune", "#map"),
+                ("tester", "#area"),
+                ("kontroll", "#kind"),
+                ("innkjop", ".network"),
+                ("rapport", "#print"),
+                ("oversikt", ".tree"),
+            ]:
+                p.click(f'header a[href="#{tab}"]')
+                p.wait_for_selector(selector)
+                check()
+                if tab == "kommune":
+                    assert p.locator("#map path").count() == 357
+                    p.click("#zoom")
+                    p.select_option("#town", "0301")
+                    p.wait_for_function("location.hash.endsWith('0301')")
+                    p.select_option("#field", "exam")
+                    p.wait_for_function("location.hash.endsWith('exam/0301')")
+                    check()
+                if tab == "tester":
+                    assert p.locator("details").count() == 42
+                    p.select_option("#area", index=1)
+                    p.wait_for_function(
+                        "document.querySelectorAll('details').length<42"
+                    )
+                    assert p.locator("details").count() > 0
+                    p.locator("summary").first.click()
+                    check()
+                if tab == "kontroll":
+                    p.select_option("#kind", "dec")
+                    p.wait_for_function("location.hash.includes('/dec/')")
+                    for ext in ["json", "csv"]:
+                        with p.expect_download() as d:
+                            p.click(f'[data-save="{ext}"]')
+                        assert d.value.suggested_filename.endswith(ext)
+            p.locator(".tree a").first.click()
+            p.wait_for_selector("#dialog[open]")
+            assert not errors, errors
+            print(w, "OK")
+            p.close()
+        b.close()
+finally:
+    server.shutdown()

@@ -2,6 +2,7 @@
 <html lang="nb">
   <head>
     <meta charset="utf-8" />
+    <script id="landing">if (!location.hash && !location.search) location.replace("oversikt/index.html")</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Statsbudsjettet · 2010–2027</title>
     <link rel="stylesheet" href="style.css" />
@@ -23,6 +24,7 @@
     <main class="wrap">
       <p id="loading" role="status">Åpner budsjett og regnskap for 18 år …</p>
       <nav id="sections" hidden aria-label="Analyse">
+        <a class="labLink" href="oversikt/index.html">Oversikt</a>
         <button id="budgetTab">Statsbudsjett</button>
         <button id="staffTab">Bemanning og ressursbruk</button>
         <button id="agencyTab">Resultater</button>
@@ -128,7 +130,8 @@
       </div>
     </main>
     <dialog id="dialog"><div id="inside"></div></dialog>
-    <!-- data -->
+    <template id="explorer">
+<!-- data -->
 <script data-lazy="data/auditData00.js"></script>
 <script data-lazy="data/auditData01.js"></script>
 <script data-lazy="data/auditData02.js"></script>
@@ -170,5 +173,18 @@
     <script src="audit.js"></script>
     <script src="staff.js"></script>
     <script src="app.js"></script>
+    </template>
+    <script id="loadExplorer">
+      if (location.hash || location.search) {
+        const block = document.getElementById("explorer");
+        for (const item of block.content.querySelectorAll("script")) {
+          const script = document.createElement("script");
+          script.async = false;
+          if (item.hasAttribute("src")) script.src = item.getAttribute("src");
+          else script.dataset.lazy = item.dataset.lazy;
+          document.body.appendChild(script);
+        }
+      }
+    </script>
   </body>
 </html>

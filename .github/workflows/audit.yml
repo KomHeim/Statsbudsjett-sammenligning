@@ -16,6 +16,8 @@ on:
       - 'data/*.js'
       - 'api/**'
       - 'analyse/**'
+      - 'oversikt/**'
+      - 'rapporter/**'
       - 'tools/eurostat.json.gz'
 concurrency:
   group: audit-data
@@ -67,17 +69,20 @@ jobs:
           python tools/evidence.py
           python tools/patterns.py
           python tools/lab.py --refresh
+          python tools/monitor.py
           python tools/bundle.py
       - name: Reconcile and check statistical models
         run: |
           node test.mjs
           node tests/lab.mjs
           python tests/test_lab.py
+          python tests/test_monitor.py
           python tests/test_audit.py
           python tests/test_trace.py
           python tools/facts.py
           CHROME="$(command -v google-chrome)" python tests/browser.py
           CHROME="$(command -v google-chrome)" python tests/lab_browser.py
+          CHROME="$(command -v google-chrome)" python tests/monitor_browser.py
       - name: Check Parquet round trip and prepare versioned snapshot
         run: |
           if [ "$GITHUB_EVENT_NAME" = push ]; then
@@ -96,7 +101,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A -- index.html 'data/*Data*.js' api analyse/local.js tools/eurostat.json.gz
+          git add -A -- index.html 'data/*Data*.js' api oversikt rapporter analyse/local.js tools/eurostat.json.gz
           if git diff --cached --quiet; then exit 0; fi
           test "$(git ls-remote origin refs/heads/gh-pages | cut -f1)" = "$GITHUB_SHA"
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "chore: refresh public audit data"
@@ -107,7 +112,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = push ]; then
-            if git diff --quiet HEAD^ HEAD -- api data tools/eurostat.json.gz tools/archive.py; then exit 0; fi
+            if git diff --quiet HEAD^ HEAD -- api data oversikt rapporter tools/eurostat.json.gz tools/archive.py; then exit 0; fi
           elif [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]; then
             exit 0
           fi

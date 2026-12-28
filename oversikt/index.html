@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offentlig ressursbruk · Norge</title>
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      href="feed.xml"
+      title="Ukesrapport"
+    />
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#oversikt"
+          ><svg width="26" height="26" viewBox="0 0 29 27" aria-hidden="true">
+            <path
+              fill="#79e3bc"
+              d="M0 26V15H7V26ZM10 26V8H17V26ZM20 26V1H27V26Z"
+            /></svg
+          >Offentlig ressursbruk</a
+        >
+        <div class="finder">
+          <input
+            type="search"
+            id="search"
+            placeholder="Søk etter etat, kommune eller post"
+            aria-label="Søk i hele oversikten"
+            autocomplete="off"
+          />
+          <div id="matches" hidden></div>
+        </div>
+        <button id="theme">Mørk modus</button>
+      </div>
+      <nav class="wrap" aria-label="Hovedmeny">
+        <a href="#oversikt">Oversikt</a><a href="#stat">Virksomheter</a
+        ><a href="#kommune">Kommunekart</a><a href="#kontroll">Observasjoner</a
+        ><a href="#tester">Hypoteser</a><a href="#innkjop">Innkjøp</a
+        ><a href="#rapport">Ukesrapport</a>
+      </nav>
+    </header>
+    <main class="wrap" id="main"><p role="status">Åpner oversikten …</p></main>
+    <footer class="wrap">
+      <nav aria-label="Analyser">
+        <a href="../index.html#budsjett">Statsbudsjett og regnskap</a
+        ><a href="../index.html#kommuner">Kommuneregnskap</a
+        ><a href="../index.html#revisjon/strom">Pengestrømmer</a
+        ><a href="../index.html#revisjon">Revisjon og innsyn</a
+        ><a href="../analyse/index.html#kommune">Effektivitet</a
+        ><a href="../analyse/index.html#historikk">Alternative baner</a
+        ><a href="../analyse/index.html#modell">Budsjettmodell</a
+        ><a href="../analyse/index.html#norden">Norden</a
+        ><a href="../analyse/index.html#data">Data og API</a
+        ><a
+          href="https://github.com/KomHeim/Statsbudsjett-sammenligning/blob/main/OVERSIKT.md"
+          >Metode</a
+        >
+      </nav>
+      <p>
+        DFØ · SSB og KOSTRA · Finansdepartementet · Årsrapporter · TED. Strek
+        betyr at tall mangler eller at sammenligningen ikke er egnet.
+      </p>
+    </footer>
+    <script src="metrics.js"></script>
+    <script src="kart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
