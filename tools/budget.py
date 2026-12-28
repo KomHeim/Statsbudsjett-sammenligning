@@ -9,8 +9,9 @@ def tidy(s):
     ).strip(": ")
 
 
-def parse(y):
-    s = open(str(y) + ".txt").read()
+def parse(y, spring_text=None):
+    spring = spring_text is not None
+    s = spring_text if spring else open(str(y) + ".txt").read()
     s = s[s.index("H.M. Kongen og H.M. Dronningen") - 22 :]
     s = s[: s.index("Totale inntekter") + 200].replace(
         "153 4000 000 000", "153 400 000 000"
@@ -18,7 +19,7 @@ def parse(y):
     s = s[s.find("1 ") :]
     lines = s.splitlines()
     for i, l in enumerate(lines):
-        if re.fullmatch(" *[0-9]+ *", l) and y == 2026:
+        if re.fullmatch(" *[0-9]+ *", l) and y == 2026 and not spring:
             lines[i - 1] = l + " " + lines[i - 1].lstrip()
             lines[i] = ""
     out = {}
@@ -45,7 +46,7 @@ def parse(y):
             continue
         if "Totale inntekter" in l:
             break
-        if y == 2027:
+        if y == 2027 or spring:
             l = re.sub(r"^( +\d{1,2})(?=[A-Z])", r"\1 ", l)
         if y == 2014 or (k == 5440 and y <= 2015):
             l = re.sub(r"(\d 000) (?=\d{3} \d{3} \d{3} 000$)", r"\1  ", l)
@@ -100,9 +101,14 @@ def parse(y):
                 total = amounts[1]
     check()
     target = int(re.search(r"Totale utgifter.*?(\d[ \d]+)", s)[1].replace(" ", ""))
+    income = (
+        int(re.search(r"Totale inntekter.*?(\d[ \d]+)", s)[1].replace(" ", ""))
+        if spring
+        else target
+    )
     assert all(
         sum(v[1] for k, x in out.items() if (k < 3000) == side for v in x[1].values())
-        == target
+        == (target if side else income)
         for side in (True, False)
     )
     print(y, target)

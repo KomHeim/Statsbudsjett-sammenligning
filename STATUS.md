@@ -1,4 +1,14 @@
-# Status for fase 1–15
+# Status for fase 1–18
+
+## Fase 16–18
+
+Første måling 28. desember 2026. [Metode og kildeavgrensning](VURDERING.md)
+
+| Fase | Implementert | Gjenstår |
+|---|---|---|
+| 16 | To terskler, synlig måledekning, separate mål, grupper for blandede resultater og eksport | Flere sammenlignbare år, justering for oppgaveportefølje og kontroll av overlapp mellom målinger |
+| 17 | Automatisk gjennomgang av kilder knyttet til 92 virksomheter, treff for 46 og sju kildesammendrag med direkte lenker | Flere tildelingsbrev, flere årsrapporter og gjennomgang av automatiske teksttreff. Ingen automatisk konklusjon om årsak |
+| 18 | Vedtak 2010–2027, vårstatus 2025–2026, nysaldert 2010–2026, årsregnskap 2010–2025 og kontroll av overføringer per utgiftspost | Samlet vårstatus for eldre år og særskilt fordeling mellom vedtak gjennom året |
 
 ## Fase 13–15
 

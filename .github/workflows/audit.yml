@@ -49,7 +49,9 @@ jobs:
       - uses: actions/cache@v4
         if: github.event_name != 'push'
         with:
-          path: .cache/trace
+          path: |
+            .cache/trace
+            .cache/stages
           key: trace-v1-${{ hashFiles('tools/flows.py','tools/evidence.py') }}-${{ github.run_id }}
           restore-keys: |
             trace-v1-${{ hashFiles('tools/flows.py','tools/evidence.py') }}-
@@ -70,6 +72,8 @@ jobs:
           python tools/patterns.py
           python tools/lab.py --refresh
           python tools/monitor.py
+          python tools/review.py
+          python tools/stages.py
           python tools/bundle.py
       - name: Reconcile and check statistical models
         run: |
@@ -77,6 +81,7 @@ jobs:
           node tests/lab.mjs
           python tests/test_lab.py
           python tests/test_monitor.py
+          python tests/test_review.py
           python tests/test_audit.py
           python tests/test_trace.py
           python tools/facts.py

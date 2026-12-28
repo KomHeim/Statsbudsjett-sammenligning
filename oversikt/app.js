@@ -201,7 +201,7 @@ function dashboard() {
         "Regnskapsførte utgifter",
         money(t[2025].r),
         "Regnskap 2025",
-        "../index.html#budsjett",
+        "#budsjett/2025/ut//kjerne",
       ],
       [
         "Realvekst i utgifter",
@@ -218,7 +218,9 @@ function dashboard() {
       ["Observasjoner", f.length, "2025 og hittil i 2026", "#kontroll"],
     ]) +
     menu(
+      link("#budsjett/2025/ut", "Budsjettløp"),
       old("budsjett", "Budsjett og regnskap"),
+      link("#resultat", "Tjenestemål"),
       old("kommuner", "Kommuner"),
       audit("strom", "Pengestrømmer"),
       lab("kommune", "Effektivitet"),
@@ -233,7 +235,7 @@ function dashboard() {
       tip(caveat) + signals(f.slice(0, 6)),
       link("#kontroll", "Topp 50 →"),
     ) +
-    `<div class="duo">${panel("Økt drift og svakere tjenestemål", worse(5), link("#stat", "Se alle →"))}${panel("Størst øvrig kostnadsvekst", residual(5), link("#stat", "Fordeling →"))}</div>` +
+    `<div class="duo">${panel("Økt drift · hva skjedde med tjenestene?", preview(), link("#resultat", "Alle mål →"))}${panel("Størst øvrig kostnadsvekst", residual(5), link("#stat", "Fordeling →"))}</div>` +
     tip(
       "Kilder for oversikten er DFØ, Finansdepartementet, SSB og etatenes rapportering. " +
         method,
@@ -252,21 +254,6 @@ function residual(n) {
     ) +
     tip(
       "2024–2025 etter KPI, lønn og konsulenter. Omfatter også husleie, andre innkjøp og mulige oppgaveendringer.",
-    )
-  );
-}
-function worse(n) {
-  return (
-    table(
-      ["Virksomhet", "Realvekst", "Ett svakere mål"],
-      orgs
-        .filter(([, e]) => e.growth > 0 && e.worse.length)
-        .sort((a, b) => b[1].growth - a[1].growth)
-        .slice(0, n)
-        .map(([k, e]) => [agency(k), delta(e.growth), esc(e.worse[0])]),
-    ) +
-    tip(
-      "2024–2025. Andre mål kan samtidig ha blitt bedre. Kostnadsveksten gjelder hele virksomheten.",
     )
   );
 }
@@ -364,7 +351,8 @@ function profile(k) {
     ? Math.max(1, ...Object.keys(areas).map((key) => Math.abs(d[key])))
     : 1;
   const drivers = d
-    ? entries(areas)
+    ? explainDrivers(d) +
+      entries(areas)
         .map(
           ([field, t]) =>
             `<div class="driver"><span>${t}</span><div><i style="width:${(50 * Math.abs(d[field])) / max}%;${d[field] >= 0 ? "left:50%" : "right:50%;background:var(--orange)"}"></i></div><b>${money(d[field])}</b></div>`,
@@ -394,20 +382,22 @@ function profile(k) {
     ) +
     `<div class="duo">${panel("Hva endret kostnadene i 2025?", drivers)}${panel(
       "Kjerneoppgaver · utvalgte mål",
-      table(
-        ["Indikator og kilde", "2024", "2025", "Enhet"],
-        e.metrics.map((m) => [
-          (/^https?:/.test(m.src) ? link(m.src, m.name) : esc(m.name)) +
-            (e.worse.includes(m.name) ? " ↓ svakere" : ""),
-          fmt(m.values[2024], 2),
-          fmt(m.values[2025], 2),
-          esc(m.unit),
-        ]),
-      ) +
+      resultsNote(k) +
+        table(
+          ["Indikator og kilde", "2024", "2025", "Enhet"],
+          e.metrics.map((m, i) => [
+            (/^https?:/.test(m.src) ? link(m.src, m.name) : esc(m.name)) +
+              `<br><span class="sign ${reviewData[k].normal.signs[i]}">${labelsBySign[reviewData[k].normal.signs[i]]}</span>`,
+            fmt(m.values[2024], 2),
+            fmt(m.values[2025], 2),
+            esc(m.unit),
+          ]),
+        ) +
         tip(
           "Færre saker kan skyldes lavere etterspørsel. Se resultatsiden for utvikling og vurderinger.",
         ),
     )}</div>` +
+    sourceBox(k) +
     panel(
       "Regnskap og bemanning",
       table(
@@ -514,7 +504,7 @@ function state(ids = "") {
                 "Årsverk",
                 "Ledere",
                 "Konsulentandel",
-                "Svakere mål",
+                "Tjenestemål",
               ],
               list.map(([k, e]) => {
                 const y = e.years[2025];
@@ -526,7 +516,7 @@ function state(ids = "") {
                   fmt(y?.n),
                   fmt(y?.leaders),
                   pct(y?.share),
-                  e.worse.length || "–",
+                  verdict(k),
                 ];
               }),
             ) +
@@ -535,7 +525,7 @@ function state(ids = "") {
               "Åpne et navn i varmekartet for å se hvordan drift, lønn, årsverk og resultater har endret seg.",
             )),
     ) +
-    `<div class="duo">${panel("Økt drift og svakere tjenestemål", worse(500))}${panel("Øvrig realvekst", residual(8) + `<details><summary>Vis hele listen</summary>${residual(500)}</details>`)}</div>` +
+    `<div class="duo">${panel("Kostnader og tjenester", preview(), link("#resultat", "Alle mål →"))}${panel("Øvrig realvekst", residual(8) + `<details><summary>Vis hele listen</summary>${residual(500)}</details>`)}</div>` +
     panel(
       "Alle virksomheter",
       heat(
@@ -867,26 +857,32 @@ function save(type) {
 function render() {
   let [slug, a, b, c] = location.hash.slice(1).split("/");
   const html =
-    slug === "etat" && Object.hasOwn(D.entities, a)
-      ? profile(a)
-      : slug === "stat"
-        ? state(a)
-        : slug === "kommune"
-          ? towns(a, b)
-          : slug === "kontroll"
-            ? controls(a, b, c)
-            : slug === "innkjop"
-              ? procurement(a)
-              : slug === "rapport"
-                ? report(a)
-                : slug === "tester"
-                  ? hypotheses(
-                      [...new Set(D.tests.map((t) => t.area))].find(
-                        (v) => encodeURIComponent(v) === a,
-                      ),
-                    )
-                  : dashboard();
+    slug === "resultat"
+      ? resultView(a, b, c)
+      : slug === "budsjett"
+        ? budgetShell(a, b)
+        : slug === "etat" && Object.hasOwn(D.entities, a)
+          ? profile(a)
+          : slug === "stat"
+            ? state(a)
+            : slug === "kommune"
+              ? towns(a, b)
+              : slug === "kontroll"
+                ? controls(a, b, c)
+                : slug === "innkjop"
+                  ? procurement(a)
+                  : slug === "rapport"
+                    ? report(a)
+                    : slug === "tester"
+                      ? hypotheses(
+                          [...new Set(D.tests.map((t) => t.area))].find(
+                            (v) => encodeURIComponent(v) === a,
+                          ),
+                        )
+                      : dashboard();
   $("main").innerHTML = html;
+  bindResults();
+  bindStages(c);
   document.title =
     $("main").querySelector("h1")?.textContent + " · Offentlig ressursbruk";
   document
@@ -974,7 +970,13 @@ async function start() {
     ...orgs.map(([k, e]) => [
       "Virksomhet · " + e.name,
       "#etat/" + k,
-      k + " " + e.task,
+      k +
+        " " +
+        e.task +
+        " " +
+        reviewData[k].links
+          .map((t) => [t.topic, t.summary, t.extract].join(" "))
+          .join(" "),
     ]),
     ...entries(D.towns).map(([k, t]) => [
       "Kommune · " + t.name,

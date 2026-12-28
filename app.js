@@ -692,7 +692,7 @@ function detail(k, fresh = true, focusYear = null) {
   charts.length = 1;
   const h =
     `<div class="line"><b>${esc(d.n ?? "Ingen registrering dette året")}</b><label>Vis år <select id="year">${yrs(2010, 2027, year)}</select></label></div>
- <div class="links"><button id="jump">Til regnskapet ↓</button><button id="rel">Sammenlign poster ↓</button></div>
+ <div class="links"><a href="oversikt/index.html#budsjett/${year}/${k<300000?"ut":"inn"}/${k}">Fra saldert til regnskap →</a><button id="jump">Til regnskapet ↓</button><button id="rel">Sammenlign poster ↓</button></div>
  <p class="hint">${basis()} · ${s.a}–${s.b} · Velg et år i grafen for å undersøke detaljene.</p>` +
     analysis(series, k) +
     chart(series, years) +

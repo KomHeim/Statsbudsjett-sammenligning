@@ -56,6 +56,8 @@ try:
             p.locator('#matches a[href="#etat/889640782"]').click()
             p.wait_for_selector(".driver")
             check()
+            assert "etterbetalingen" in p.inner_text(".passage")
+            assert "Både bedre og svakere" in p.inner_text(".resultnote .verdict")
             p.click('a[href="#stat/889640782"]')
             p.wait_for_selector("#add")
             p.select_option("#add", index=1)
@@ -64,6 +66,8 @@ try:
             )
             check()
             for tab, selector in [
+                ("resultat", "#threshold"),
+                ("budsjett", "#stageRows table"),
                 ("kommune", "#map"),
                 ("tester", "#area"),
                 ("kontroll", "#kind"),
@@ -74,6 +78,43 @@ try:
                 p.click(f'header a[href="#{tab}"]')
                 p.wait_for_selector(selector)
                 check()
+                if tab == "resultat":
+                    p.select_option("#verdict", "all")
+                    p.wait_for_function(
+                        "document.querySelectorAll('main tbody tr').length===2"
+                    )
+                    assert "Diskrimineringsnemnda" in p.inner_text("main")
+                    p.select_option("#threshold", "strict")
+                    p.wait_for_selector("main section .tip")
+                    assert p.locator("main tbody tr").count() == 0
+                    check()
+                if tab == "budsjett":
+                    p.select_option("#stageScope", "kjerne")
+                    p.wait_for_function(
+                        "document.querySelector('#stageBody')?.textContent.includes('2 073,07'.replace(' ',String.fromCharCode(160)))"
+                    )
+                    p.fill("#stageQuery", "605.01")
+                    p.locator("#stageRows a").first.click()
+                    p.wait_for_selector(".stageBar")
+                    assert "15 194 069 000" in p.inner_text(
+                        ".stageBar:nth-child(4)"
+                    ).replace(chr(160), " ")
+                    check()
+                    p.select_option("#stageYear", "2026")
+                    p.wait_for_function(
+                        "document.querySelector('.stageBar:nth-child(4) b')?.textContent==='–'"
+                    )
+                    p.select_option("#stageSide", "inn")
+                    p.wait_for_function(
+                        "location.hash.includes('/inn/') && document.querySelector('#stageOrder')"
+                    )
+                    p.select_option("#stageOrder", "revision")
+                    assert p.locator("#stageRows tbody tr").count() > 100
+                    p.select_option("#stageYear", "2010")
+                    p.wait_for_function(
+                        "document.querySelector('#stageBody')?.textContent.includes('Samlet vårstatus')"
+                    )
+                    check()
                 if tab == "kommune":
                     assert p.locator("#map path").count() == 357
                     p.click("#zoom")
@@ -100,7 +141,9 @@ try:
                         assert d.value.suggested_filename.endswith(ext)
             p.locator(".tree a").first.click()
             p.wait_for_selector("#dialog[open]")
-            assert not errors, errors
+            p.locator('#dialog a[href*="oversikt/index.html#budsjett"]').first.click()
+            p.wait_for_selector(".stageBar")
+            check()
             print(w, "OK")
             p.close()
         b.close()
