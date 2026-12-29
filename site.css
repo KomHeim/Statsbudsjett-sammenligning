@@ -1,7 +1,4 @@
 /* Shared navigation for the budget, investigations and comparison views. */
-@view-transition {
-  navigation: auto;
-}
 #site {
   position: relative;
   z-index: 20;

@@ -885,7 +885,7 @@ function render() {
   bindHistory();
   bindChecks();
   document.title =
-    $("main").querySelector("h1")?.textContent + " · Offentlig ressursbruk";
+    $("main").querySelector("h1")?.textContent + " · Statsbudsjettet";
   $("matches").hidden = true;
   $("search").value = "";
   if ($("town")) {
