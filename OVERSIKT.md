@@ -4,7 +4,7 @@
 
 ## Hvilke tall vises?
 
-Forsiden summerer utgiftspostene i Meld. St. 3 etter samme avgrensning som [budsjettsiden](https://komheim.github.io/Statsbudsjett-sammenligning/#budsjett). Kapitlene 2440, 2442 og 2800 og postene 90–99 er utelatt. Realvekst er regnskap i 2025 delt på regnskap i 2024 oppjustert med KPI, minus én. Dette er statens utgifter etter valgt avgrensning. Kommuneregnskap og kontraktsverdier legges aldri oppå totalen.
+Nasjonal oversikt summerer utgiftspostene i Meld. St. 3 etter samme avgrensning som [budsjettsiden](https://komheim.github.io/Statsbudsjett-sammenligning/#budsjett). Kapitlene 2440, 2442 og 2800 og postene 90–99 er utelatt. Realvekst er regnskap i 2025 delt på regnskap i 2024 oppjustert med KPI, minus én. Dette er statens utgifter etter valgt avgrensning. Kommuneregnskap og kontraktsverdier legges aldri oppå totalen.
 
 Rektanglene viser de 12 største kapitlene målt etter summen av positive salderte utgiftsposter i 2025, i milliarder kroner. Velg et kapittel for å åpne den største posten. [Finansdepartementets kilder](tools/sources.json) og [SSBs KPI](https://www.ssb.no/priser-og-prisindekser/konsumpriser/statistikk/konsumprisindeksen) er grunnlaget. De enkelte datakildene har ulike sluttdatoer. Rapportdato er tidspunktet for analysen.
 
@@ -39,7 +39,7 @@ De [åtte kontrollene](METODE.md) avgjør hvilke observasjoner som tas med. Poen
 | Datadekning | Andel tilgjengelige år av seks budsjettår, andel av seks kommunefelt eller andel av tre virksomhetsår med komplett kontantserie for perioden eller rapportert SRS-drift. Kommunefeltene er kostnad, døgn, eldreandel, korttidsandel, legetimer og legetilsyn. Måler tilgjengelighet, ikke kildens korrekthet eller fullstendigheten av resultater. |
 | Prioritet | Vektet gjennomsnitt med 60 prosent vesentlighet, 25 prosent dekning og 15 prosent statistisk utslag. Uten z-verdi deles de to første vektede bidragene på 0,85. Avrundes til hele poeng. |
 
-Ved lik prioritet sorteres det på beløp og deretter stabil ID. Forsiden viser nyere observasjoner. Rapporten inkluderer også eldre budsjettløft. Beløp kan overlappe og skal aldri summeres som potensielle innsparinger.
+Ved lik prioritet sorteres det på beløp og deretter stabil ID. Nasjonal oversikt viser nyere observasjoner. Rapporten inkluderer også eldre budsjettløft. Beløp kan overlappe og skal aldri summeres som potensielle innsparinger.
 
 ## 42 hypoteser om kommunale tjenester
 

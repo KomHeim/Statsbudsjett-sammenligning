@@ -395,7 +395,6 @@ const agencyResults = (() => {
     keys = Object.keys(data).sort((i, j) =>
       data[i].name.localeCompare(data[j].name, "nb"),
     );
-    $("agencyTab").onclick = () => (location.hash = routeFor(id));
     const root = $("agency");
     root.addEventListener("change", (e) => {
       const { id: key, value: v } = e.target;

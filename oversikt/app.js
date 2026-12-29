@@ -62,15 +62,6 @@ const $ = (id) => document.getElementById(id),
   score = (v) =>
     v == null ? "–" : `<span class="score" style="--score:${v}%">${v}</span>`;
 let D, orgs, searchRows, exportData;
-function theme(dark) {
-  document.documentElement.dataset.mode = dark ? "dark" : "light";
-  $("theme").textContent = dark ? "Lys modus" : "Mørk modus";
-}
-theme(localStorage.getItem("mode") === "dark");
-$("theme").onclick = () => {
-  theme(document.documentElement.dataset.mode !== "dark");
-  localStorage.setItem("mode", document.documentElement.dataset.mode);
-};
 function tree() {
   let groups = new Map();
   for (const [k, [name, , v, include]] of entries(D.posts)) {
@@ -895,16 +886,6 @@ function render() {
   bindChecks();
   document.title =
     $("main").querySelector("h1")?.textContent + " · Offentlig ressursbruk";
-  document
-    .querySelectorAll("header nav a")
-    .forEach((el) =>
-      el.setAttribute(
-        "aria-current",
-        el.hash === "#" + (slug === "etat" ? "stat" : slug || "oversikt")
-          ? "page"
-          : "false",
-      ),
-    );
   $("matches").hidden = true;
   $("search").value = "";
   if ($("town")) {
@@ -976,49 +957,14 @@ async function start() {
       .pipeThrough(new DecompressionStream("gzip")),
   ).json();
   orgs = entries(D.entities).sort(byName);
-  searchRows = [
-    ...orgs.map(([k, e]) => [
-      "Virksomhet · " + e.name,
-      "#etat/" + k,
-      k +
-        " " +
-        e.task +
-        " " +
-        reviewData[k].links
-          .map((t) => [t.topic, t.summary, t.extract].join(" "))
-          .join(" "),
-    ]),
-    ...entries(D.towns).map(([k, t]) => [
-      "Kommune · " + t.name,
-      "#kommune/day/" + k,
-      k,
-    ]),
-    ...D.findings.map((f) => [
-      D.labels[f.kind] + " · " + f.name + " · " + f.year,
-      "../index.html#revisjon/sak/" + f.id,
-      f.key,
-    ]),
-    ...entries(D.posts).map(([k, r]) => [
-      "Post " + k + " · " + r[0] + " · " + (r[1] || ""),
-      "../index.html#budsjett/" + k,
-      k.padStart(6, "0"),
-    ]),
-    ...entries(D.buyers).flatMap(([k, r]) =>
-      r.links.map(([n]) => [n + " · " + r.name, "#innkjop/" + k, k]),
-    ),
-    ...D.tests.map((t) => [
-      t.area + " · " + t.label + " · " + t.x,
-      "#tester/" + encodeURIComponent(t.area),
-      t.table,
-    ]),
-  ].map(([t, url, s]) => [t, url, (t + " " + s).toLowerCase()]);
+  searchRows = [...window.siteIndex, ...window.siteRows(D)];
   $("search").oninput = $("search").onfocus = search;
   $("search").onkeydown = (e) => {
     if (e.key === "Enter") $("matches").querySelector("a")?.click();
     if (e.key === "Escape") $("matches").hidden = true;
   };
   document.addEventListener("click", (e) => {
-    if (!e.target.closest(".finder") || e.target.closest("#matches a"))
+    if (!e.target.closest(".siteFinder") || e.target.closest("#matches a"))
       $("matches").hidden = true;
   });
   window.addEventListener("hashchange", render);

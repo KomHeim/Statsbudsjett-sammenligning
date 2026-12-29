@@ -2,37 +2,16 @@
 <html lang="nb">
   <head>
     <meta charset="utf-8" />
-    <script id="landing">if (!location.hash && !location.search) location.replace("oversikt/index.html")</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Statsbudsjettet · 2010–2027</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="site.css" />
   </head>
   <body>
-    <header>
-      <div class="wrap line">
-        <b
-          ><svg width="26" height="25" viewBox="0 0 29 27" aria-hidden="true">
-            <path
-              fill="#79e3bc"
-              d="M0 26V15H7V26ZM10 26V8H17V26ZM20 26V1H27V26Z"
-            />
-          </svg>
-          Statsbudsjettet</b
-        ><span>2010 — 2027</span><button id="info">Metode og kilder</button>
-      </div>
-    </header>
+    <header id="site" data-section="base"></header>
+    <script src="site.js"></script>
     <main class="wrap">
       <p id="loading" role="status">Åpner budsjett og regnskap for 18 år …</p>
-      <nav id="sections" hidden aria-label="Analyse">
-        <a class="labLink" href="oversikt/index.html">Oversikt</a>
-        <a class="labLink" href="oversikt/index.html#budsjett">Budsjettløp</a>
-        <button id="budgetTab">Statsbudsjett</button>
-        <button id="staffTab">Bemanning og ressursbruk</button>
-        <button id="agencyTab">Resultater</button>
-        <button id="kommTab">Kommuner</button>
-        <button id="auditTab">Revisjon</button>
-        <a class="labLink" href="analyse/index.html">Effektivitet og scenarioer →</a>
-      </nav>
       <section id="audit" hidden></section>
       <section id="agency" hidden></section>
       <section id="komm" hidden></section>
@@ -176,7 +155,7 @@
     <script src="app.js"></script>
     </template>
     <script id="loadExplorer">
-      if (location.hash || location.search) {
+      {
         const block = document.getElementById("explorer");
         for (const item of block.content.querySelectorAll("script")) {
           const script = document.createElement("script");

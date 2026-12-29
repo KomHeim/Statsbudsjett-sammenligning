@@ -1,46 +1,11 @@
 "use strict";
-window.stageFiles = {};
-const budgets = new Map(),
-  yearsList = Array.from({ length: 18 }, (_, i) => String(2027 - i));
+const { yearsList, loadYear } = window.budgetStages;
 const stageNames = ["Saldert", "Etter vårsesjonen", "Nysaldert", "Regnskap"];
 const postCode = (k) => Math.floor(Number(k) / 100) + "." + String(k).slice(-2);
 const prettyKr = (n) => (Number.isFinite(n) ? fmt(n, 0) + " kr" : "–");
 const compareStage = (a, b) =>
   Number.isFinite(a) && Number.isFinite(b) ? b - a : null;
 const signedKr = (n) => (n > 0 ? "+" + prettyKr(n) : prettyKr(n));
-function loadYear(y) {
-  if (!yearsList.includes(y)) throw Error("Year");
-  if (!budgets.has(y))
-    budgets.set(
-      y,
-      new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = "budsjett/" + y + ".js";
-        script.onerror = () => reject(Error("Årsfil mangler"));
-        script.onload = () => {
-          try {
-            const bytes = Uint8Array.from(atob(window.stageFiles[y]), (x) =>
-              x.charCodeAt(0),
-            );
-            resolve(
-              new Response(
-                new Blob([bytes])
-                  .stream()
-                  .pipeThrough(new DecompressionStream("gzip")),
-              ).json(),
-            );
-          } catch (e) {
-            reject(e);
-          }
-        };
-        document.head.append(script);
-      }).catch((e) => {
-        budgets.delete(y);
-        throw e;
-      }),
-    );
-  return budgets.get(y);
-}
 function budgetShell(year, side) {
   const scope = location.hash.split("/")[4] === "kjerne" ? "kjerne" : "alle";
   if (!yearsList.includes(year)) year = "2025";

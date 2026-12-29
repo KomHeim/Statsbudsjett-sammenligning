@@ -76,9 +76,10 @@ with sync_playwright() as pw:
                 assert p.locator(".avTest").count() == 16
                 p.locator(".avTest summary").first.click()
                 check()
-        p.click("#budgetTab")
+        p.click('#siteMain a[href="#budsjett"]')
         p.wait_for_selector("#page")
-        p.click("#auditTab")
+        p.click("#siteToggle")
+        p.click('#siteMenu a[href="#revisjon"]')
         p.wait_for_selector("#avCount")
         check()
         for width in [390, 1280]:

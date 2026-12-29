@@ -552,7 +552,6 @@ const auditView = (() => {
   function init(t, r) {
     table = t;
     results = r;
-    $("auditTab").onclick = () => (location.hash = route());
     const root = $("audit");
     root.oninput = (e) => {
       if (e.target.id === "avFind") {

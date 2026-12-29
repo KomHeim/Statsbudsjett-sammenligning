@@ -32,8 +32,8 @@ if len(sys.argv) > 1:
     text = text.replace('<template id="explorer">', '').replace('</template>', '')
     text = text.replace("<script data-lazy=", "<script src=")
     text = re.sub(
-        '<link rel="stylesheet" href="style.css" */?>',
-        lambda m: "<style>" + (root / "style.css").read_text() + "</style>",
+        '<link rel="stylesheet" href="(style|site).css" */?>',
+        lambda m: "<style>" + (root / (m[1]+".css")).read_text() + "</style>",
         text,
     )
     text = re.sub(

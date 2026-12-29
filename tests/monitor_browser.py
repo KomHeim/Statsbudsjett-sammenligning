@@ -29,6 +29,28 @@ try:
             p.on("pageerror", lambda err: (errors.append(str(err)), print(err)))
             p.on("requestfailed", lambda r: print("failed", r.url))
             p.goto(url)
+            p.wait_for_selector("#overview svg")
+            assert "2 296,4" in p.inner_text("#overview").replace(chr(160)," ")
+            assert "64,0 %" in p.inner_text("#overview")
+            p.select_option("#start","2017")
+            p.click('#siteMain a:has-text("Kommuner")')
+            p.select_option("#kmTown","1506")
+            p.wait_for_selector('#siteSub a[href*="kommune/day/1506"]')
+            p.click('#siteSub a:has-text("Kommunekart")')
+            p.wait_for_selector("#map")
+            assert p.input_value("#town")=="1506"
+            p.click('#siteMain a:has-text("Budsjett")')
+            p.wait_for_selector("#overview svg")
+            assert p.input_value("#start")=="2017"
+            p.fill("#siteSearch","NAV")
+            p.locator('#siteResults a[href*="etat/889640782"]').first.click()
+            p.wait_for_selector(".driver")
+            p.click('#siteSub a:has-text("Kjerneoppgaver")')
+            p.wait_for_selector("#rsOrg")
+            assert p.input_value("#rsOrg")=="889640782"
+            p.click("#siteToggle")
+            p.click('#siteMenu a:has-text("Nasjonal oversikt")')
+
             p.wait_for_selector("main h1")
 
             def check():
@@ -51,7 +73,9 @@ try:
 
             check()
             assert p.locator(".tree a").count() == 12
+            p.click("#siteToggle")
             p.click("#theme")
+            p.click("#siteToggle")
             p.fill("#search", "NAV")
             p.locator('#matches a[href="#etat/889640782"]').click()
             p.wait_for_selector(".driver")
@@ -75,7 +99,8 @@ try:
                 ("rapport", "#print"),
                 ("oversikt", ".tree"),
             ]:
-                p.click(f'header a[href="#{tab}"]')
+                p.click("#siteToggle")
+                p.click(f'#siteMenu a[href^="#{tab}"]')
                 p.wait_for_selector(selector)
                 check()
                 if tab == "resultat":
@@ -141,10 +166,14 @@ try:
                         assert d.value.suggested_filename.endswith(ext)
             p.locator(".tree a").first.click()
             p.wait_for_selector("#dialog[open]")
+            p.click("#postStages summary")
+            p.wait_for_selector(".postStep")
+            assert p.locator(".postStep").count()==4
             p.locator('#dialog a[href*="oversikt/index.html#budsjett"]').first.click()
             p.wait_for_selector(".stageBar")
             check()
-            p.click('header a[href="#historikk"]')
+            p.click("#siteToggle")
+            p.click('#siteMenu a[href="#historikk"]')
             p.wait_for_selector("#hSource")
             p.select_option("#hFrom", "2020")
             p.wait_for_function(
@@ -173,7 +202,7 @@ try:
                 r["år"] == "2025" and r["verdi"] == 1138
                 for r in json.load(open(downloaded.value.path()))
             )
-            p.click('header a[href="#sjekk"]')
+            p.click('#siteMain a[href="#sjekk"]')
             p.wait_for_selector("#checkQuery")
             p.fill("#checkQuery", "Molde")
             assert "Molde" in p.inner_text("#checkRows")

@@ -641,8 +641,6 @@ async function render() {
   const ticket = ++active;
   const [path, id, b, c] = location.hash.slice(1).split("/");
   const tab = routes.includes(path) ? path : "kommune";
-  for (const a of el("views").children)
-    a.setAttribute("aria-current", a.hash === "#" + tab ? "page" : "false");
   screenBox.setAttribute("aria-busy", "true");
   try {
     let content;

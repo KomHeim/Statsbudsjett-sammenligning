@@ -334,12 +334,51 @@ function gaps() {
       })
       .join("");
 }
+function restoreBudget() {
+  if (!location.hash) return;
+  try {
+    const v = JSON.parse(sessionStorage.getItem("budgetSelection"));
+    if (
+      !v ||
+      !years.includes(v.a) ||
+      !years.includes(v.b) ||
+      v.a >= v.b ||
+      !["b", "r"].includes(v.key)
+    )
+      return;
+    Object.assign(s, {
+      a: v.a,
+      b: v.b,
+      key: v.key,
+      income: !!v.income,
+      core: !!v.core,
+      real: !!v.real,
+    });
+    lastBudget = v.lastBudget || 2027;
+    $("price").value = String(+s.real);
+    $("scope").value = String(+s.core);
+  } catch {}
+}
+window.budgetLink = () =>
+  "budsjett/" +
+  s.b +
+  "/" +
+  (s.income ? "inn" : "ut") +
+  "//" +
+  (s.core ? "kjerne" : "alle");
 function render() {
   charts = [];
   selected = null;
   s.limit = 35;
   s.b = Math.min(s.key === "b" ? 2027 : 2025, s.b);
   s.a = Math.min(s.b - 1, s.a);
+  try {
+    sessionStorage.setItem(
+      "budgetSelection",
+      JSON.stringify({ ...s, lastBudget }),
+    );
+  } catch {}
+  window.updateSite?.();
   $("start").innerHTML = yrs(2010, s.b - 1, s.a);
   $("end").innerHTML = yrs(s.a + 1, s.key === "b" ? 2027 : 2025, s.b);
   tabs(
@@ -674,6 +713,36 @@ function yearTable(k) {
     "</tbody></table></div>"
   );
 }
+function inlineStages(k, y) {
+  const box = $("postStages");
+  box.ontoggle = async () => {
+    if (!box.open || box.dataset.loaded) return;
+    const body = box.querySelector("div");
+    try {
+      const data = await window.budgetStages.loadYear(String(y));
+      if (!box.isConnected) return;
+      const r = data.rows[k];
+      if (!r) {
+        body.textContent = "Ingen registrert post dette året.";
+        return;
+      }
+      const values = r.slice(2, 6),
+        peak = Math.max(1, ...values.filter(Number.isFinite).map(Math.abs));
+      body.innerHTML =
+        ["Saldert", "Etter vårsesjonen", "Nysaldert", "Regnskap"]
+          .map((name, i) => {
+            const value = values[i];
+            return `<div class="postStep"><span>${name}</span><div><i style="width:${Number.isFinite(value) ? (100 * Math.abs(value)) / peak : 0}%"></i></div><b>${Number.isFinite(value) ? fmt(value, 0) + " kr" : "–"}</b></div>`;
+          })
+          .join("") +
+        '<p class="hint">Løpende kroner. Strek betyr at beløpet mangler. Søylene viser beløpets størrelse uten fortegn.</p>';
+      box.dataset.loaded = "1";
+    } catch {
+      body.textContent =
+        "Årsfilen kunne ikke åpnes. Prøv igjen eller åpne budsjettløpet.";
+    }
+  };
+}
 function detail(k, fresh = true, focusYear = null) {
   if (!db.posts[k]) return;
   const series = db.posts[k],
@@ -692,7 +761,8 @@ function detail(k, fresh = true, focusYear = null) {
   charts.length = 1;
   const h =
     `<div class="line"><b>${esc(d.n ?? "Ingen registrering dette året")}</b><label>Vis år <select id="year">${yrs(2010, 2027, year)}</select></label></div>
- <div class="links"><a href="oversikt/index.html#budsjett/${year}/${k<300000?"ut":"inn"}/${k}">Fra saldert til regnskap →</a><button id="jump">Til regnskapet ↓</button><button id="rel">Sammenlign poster ↓</button></div>
+ <details id="postStages"><summary>Fra saldert budsjett til regnskap · ${year}</summary><div>Laster årsfil …</div></details>
+ <div class="links"><a href="oversikt/index.html#budsjett/${year}/${k < 300000 ? "ut" : "inn"}/${k}">Hele budsjettløpet →</a><button id="jump">Til regnskapet ↓</button><button id="rel">Sammenlign poster ↓</button></div>
  <p class="hint">${basis()} · ${s.a}–${s.b} · Velg et år i grafen for å undersøke detaljene.</p>` +
     analysis(series, k) +
     chart(series, years) +
@@ -709,6 +779,7 @@ function detail(k, fresh = true, focusYear = null) {
     code(k) + " · " + (k < 300000 ? "Utgift" : "Inntekt") + " · " + year,
     h,
   );
+  inlineStages(k, year);
   if (fresh) $("dialog").scrollTop = 0;
   $("other").oninput = () => {
     const q = $("other").value.trim().toLowerCase();
@@ -1012,15 +1083,23 @@ $("search").oninput = () => {
 };
 async function decode(key) {
   if (!window[key]) {
-    const files = document.querySelectorAll('script[data-lazy^="data/' + key + '"]');
-    await Promise.all(Array.from(files, ({dataset}) => new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.async = false;
-      script.src = dataset.lazy;
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.append(script);
-    })));
+    const files = document.querySelectorAll(
+      'script[data-lazy^="data/' + key + '"]',
+    );
+    await Promise.all(
+      Array.from(
+        files,
+        ({ dataset }) =>
+          new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.async = false;
+            script.src = dataset.lazy;
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.append(script);
+          }),
+      ),
+    );
   }
   const bytes = Uint8Array.from(atob(window[key]), (c) => c.charCodeAt(0));
   window[key] = null;
@@ -1046,12 +1125,18 @@ async function init() {
       .filter(([k]) => k !== "none")
       .map(([v, t]) => opt(v, t))
       .join("");
+  restoreBudget();
   render();
   $("loading").hidden = true;
   $("page").hidden = false;
   await workforce.init();
-  const post = location.hash.match(/^#budsjett\/(\d+)$/);
-  if (post) detail(Number(post[1]));
+  function showSelectedPost() {
+    const post = location.hash.match(/^#budsjett\/(\d+)$/);
+    if (post && db.posts[+post[1]]) detail(Number(post[1]));
+    else if ($("dialog").open) $("dialog").close();
+  }
+  window.addEventListener("hashchange", showSelectedPost);
+  showSelectedPost();
 }
 init().catch((e) => {
   console.error(e);

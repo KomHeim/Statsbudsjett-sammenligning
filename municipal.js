@@ -720,7 +720,6 @@ const municipalities = (() => {
     keys = Object.keys(dbm).sort((i, j) =>
       dbm[i].name.localeCompare(dbm[j].name, "nb"),
     );
-    $("kommTab").onclick = go;
     $("komm").addEventListener("change", (e) => {
       const { id, value } = e.target;
       switch (id) {

@@ -4,6 +4,10 @@
 
 [Last ned prosjektet som ZIP](https://github.com/KomHeim/Statsbudsjett-sammenligning/archive/refs/heads/main.zip), pakk det ut og åpne **index.html** i en oppdatert nettleser. Behold mappene `oversikt`, `rapporter`, `data`, `api` og `analyse` ved siden av nettsiden. Appen leser data lokalt uten server eller eksterne skript. Bare kildelenkene krever internett.
 
+Forsiden åpner med grafen for saldert budsjett og regnskap. Standardvisningen er utgifter i faste kroner fra 2010 til 2027 uten olje, fond og lån. Åpne en post og utvid «Fra saldert budsjett til regnskap» for å se årets vedtak og regnskap i samme vindu.
+
+Bruk **Budsjett**, **Stat**, **Kommuner** og **Undersøk** fra alle visninger. **Meny** viser alle inngangene samlet. Søk på kommune, etat eller budsjettpost. Fanen husker budsjettvalg, kommune, virksomhet og kompatible årspar mens du navigerer. Åpner du hovedadressen på nytt, starter grafen med standardvalgene.
+
 ## Fra bevilgning til tjeneste
 
 - [Hva bør undersøkes?](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#sjekk) samler ni analyser av tjenesteutvikling, avvik, effektivitet, rapportering, ventetid, leverandører, hypoteser, Norden og budsjettbaner. [Beregninger og begrensninger](KONTROLL.md).
@@ -14,7 +18,7 @@
 - [Tjenestemål](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#resultat/opp/utslag/normal) viser både forbedring og forverring ved økt realdrift. Prøv to terskler og se hvilke virksomheter som skifter gruppe.
 - [Forbrukertilsynet](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#etat/974761335) viser hvorfor tid fra mottak av en sak og tid fra oppstart av mekling kan utvikle seg ulikt. Se [kilder, beregninger og dekning](VURDERING.md).
 
-## [Nasjonal oversikt](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/)
+## [Nasjonal oversikt](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#oversikt)
 
 - [Sammenlign NAV og Skatteetaten](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#stat/889640782,974761076) eller åpne [NAVs kostnadsfordeling](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#etat/889640782).
 - Utforsk [Molde og kommunekartet](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#kommune/day/1506), [42 statistiske hypoteser](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#tester) og [leverandørkonsentrasjon](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#innkjop).
