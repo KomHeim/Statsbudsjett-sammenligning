@@ -1,0 +1,74 @@
+.pf-select,
+.pf-grid,
+.pfKeys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 10px;
+}
+.pf-select label,
+.pf-grid a {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+#history.profile select {
+  width: 100%;
+  min-width: 0;
+}
+.profile .pfKeys button,
+.pf-grid a {
+  padding: 9px 12px;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: normal;
+}
+.profile .pfKeys button {
+  border-left: 5px solid var(--key);
+}
+.profile .pfKeys [aria-pressed="true"] {
+  background: var(--bg);
+  font-weight: 650;
+}
+.profile .pfKeys [aria-pressed="false"] {
+  border-left-color: var(--line);
+  color: var(--muted);
+}
+.profile .pfKeys button:disabled {
+  display: none;
+}
+.profile details,
+.profile section {
+  margin-top: 12px;
+}
+.profile summary {
+  font-weight: 650;
+}
+#pfCustom:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-top: 8px;
+}
+#pfChart svg {
+  display: block;
+}
+@media (max-width: 680px) {
+  .pf-select,
+  .pfKeys {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-select label:nth-child(2) {
+    grid-row: 2;
+    grid-column: span 2;
+  }
+  .profile .pfKeys button {
+    font-size: 13px;
+    padding: 7px;
+    overflow-wrap: anywhere;
+  }
+}

@@ -47,6 +47,8 @@ async function bindHistory() {
   const host = $("history");
   if (!host) return;
   let [, source, k, id, a, b] = location.hash.slice(1).split("/");
+  if (!source || source === "kommune")
+    return bindTownProfile(host, k, id, a, b);
   if (!Object.hasOwn(serviceCatalog, source)) source = "kpr";
   const meta = serviceCatalog[source];
   if (!historyCache.has(source)) historyCache.set(source, historyLoad(source));
@@ -246,7 +248,18 @@ async function bindHistory() {
     .forEach((el) => (el.onclick = () => save(el.dataset.save)));
 }
 function historyShell() {
+  const [, source, code] = location.hash.split("/");
+  if (!source || source === "kommune")
+    return '<div id="history" role="region" aria-label="Tjenester over tid"><p role="status">Laster kommuneprofil …</p></div>';
   return (
+    (["ssb", "kpr"].includes(source)
+      ? menu(
+          link(
+            window.townLink(/^[0-9]{4}$/.test(code) ? code : "1506"),
+            "Til kommuneprofilen",
+          ),
+        )
+      : "") +
     hero(
       "Tjenester over tid",
       "Velg område og måltall for å sammenligne utviklingen år for år. Del utvalget ved å kopiere adressen.",

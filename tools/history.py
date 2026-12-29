@@ -1,5 +1,6 @@
 """Refresh historical service indicators. All data acquisition runs at build time."""
 
+import math
 import base64, gzip, hashlib, json, re, subprocess, sys
 from datetime import date
 from itertools import product
@@ -373,5 +374,81 @@ def build():
             path.unlink()
 
 
+def wages(r, g):
+    if g == "FGK9":
+        return r["pay"]
+    if isinstance(g, int):
+        return r["sectors"][g][2]
+    return gross({"parts": r["wages"]}, g)
+
+
+def build_profiles():
+    towns = read("municipal")
+    cpi = read("core")["cpi"]
+    groups = [
+        "FGK9",
+        "253",
+        "254",
+        "232",
+        "234",
+        "241",
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+    ]
+    rows = {k: {} for k in towns}
+    for y in range(2015, 2026):
+
+        def real(v):
+            return round(v * 1000 * cpi[15] / cpi[y - 2010]) if v is not None else None
+
+        current = {
+            k: t["series"][str(y)] for k, t in towns.items() if str(y) in t["series"]
+        }
+        demographics = {
+            k: (math.log2(r["pop"]), 100 * r["older"] / r["pop"])
+            for k, r in current.items()
+            if r["pop"] and r["older"] is not None
+        }
+        for k, r in current.items():
+            peers = []
+            if k in demographics:
+                size, old = demographics[k]
+                peers = sorted(
+                    ((size - p) ** 2 + ((old - a) / 2) ** 2, j)
+                    for j, (p, a) in demographics.items()
+                    if k != j and abs(size - p) <= 1 and abs(old - a) <= 2
+                )[:10]
+            rows[k][str(y)] = dict(
+                pop=r["pop"],
+                old=r["older"],
+                staff=r.get("staff"),
+                share=r.get("full"),
+                care=r.get("care"),
+                agency=(
+                    real(r["agency"] / 1000) if r.get("agency") is not None else None
+                ),
+                other={str(i): real(gross(r, i)) for i in [4,7,10]},
+                pay=[real(wages(r, g)) for g in groups],
+                peers=[j for _, j in peers],
+            )
+    data = pack(dict(groups=list(map(str, groups)), rows=rows))
+    (root / "oversikt/profiles-data.js").write_text(
+        'window.profileData="' + data + '";\n'
+    )
+    print(len(data), len(rows))
+
+
 if __name__ == "__main__":
     build()
+    build_profiles()

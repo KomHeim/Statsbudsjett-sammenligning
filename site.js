@@ -71,9 +71,9 @@
     [
       "Kommuner",
       [
+        ["overview", "historikk", "Tjenester over tid"],
         ["base", "kommuner", "Kommuneregnskap"],
         ["overview", "kommune", "Kommunekart"],
-        ["overview", "historikk", "Tjenester over tid"],
         ["lab", "kommune", "Effektivitet"],
       ],
     ],
@@ -112,6 +112,17 @@
       return null;
     }
   };
+  window.townLink = (code) =>
+    "#historikk/kommune/" +
+    code +
+    "/" +
+    (store("townArea") || "253") +
+    "/" +
+    (store("townYears") || "2024/2025");
+  window.searchLink = (href) =>
+    href.replace(/#historikk\/kommune\/(\d{4})$/, (_, code) =>
+      window.townLink(code),
+    );
   function showMenu(open) {
     menu.hidden = !open;
     toggle.setAttribute("aria-expanded", String(open));
@@ -180,7 +191,7 @@
         ? a
         : area === "overview" &&
             (slug === "kommune" ||
-              (slug === "historikk" && ["ssb", "kpr"].includes(a)))
+              (slug === "historikk" && ["ssb", "kpr", "kommune"].includes(a)))
           ? b
           : area === "lab" && slug === "kommune"
             ? a
@@ -224,13 +235,19 @@
     if (
       area === "overview" &&
       slug === "historikk" &&
-      ["ssb", "kpr"].includes(a) &&
+      ["ssb", "kpr", "kommune"].includes(a) &&
       /^\d{4}$/.test(b) &&
       +d >= 2015 &&
       +e <= 2025 &&
       +d < +e
     )
       store("townYears", d + "/" + e);
+    if (
+      slug === "historikk" &&
+      a === "kommune" &&
+      /^(FGK9|[0-9]{1,3})$/.test(c)
+    )
+      store("townArea", c);
     town = store("town");
     org = store("org");
     const townYears = store("townYears") || "2024/2025",
@@ -243,7 +260,13 @@
         if (z === "overview" && k === "kommune") route += "/day/" + town;
         if (z === "lab" && k === "kommune") route += "/" + town;
         if (z === "overview" && k === "historikk")
-          route += "/ssb/" + town + "//" + townYears;
+          route +=
+            "/kommune/" +
+            town +
+            "/" +
+            (store("townArea") || "253") +
+            "/" +
+            townYears;
       }
       if (org) {
         if (z === "base" && ["resultater", "bemanning"].includes(k))
@@ -268,7 +291,10 @@
     }
     for (const [i, [, links]] of sections.entries())
       for (const [j, [z, k]] of links.entries()) {
-        if (["kommuner", "kommune", "bemanning", "resultater"].includes(k))
+        if (
+          (k === "historikk" && z === "overview") ||
+          ["kommuner", "kommune", "bemanning", "resultater"].includes(k)
+        )
           menu.children[i].querySelectorAll("a")[j].href = contextual(z, k);
       }
     if (group === 1 && org)
@@ -352,7 +378,7 @@
       ]),
       ...entries(D.towns).map(([k, t]) => [
         "Kommune · " + t.name,
-        "#kommune/day/" + k,
+        "#historikk/kommune/" + k,
         k,
       ]),
       ...D.findings.map((f) => [
@@ -398,7 +424,7 @@
       for (const [label, href] of index
         .filter((r) => q.every((word) => r[2].includes(word)))
         .slice(0, 20)) {
-        anchor(results, href, label);
+        anchor(results, window.searchLink(href), label);
       }
       if (!results.children.length) results.textContent = "Ingen treff";
     };

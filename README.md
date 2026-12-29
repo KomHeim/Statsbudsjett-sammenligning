@@ -12,7 +12,7 @@ Bruk **Budsjett**, **Stat**, **Kommuner** og **Undersøk** fra alle visninger. *
 
 - [Hva bør undersøkes?](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#sjekk) samler ni analyser av tjenesteutvikling, avvik, effektivitet, rapportering, ventetid, leverandører, hypoteser, Norden og budsjettbaner. [Beregninger og begrensninger](KONTROLL.md).
 
-- [Tjenester over tid](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#historikk/kpr/1506/Tj_15/2020/2025) viser seks kilder med historiske måltall, realkostnader der de finnes og eksport. [Metode og dekning](HISTORIKK.md).
+- [Tjenester over tid](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#historikk/kommune/1506/253/2024/2025) åpner kommuneprofilen med valg av kommune, tjenesteområde og periode. Under «Alle indikatorer og datakilder» finner du seks kilder med historiske måltall, realkostnader der de finnes og eksport. [Metode og dekning](HISTORIKK.md).
 
 - [Budsjettløp](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#budsjett/2025/ut/60501) viser NAVs driftspost fra saldert budsjett via vårstatus og nysaldert budsjett til regnskapet. Bytt år eller søk etter en annen post.
 - [Tjenestemål](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#resultat/opp/utslag/normal) viser både forbedring og forverring ved økt realdrift. Prøv to terskler og se hvilke virksomheter som skifter gruppe.

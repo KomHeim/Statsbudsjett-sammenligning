@@ -603,7 +603,7 @@ function towns(field, key) {
       ),
       select("field", entries(fields), field, "Kartlag"),
       link("#sjekk/21/day/2025/"+encodeURIComponent(t.name),"Undersøk kostnader"),
-      link("#historikk/kpr/" + key, "Omsorg over tid"), link("#historikk/ssb/" + key, "KOSTRA over tid"),
+      link(window.townLink(key), "Tjenester over tid"),
     ) +
     `<div class="duo">${panel(fields[field], map + `<div class="legend">${[...cuts, Infinity].map((c, i) => `<span><i style="background:${color(c)}"></i>${i === 4 ? "> " + fmt(cuts[3], 2) : "≤ " + fmt(c, 2)}</span>`).join("")}</div>` + tip("Oransje er valgt kommune. Grått betyr manglende data. Kartverket via " + link("https://github.com/robhop/fylker-og-kommuner", "robhop") + " · " + link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0") + ", forenklet 2024-kart."), '<button id="zoom">Forstørr valgt</button>')}<div>${panel(
       esc(t.name),
@@ -945,7 +945,7 @@ function search() {
     .filter(([t, url, s]) => words.every((w) => s.includes(w)))
     .slice(0, 20);
   result.innerHTML =
-    items.map(([t, url]) => link(url, t)).join("") || tip("Ingen treff");
+    items.map(([t, url]) => link(window.searchLink(url), t)).join("") || tip("Ingen treff");
   result.hidden = false;
 }
 async function start() {

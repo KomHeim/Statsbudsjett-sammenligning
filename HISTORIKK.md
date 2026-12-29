@@ -1,5 +1,18 @@
 # Tjenester over tid
 
+[Kommuneprofilen](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#historikk/kommune/1506/253/2024/2025) åpner med Molde og institusjonsomsorg i 2024–2025. Velg kommune, område og periode. Trykk på en forklaring under grafen for å slå en linje av eller på. «År for år og kilder» gir nivåene og eksport for valgt område. Under «Alle indikatorer og datakilder» kan du åpne de opprinnelige enkeltseriene.
+
+## Slik leser du kommuneprofilen
+
+- 19 områder har regnskapsserier. Administrasjon, kirke og næringsforvaltning har ingen koblede tjenestemål. Utvalget av linjer står i profileMetrics i oversikt/profiles.js. Områder overlapper. Helse og omsorg samlet inkluderer blant annet institusjon.
+- Grafen viser 100 × verdi / startverdi ved positiv startverdi. Prosentandeler vises også som endring i prosentpoeng i teksten. Hull fylles aldri. En berørt indeks stopper ved definisjonsbrudd, blant annet endret registrering i 2019 for utvalgte omsorgsmål fra 12292 og ny funksjonsinndeling i 2024 for hjemmetjenestenes kostnader.
+- Brutto driftsutgifter deles på oppholdsdøgn i institusjon, brukere av hjemmetjenester eller innbyggere ellers. Samlet nivå er sum utgifter delt på sum nevner for kommuner med begge tall og positiv nevner i sluttåret. Dette er en egen beregning med varierende dekning. Den kan avvike fra offisielle landstall.
+- Inntil ti andre kommuner velges for hvert år. Kravet er halvparten til dobbelt så mange innbyggere og høyst to prosentpoeng forskjell i andelen fra 80 år. Vi sorterer på log₂(folketallsforhold)² + (forskjell i prosentpoeng / 2)². Median vises ved minst fem brukbare verdier blant disse. Dette er en enkel demografisk sammenligning. Geografi, bistandsbehov, organisering og kvalitet kan variere.
+- Lønn, innleie, befolkning og bemanning kommer fra samme datasett som kommuneregnskapet. KS-årsverk uten vikarer for hele helse og omsorg kan ikke fordeles på enkelttjenester her. KPR-brukere gjelder omsorg og dekker bare en del av FGK9. Verken lav enhetskostnad eller flere brukere dokumenterer bedre kvalitet.
+- tools/history.py genererer oversikt/profiles-data.js sammen med årsseriene. tests/test_history.py kontrollerer kommuneår, utvalg og kobling til regnskapet.
+
+## Enkeltserier
+
 [Åpne historikken](https://komheim.github.io/Statsbudsjett-sammenligning/oversikt/#historikk/kpr/1506/Tj_15/2020/2025). Velg kilde, enhet, måltall og år. «Vis alle år» viser også hull i tidsserien. Adressen deler utvalget. CSV og JSON gjelder den valgte serien.
 
 ## Første uttrekk 28. desember 2026

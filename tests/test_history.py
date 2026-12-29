@@ -40,3 +40,25 @@ for key, minimum in zip(["kpr","ssb","npr","dbh","sf","st"],[23,56,38,5,2,2]):
         assert len(rows)==21 and "2011" in rows["971555483"]
     print(key,meta["observations"])
 assert list(cells(dict(id=["x"],size=[5],dimension={"x":{"category":{"index":list("abcde")}}},value=[":",None,"k",0,"t"]))) == [({"x":"d"},0)]
+
+profile = json.loads(gzip.decompress(base64.b64decode(
+    (output.parent / "profiles-data.js").read_text().split('"')[1]
+)))
+assert set(profile["rows"]) == set(towns)
+assert len(set(profile["groups"])) == 19
+for code, years in profile["rows"].items():
+    assert years.keys() == towns[code]["series"].keys()
+    for year, row in years.items():
+        assert len(row["pay"]) == len(profile["groups"])
+        assert len(row["peers"]) == len(set(row["peers"])) <= 10
+        assert code not in row["peers"]
+        for other in row["peers"]:
+            peer = profile["rows"][other][year]
+            assert .5 <= row["pop"] / peer["pop"] <= 2
+            assert abs(row["old"]/row["pop"] - peer["old"]/peer["pop"]) <= .020001
+        if year=="2025":
+            source = towns[code]["series"][year]
+            for group in [4,7,10]:
+                gross = source["sectors"][group][0]
+                assert row["other"][str(group)] == (None if gross is None else gross*1000)
+print("Municipal profiles", len(profile["rows"]))
